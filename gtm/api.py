@@ -13,7 +13,7 @@ from pydantic import BaseModel
 
 from gtm.clock import SharedClock
 from gtm.config import load_env
-from gtm.consent import erase_user, withdraw
+from gtm.consent import erase_user, is_erased, withdraw
 from gtm.db import connect
 from gtm.llm.base import get_provider
 from gtm.pipeline import TickResult, tick
@@ -25,6 +25,12 @@ class Withdrawal(BaseModel):
     user_id: str
     channel: Literal["email", "push"] | None = None
     purpose: Literal["couple_updates", "offers"] | None = None
+
+
+class Profile(BaseModel):
+    name: str | None = None
+    email: str | None = None
+    colourway: int | None = None
 
 
 def check_token(authorization: str = Header(default="")) -> None:
@@ -90,6 +96,18 @@ def create_app(conn: sqlite3.Connection | None = None) -> FastAPI:
     def post_withdraw(body: Withdrawal) -> dict[str, int]:
         with lock:
             return {"cancelled": withdraw(db, body.user_id, clock.now(), body.channel, body.purpose)}
+
+    @app.put("/profiles/{user_id}")
+    def put_profile(user_id: str, body: Profile) -> dict[str, bool]:
+        """A name, email and look for filling in messages. Used only on this computer, never in prompts."""
+        with lock:
+            if is_erased(db, user_id):
+                raise HTTPException(status_code=410, detail="this user was erased")
+            with db:
+                db.execute(
+                    "INSERT OR REPLACE INTO profiles (user_id, name, email, colourway) VALUES (?, ?, ?, ?)",
+                    (user_id, body.name, body.email, body.colourway))
+        return {"saved": True}
 
     @app.delete("/users/{user_id}")
     def delete_user(user_id: str) -> dict[str, int]:

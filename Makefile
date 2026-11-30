@@ -1,5 +1,5 @@
 PY := .venv/bin/python
-.PHONY: setup test gen calibrate demo impact export deck
+.PHONY: setup test gen calibrate demo impact export deck api console tick
 
 setup:
 	python3.11 -m venv .venv
@@ -25,3 +25,13 @@ deck:
 
 export:
 	$(PY) -m scripts.export_zip
+
+# Real use: run `make api` and `make console`, and run `make tick` every hour from cron.
+api:
+	$(PY) -m uvicorn gtm.api:create_app --factory --port 8000
+
+console:
+	PYTHONPATH=. .venv/bin/streamlit run console/app.py
+
+tick:
+	@$(PY) -m scripts.tick
