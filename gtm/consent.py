@@ -110,9 +110,15 @@ def erase_user(conn: sqlite3.Connection, user_id: str, now: datetime) -> int:
     Their partner's messages name them, so each place's messages, events and decisions all go.
     A one-way hash of the user ID stays, so late events can't bring the user back.
     """
-    places = [r["place_id"] for r in conn.execute(
+    from gtm.state import load_states, recompute
+
+    seen = [r["place_id"] for r in conn.execute(
         "SELECT DISTINCT place_id FROM raw_events WHERE user_id = ? AND place_id IS NOT NULL "
         "UNION SELECT DISTINCT place_id FROM messages WHERE user_id = ?", (user_id, user_id))]
+    states = load_states(conn, seen)
+    # Someone who only tried to join a couple's room isn't a member, so that couple keeps their data.
+    visited = [p for p in seen if p in states and user_id not in states[p].members() and states[p].members()]
+    places = [p for p in seen if p not in visited]
     cards: list[str] = []
     with conn:
         conn.execute("INSERT OR IGNORE INTO erased_users (user_hash, at) VALUES (?, ?)", (user_hash(user_id), iso(now)))
@@ -125,6 +131,8 @@ def erase_user(conn: sqlite3.Connection, user_id: str, now: datetime) -> int:
                 conn.execute(f"DELETE FROM {table} WHERE place_id = ?", (place,))
         for table in ("raw_events", "consent_ledger", "profiles"):
             conn.execute(f"DELETE FROM {table} WHERE user_id = ?", (user_id,))
+        for place in visited:
+            recompute(conn, place)
     for card in map(Path, cards):
         if card.parent.name != "shared":   # shared cards have no name on them and belong to many places
             for path in (card, card.with_name(card.name.replace("-square", "-story"))):

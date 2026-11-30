@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import logging
 import secrets
 import smtplib
 import sqlite3
@@ -15,7 +16,7 @@ from gtm.audit import log_decision, log_outcome
 from gtm.clock import SharedClock
 from gtm.config import settings
 from gtm.consent import has_consent
-from gtm.factory import Factory, Message, Person, fill, shared_text, specs
+from gtm.factory import Factory, Message, Person, Variant, fill, shared_text, specs
 from gtm.guard import price_group
 from gtm.links import tag
 from gtm.llm.base import Provider
@@ -26,6 +27,7 @@ from gtm.schema import Stage, from_iso, iso
 from gtm.state import PlaceState, load_state, load_states
 from gtm.triggers import PRIORITY, SEAT, WEEK1, Intent, find_intents, still_relevant
 
+log = logging.getLogger(__name__)
 SHARED_CARDS = "shared"   # cards with no name on them, reused by many places
 
 
@@ -35,6 +37,7 @@ class TickResult(BaseModel):
     rejected: int = 0
     sent: int = 0
     cancelled: int = 0
+    errors: int = 0
 
 
 def family(trigger: str) -> tuple[str, ...]:
@@ -136,12 +139,11 @@ def _share_link(state: PlaceState, trigger: str, draft_id: str) -> str:
     return tag(settings()["links"]["base"], "referral", draft_id)
 
 
-def _draft(conn: sqlite3.Connection, factory: Factory, intent: Intent, state: PlaceState,
+def _draft(conn: sqlite3.Connection, variant: Variant, intent: Intent, state: PlaceState,
            d: Decision, group_id: str, now: datetime) -> None:
     assert d.send_at is not None and d.channel is not None
     draft_id = secrets.token_hex(6)
     country = state.country_of(d.user_id)
-    variant = factory.variant(intent.trigger, price_group(country), state.source or "unknown", d.channel, now)
     profile = _profile(conn, d.user_id)
     person = Person(name=profile["name"] if profile else None, country=country)
     facts = _facts(conn, state, d.user_id)
@@ -186,10 +188,13 @@ def _handle(conn: sqlite3.Connection, factory: Factory, intent: Intent, state: P
     # Write the copy before opening a transaction, because it may call an LLM.
     decisions = decide(intent, state, context(conn, intent.user_ids, now, planned=True), now)
     sends = [d for d in decisions if d.action == "send"]
+    variants: dict[tuple[str, str], Variant] = {}
     for d in sends:
-        factory.variant(intent.trigger, price_group(state.country_of(d.user_id)), state.source or "unknown",
-                        d.channel or "in_app", now)
-    with conn:
+        key = (price_group(state.country_of(d.user_id)), d.channel or "in_app")
+        if key not in variants:
+            variants[key] = factory.variant(intent.trigger, key[0], state.source or "unknown", key[1], now)
+    group_id = secrets.token_hex(6)
+    with conn:   # all or nothing, so a failed draft is tried again on the next scan
         for d in decisions:
             log_decision(conn, now, intent.place_id, intent.trigger, intent.occurrence, "draft", d, intent.why)
         conn.execute(
@@ -199,11 +204,10 @@ def _handle(conn: sqlite3.Connection, factory: Factory, intent: Intent, state: P
         if sends:
             for m in related:
                 _cancel(conn, m, now, "superseded")
-                result.cancelled += 1
-    group_id = secrets.token_hex(6)
-    for d in sends:
-        _draft(conn, factory, intent, state, d, group_id, now)
-    conn.commit()
+        for d in sends:
+            variant = variants[(price_group(state.country_of(d.user_id)), d.channel or "in_app")]
+            _draft(conn, variant, intent, state, d, group_id, now)
+    result.cancelled += len(related) if sends else 0
     result.drafted += len(sends)
     result.held_out += sum(d.action == "hold_out" for d in decisions)
     result.rejected += sum(d.action == "reject" for d in decisions)
@@ -216,7 +220,11 @@ def tick(conn: sqlite3.Connection, provider: Provider, now: datetime,
     factory = Factory(conn, provider)
     for state in load_states(conn, active_places(conn, now)).values():
         for intent in find_intents(state, now):
-            _handle(conn, factory, intent, state, now, result)
+            try:
+                _handle(conn, factory, intent, state, now, result)
+            except Exception:   # one couple's failure must not stop everyone else's messages
+                log.exception("Could not handle %s for %s", intent.trigger, state.place_id)
+                result.errors += 1
     result.sent = dispatch(conn, now)
     sync_demo_pause(conn, clock)
     return result
@@ -260,6 +268,13 @@ def _dispatch_group(conn: sqlite3.Connection, group_id: str, now: datetime) -> i
         "SELECT * FROM messages WHERE group_id = ? AND status = 'approved' AND send_at <= ?", (group_id, iso(now)))}
     if not messages:
         return 0
+    with conn:   # checked here too, in case the hourly scan has stopped
+        for user, m in list(messages.items()):
+            if m["expires_at"] <= iso(now):
+                _cancel(conn, m, now, "expired")
+                del messages[user]
+    if not messages:
+        return 0
     first = next(iter(messages.values()))
     state = load_state(conn, first["place_id"])
     if state is None or not still_relevant(first["trigger"], first["occurrence"], state, now):
@@ -267,7 +282,6 @@ def _dispatch_group(conn: sqlite3.Connection, group_id: str, now: datetime) -> i
             for m in messages.values():
                 _cancel(conn, m, now, "no_longer_relevant")
         return 0
-    # The other half of a pair may already have gone out, so don't let this moment's own send block it.
     intent = Intent(trigger=first["trigger"], place_id=first["place_id"], occurrence=first["occurrence"],
                     user_ids=list(messages), why=first["why"])
     sent = 0

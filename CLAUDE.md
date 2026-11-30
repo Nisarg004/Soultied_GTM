@@ -32,6 +32,9 @@ You are building the repo described in `PLAN.md`. Read `PLAN.md` section 0 (veri
 - `make gen`: generate synthetic events (seed 42)
 - `make demo`: reset, generate with chaos on, run the API, replay and the console
 - `make impact`: run the baseline vs machine experiment and write `out/impact.csv` and the charts
+- `make api` / `make console` / `make tick`: run it for real (`tick` is the hourly scan, run from cron)
+- `make calibrate`: check the baseline against the case appendix
+- `make deck`: rebuild `docs/deck.pdf` from `out/impact.csv` (run `make impact` first; needs Chrome)
 - `make export`: zip the repo for submission (excludes `.env`, `*.db`, `out/`)
 - Use `.venv/bin/python` (3.11); the system `python3` is 3.9.
 - One test: `.venv/bin/python -m pytest tests/test_policy.py -k holdout`

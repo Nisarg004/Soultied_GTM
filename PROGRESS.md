@@ -106,3 +106,36 @@ Expected, Tier B (sent on time)              47.9%       350        28.8    +6.2
 - "Seat lift" compares the same couples with the machine on and off. The live dashboard measures treated vs holdout.
 - Not modelled: the daily message cap, and approval delays for Week-1 and Keep messages. Both make the results slightly optimistic.
 - The response model's biggest assumption is that a nudge lifts the average join hazard, including for couples who would otherwise never join.
+
+## Phase 9: Hardening and handover. DONE
+Built the README, one-page RUN_SHEET, `scripts/demo.sh`, the export, and `make api`, `make console` and `make tick`. Tested from a fresh git clone:
+```
+make setup + make test            -> 25s, 237 passed
+make demo with internet blocked   -> running 12s later, with LLM_DOWN=1
+452 drafts, all labelled llm_error templates; 0 sent without approval; no processes left behind
+make export                       -> soultied-gtm.zip (no .env, databases or out/)
+```
+Only `make setup` needs the internet. The export and the profiles endpoint (which refuses erased users) have tests.
+
+## Phase 10: Submission materials. READY for the founder to record and submit
+- `docs/deck.pdf`: 10 slides, with impact results read from `out/impact.csv`. Other figures, such as costs and test results, are typed in `scripts/build_deck.py`. The layout was checked by eye.
+- `docs/run_sheet.pdf`: one A4 page. It's a one-off export of `RUN_SHEET.md`, so make it again if that file changes.
+- `docs/VIDEO_SCRIPT.md`: timed to the demo, with a pre-submit checklist. **A person still has to record the video and submit everything on Unstop.**
+
+### Final code review (self-review)
+This was done by the author, not a fresh reviewer. Each of these 4 bugs got a test that failed before the fix (`tests/test_review_fixes.py`):
+1. Approving an expired draft could send it if the hourly scan had stopped. Expiry is now checked again at send time.
+2. Erasing someone who had only tried to join a room could delete that couple's data. Only a member's erasure closes the room now.
+3. One failed draft stopped the whole scan and lost that couple's message. Drafts now save all-or-nothing, and one failure doesn't stop the others.
+4. Template fallbacks were counted twice when the AI was down.
+```
+tests: 243 passed
+```
+
+### Known limits (not fixed)
+- An event dated in the future could stop later consent changes in events from being recorded. Withdrawing consent through the API still works.
+- The console has no login, so keep it on your own computer.
+- Failed sends don't retry, so nobody gets the same message twice. Check them by hand.
+- Claude, Gemini, Bluesky and real SMTP email haven't been tested live.
+- `soultied.app/consent/withdraw`, the invite links and the event fields are things Soultied would need to build. The demo's invite links are made up.
+- Tier B auto-sending is simulated but not built.
