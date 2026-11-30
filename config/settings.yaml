@@ -124,9 +124,13 @@ llm:
     mock: [0.0, 0.0]
   usd_to_inr: 80         # the case equates Rs 4,000 with about $50
 
+pipeline:
+  lookback_days: 14       # places with no event for this long can't fire a trigger (Plus places are always checked)
+
 links:
   base: https://soultied.app/
-  couple_board: https://soultied.app/
+  host: soultied.app
+  watch: https://soultied.app/watch/
   withdraw_path: /consent/withdraw
 
 find:

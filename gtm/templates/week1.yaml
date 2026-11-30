@@ -1,0 +1,74 @@
+W1:
+  moment: "Day 1 after both seats were filled, and they haven't opened a letter. Invite them to open today's: quick cards to tap, then they see each other's answers."
+  slots: {}
+  share: false
+  fallback:
+    subject: "Your first letter for two"
+    body: |-
+      Hi {recipient},
+
+      You and {other} both have a seat now. Today's letter is a lovely place to start.
+
+      It's a few quick cards you answer with a tap, from silly to deep. When you've both answered, you see what the other one said.
+    share_text: ""
+    card: "Today's letter is ready: a few quick cards. Answer them, then see what {other} said."
+W2:
+  moment: "Day 2. Suggest a first game. Five games for two are free, live or turn by turn."
+  slots: {}
+  share: false
+  fallback:
+    subject: "Fancy a game with {other}?"
+    body: |-
+      Hi {recipient},
+
+      Soultied has five free games for two. If you're both around, play live. If one of you is asleep, take turns and leave your move for the other to find.
+
+      Loser picks the next movie?
+    share_text: ""
+    card: "Five games for two are free. Play live, or take turns when {other} is asleep."
+W3:
+  moment: "Day 3. Suggest a first movie night. YouTube together works in any browser. Netflix and Prime Video nights need the extension on a laptop or desktop, and 3 a month are free."
+  slots: {}
+  share: false
+  fallback:
+    subject: "Your first movie night"
+    body: |-
+      Hi {recipient},
+
+      Pick a night and watch something with {other}.
+
+      YouTube together works in your browser. For Netflix or Prime Video, add Soultied's browser extension on a laptop or desktop. You get 3 of those nights free each month. The show stays in sync for both of you.
+
+      Bring your own popcorn.
+    share_text: ""
+    card: "Plan a movie night with {other}. YouTube works in your browser, and 3 Netflix or Prime Video nights a month are free."
+W4:
+  moment: "Day 5. Introduce the fire, the streak of days you both showed up, with 4 days as a small first goal. No guilt."
+  slots: {}
+  share: false
+  fallback:
+    subject: "There's a fire in your room"
+    body: |-
+      Hi {recipient},
+
+      Look by your couch. The fire grows with the days you both showed up.
+
+      Four days in a row makes a cosy first goal. Opening the day's letter together is an easy way to start.
+    share_text: ""
+    card: "The fire grows with the days you both showed up. Four in a row makes a cosy first goal."
+W5:
+  moment: "Day 7. A warm recap of their first week together, using only the numbers in the slot, and one easy next step."
+  slots: {body: [recap_line], card: [recap_line]}
+  share: false
+  fallback:
+    subject: "Your first week in one room"
+    body: |-
+      Hi {recipient},
+
+      You and {other} have shared a room for a week.
+
+      {recap_line}
+
+      What's next? Pick a night this week that's just for you two. A letter, a game or a movie all count.
+    share_text: ""
+    card: "One week in the same room with {other}. {recap_line}"

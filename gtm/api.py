@@ -2,17 +2,29 @@
 from __future__ import annotations
 
 import hmac
+import json
 import os
 import sqlite3
 import threading
-from typing import Any
+from typing import Any, Literal
 
 from fastapi import Body, Depends, FastAPI, Header, HTTPException
+from pydantic import BaseModel
 
 from gtm.clock import SharedClock
 from gtm.config import load_env
+from gtm.consent import erase_user, withdraw
 from gtm.db import connect
+from gtm.llm.base import get_provider
+from gtm.pipeline import TickResult, tick
+from gtm.schema import iso
 from gtm.state import IngestResult, ingest, load_state
+
+
+class Withdrawal(BaseModel):
+    user_id: str
+    channel: Literal["email", "push"] | None = None
+    purpose: Literal["couple_updates", "offers"] | None = None
 
 
 def check_token(authorization: str = Header(default="")) -> None:
@@ -46,5 +58,42 @@ def create_app(conn: sqlite3.Connection | None = None) -> FastAPI:
         if state is None:
             raise HTTPException(status_code=404, detail="unknown place")
         return state.model_dump(mode="json")
+
+    @app.post("/tick")
+    def run_tick() -> TickResult:
+        """One scan. The replay calls this all the time; in real use, run it hourly from cron."""
+        with lock:
+            return tick(db, get_provider(), clock.now(), clock)
+
+    @app.post("/machine/start")
+    def start_machine() -> dict[str, str]:
+        """Mark when the machine went live, so the lift only counts couples who could have had nudges."""
+        with lock, db:
+            db.execute("INSERT OR IGNORE INTO kv (key, value) VALUES ('machine_started_at', ?)", (iso(clock.now()),))
+            row = db.execute("SELECT value FROM kv WHERE key = 'machine_started_at'").fetchone()
+        return {"machine_started_at": row["value"]}
+
+    @app.get("/cards/{user_id}")
+    def cards(user_id: str) -> list[dict[str, Any]]:
+        """In-app cards for Soultied to show this user on their next visit."""
+        with lock:
+            rows = db.execute(
+                "SELECT draft_id, trigger, content, sent_at FROM messages WHERE user_id = ? AND channel = 'in_app' "
+                "AND status = 'sent' ORDER BY sent_at DESC", (user_id,)).fetchall()
+        return [
+            {"draft_id": r["draft_id"], "trigger": r["trigger"], "sent_at": r["sent_at"],
+             **{k: v for k, v in json.loads(r["content"]).items() if k in {"card", "share_text", "link"}}}
+            for r in rows
+        ]
+
+    @app.post("/consent/withdraw")
+    def post_withdraw(body: Withdrawal) -> dict[str, int]:
+        with lock:
+            return {"cancelled": withdraw(db, body.user_id, clock.now(), body.channel, body.purpose)}
+
+    @app.delete("/users/{user_id}")
+    def delete_user(user_id: str) -> dict[str, int]:
+        with lock:
+            return {"places_closed": erase_user(db, user_id, clock.now())}
 
     return app

@@ -21,6 +21,8 @@ def couple(place: str, shows: str, names: tuple[str, str], zones: tuple[tuple[st
         body = {"event": name, "at": at, "place_id": place, "user_id": users[who], "country": country,
                 "timezone": tz, "source": source, "channel": "whatsapp",
                 "consent": {"email": email, "push": False}, "meta": dict(meta)}
+        if name == "place_created":
+            body["meta"]["invite_url"] = f"https://soultied.app/join/demo-{place[4:]}"   # made up for the demo
         if offers:
             body["meta"]["consent_purposes"] = ["couple_updates", "offers"]
         events.append(body)

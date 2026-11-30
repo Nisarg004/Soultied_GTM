@@ -1,0 +1,58 @@
+S0:
+  moment: "They built a room but haven't sent the invite. Make sending it easy. Their person can't see the room until they do."
+  slots: {share_text: [link]}
+  share: true
+  fallback:
+    subject: "Your room is ready. Want help with the invite?"
+    body: |-
+      Hi {recipient},
+
+      Your room is built, but your person can't see it until you send them the link.
+
+      Not sure what to say? We've written the message for you. Change it so it sounds like you, then send it.
+    share_text: "I made us a little room online. There's a couch for two, and a short letter for us to open each day. I saved you a seat: {link}"
+    card: "Your person can't see this room until you send them the link. We've written a message you can copy."
+S1:
+  moment: "They sent the invite 6 hours ago and their person hasn't joined. Give them a message that says what's inside."
+  slots: {share_text: [link]}
+  share: true
+  fallback:
+    subject: "There's still a free seat on your couch"
+    body: |-
+      Hi {recipient},
+
+      Your person hasn't joined yet. Links get lost in busy chats.
+
+      It helps to say what's inside: your two characters on one couch, and a short letter you both answer each day. Here's a message that says just that.
+    share_text: "There's an empty seat next to me on our little pixel couch. Come sit? We each answer a short letter, then see what the other one said: {link}"
+    card: "Your person hasn't joined yet. Here's a message that tells them what's inside."
+S2:
+  moment: "A day after the invite, their person hasn't joined. Suggest a watch party tonight: it works without a Soultied room, on a laptop or desktop, with the browser extension."
+  slots: {share_text: [link]}
+  share: true
+  fallback:
+    subject: "Start with a movie tonight?"
+    body: |-
+      Hi {recipient},
+
+      You can watch something together before your person joins your room.
+
+      Add Soultied's browser extension on your laptop or desktop, open a show, and send them the party link. You'll both need a laptop or desktop. The show stays in sync, and you can chat while you watch.
+
+      The room can wait until the credits.
+    share_text: "Movie night tonight? Same show, same moment, different sofas. We both need a laptop. Here's how it works, and I'll send you our party link when we start: {link}"
+    card: "Try a watch party tonight. It works before your person joins. You'll both need a laptop or desktop."
+S3:
+  moment: "Three days after the invite. This is the last reminder, and it says so. Suggest inviting them another way, with no pressure."
+  slots: {share_text: [link]}
+  share: true
+  fallback:
+    subject: "One last idea for your invite"
+    body: |-
+      Hi {recipient},
+
+      If your first message got lost, try another way. Send a voice note, or bring it up on your next call and share the link while you talk.
+
+      This is our last reminder about the invite. There's no rush.
+    share_text: "Remember the little room I made for us? Your seat's still free. No rush, come and see it when you have a minute: {link}"
+    card: "Try inviting your person on your next call. This is our last reminder about the invite."

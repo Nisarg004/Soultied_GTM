@@ -1,0 +1,72 @@
+# The mock provider's "LLM drafts". They must pass the same guard as real drafts.
+bad_draft:
+  subject: "Unlock premium engagement features now!!"
+  body: "Unlock premium engagement features now!! Revolutionise your relationship today."
+  share_text: "Unlock premium engagement features now!! {link}"
+  card: "Unlock premium engagement features now!!"
+messages:
+  S0:
+    subject: "Two seats, one link to send"
+    body: "Hi {recipient},\n\nYou built a room for two, and the second seat is still yours to give. Your person can't see it until they have your link.\n\nHere's a message you can send as it is. Add an inside joke if you have one."
+    share_text: "I built us a tiny pixel room. It has a couch for two and a short letter for us each day. One seat's mine. This one's yours: {link}"
+    card: "The second seat is ready. Send your person the link, and they can come in. We've written the message."
+  S1:
+    subject: "Your person's seat is still warm"
+    body: "Hi {recipient},\n\nYour invite is on its way, but your person hasn't sat down yet. A link by itself doesn't say much.\n\nTry this one. It tells them what's waiting: a couch for you both, and a short letter you each answer before you see the other's."
+    share_text: "I'm on our pixel couch, and there's a you-shaped space next to me. We each answer a short letter, then get to peek at each other's answers: {link}"
+    card: "Your person hasn't sat down yet. This message tells them what's waiting inside."
+  S2:
+    subject: "Skip the invite, start the movie"
+    body: "Hi {recipient},\n\nHere's another way in: have a movie night first. Your person doesn't need a Soultied room to join.\n\nAdd the browser extension on your laptop or desktop, open a show, and send them the party link. They'll need a laptop or desktop too. You'll see the same moment together and can chat as you watch."
+    share_text: "Date night idea: we press play together, miles apart. Grab your laptop. This is how it works, and I'll send our party link when we start: {link}"
+    card: "Have a movie night before your person joins. You'll both need a laptop or desktop."
+  S3:
+    subject: "Last note about your invite"
+    body: "Hi {recipient},\n\nSome invites work better out loud. On your next call, share your screen and show your person the room, then send the link while you're talking.\n\nThis is our last reminder about it. Take all the time you two need."
+    share_text: "I keep a seat for you in our little pixel room. Whenever you've got a quiet minute, come and see it: {link}"
+    card: "Show your person the room on your next call, then send the link. This is our last reminder about it."
+  W1:
+    subject: "Today's letter, for you and {other}"
+    body: "Hi {recipient},\n\nBoth seats are taken. Welcome in, you two.\n\nStart with today's letter. You each tap through a few short cards, some silly and some deep. Once you've both finished, you can see each other's answers."
+    share_text: ""
+    card: "Both seats are taken. Open today's letter, then compare your answers with {other}."
+  W2:
+    subject: "Your move"
+    body: "Hi {recipient},\n\nFive of Soultied's games for two are free. Play live with {other}, or make your move now and let them find it when they wake up.\n\nA little friendly rivalry is good for the couch."
+    share_text: ""
+    card: "Pick one of five free games. Play {other} live, or leave your move for later."
+  W3:
+    subject: "Popcorn for two?"
+    body: "Hi {recipient},\n\nTonight could be a movie night with {other}.\n\nYouTube together works in your browser. With Soultied's browser extension on a laptop or desktop, you can watch Netflix and Prime Video too. The first 3 of those nights each month are free. Press play once, and it plays for both of you."
+    share_text: ""
+    card: "Make it a movie night with {other}. YouTube works in your browser, with 3 free Netflix or Prime Video nights a month."
+  W4:
+    subject: "Keep each other warm"
+    body: "Hi {recipient},\n\nYour room has its own fireplace. The fire grows with the days you both showed up, even if it's only for one letter.\n\nTry for four days in a row. A few minutes each day is plenty."
+    share_text: ""
+    card: "The fire grows with the days you both showed up. Try for four in a row."
+  W5:
+    subject: "One week, one couch"
+    body: "Hi {recipient},\n\nThat's a week on the same couch as {other}.\n\n{recap_line}\n\nFor week two, choose one evening to keep for each other. Today's letter is an easy first step."
+    share_text: ""
+    card: "A week on the same couch with {other}. {recap_line}"
+  K1:
+    subject: "More nights on the couch with {other}"
+    body: "Hi {recipient},\n\n{limit_line}\n\nIf you want more, Plus gives you as many movie nights as you like. You can see and hear each other while you watch, and play all 14 games and 4 escape rooms.\n\nOne of you pays, you both get it: {price_monthly} a month, or {price_yearly} a year. Website purchases can be refunded in full within {refund_days} days.\n\nFree still works too."
+    share_text: ""
+    card: "Want more nights in? Plus means as many movie nights as you like. One of you pays, you both get it: {price_monthly} a month."
+  K2:
+    subject: "Plus ends on {end_day}"
+    body: "Hi {recipient},\n\nA quick heads-up: your Plus ends on {end_day}. It's what gives you both as many movie nights as you like.\n\nIt doesn't renew by itself, so there's nothing to cancel. If you want to keep it, a new code costs {price_monthly} a month or {price_yearly} a year, and it covers you both."
+    share_text: ""
+    card: "Plus (as many movie nights as you like) ends on {end_day}. It won't renew by itself, so get a new code if you want to keep it."
+  K3:
+    subject: "A small hello from your room"
+    body: "Hi {recipient},\n\n{last_moment}\n\nBusy weeks happen. Whenever you and {other} have ten minutes, there's a fresh letter to open: a few short cards, and a look at each other's answers.\n\nThis is a one-off hello."
+    share_text: ""
+    card: "{last_moment} Whenever you're ready, there's a fresh letter for you both."
+  K4:
+    subject: "Who else has someone far away?"
+    body: "Hi {recipient},\n\nYou and {other} have made your room feel lived in.\n\nDo you know two people doing long distance? Send them the note below if you think they'd like a room of their own.\n\nYou can also join the couples board, if you want to. It only shows your pixel characters, a made-up couple name and your activity numbers."
+    share_text: "When we're apart, we meet in a tiny pixel room. There are letters, games and movie nights for two. It made me think of you both: {link}"
+    card: "Know two people doing long distance? There's a note here you can send them. You can also choose to join the couples board."

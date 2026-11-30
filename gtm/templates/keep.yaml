@@ -1,0 +1,64 @@
+K1:
+  moment: "They hit a free limit together and both are active. Offer Plus: name the limit, say what Plus adds, give the price, say one payment covers both, and mention the website refund. No pressure."
+  slots: {body: [limit_line, price_monthly, price_yearly, refund_days], card: [price_monthly]}
+  share: false
+  fallback:
+    subject: "Want more nights in with {other}?"
+    body: |-
+      Hi {recipient},
+
+      {limit_line}
+
+      With Plus, you get as many movie nights as you like, cameras and voice while you watch, all 14 games and all 4 escape rooms.
+
+      One of you pays, you both get it. It's {price_monthly} a month or {price_yearly} a year. If you buy on the website, you can get a full refund within {refund_days} days.
+
+      Staying on free is fine too.
+    share_text: ""
+    card: "Plus gives you as many movie nights as you like, plus all 14 games. One of you pays, you both get it: {price_monthly} a month."
+K2:
+  moment: "Their Plus ends soon. It was bought with a code, so it won't renew by itself. Say when it ends and how to get a new code. No pressure."
+  slots: {body: [end_day, price_monthly, price_yearly], card: [end_day]}
+  share: false
+  fallback:
+    subject: "Your Plus ends on {end_day}"
+    body: |-
+      Hi {recipient},
+
+      Your Plus ends on {end_day}. That's what gives you two as many movie nights as you like, and all 14 games.
+
+      Nothing renews by itself, so you won't be charged. If you'd like to keep it, you can get a new code for {price_monthly} a month or {price_yearly} a year. One of you pays, you both get it.
+    share_text: ""
+    card: "Your Plus (with as many movie nights as you like) ends on {end_day}. Nothing renews by itself. To keep it, get a new code."
+K3:
+  moment: "Neither of them has visited for a week. One gentle hello built on their last moment together, plus one small idea. No guilt. Say it's a one-off."
+  slots: {body: [last_moment], card: [last_moment]}
+  share: false
+  fallback:
+    subject: "Your room's still cosy"
+    body: |-
+      Hi {recipient},
+
+      {last_moment}
+
+      If you and {other} fancy ten minutes together this week, today's letter is a gentle way back in. It's a few quick cards, and you'll see each other's answers at the end.
+
+      We won't keep nudging. We just wanted to say hello.
+    share_text: ""
+    card: "{last_moment} Today's letter is a gentle way back in."
+K4:
+  moment: "They're at a happy high point. Ask if they know another couple who's apart and give them a message to share. Mention the optional couples board: pixel characters, a generated couple name, and activity numbers only. No reward."
+  slots: {share_text: [link]}
+  share: true
+  fallback:
+    subject: "Know another couple who's apart?"
+    body: |-
+      Hi {recipient},
+
+      You and {other} have been spending lots of time in your room lately. It looks cosy in there.
+
+      If you know another couple who's apart, they might like a room too. There's a message below you can send them.
+
+      There's also an optional couples board. It shows your pixel characters, a couple name we generate and your activity numbers, and nothing else. You're only on it if you choose to be.
+    share_text: "We've got a little pixel room online for when we're apart. We open letters, play games and watch movies there together. Thought you two might like one: {link}"
+    card: "Know another couple who's apart? Here's a message you can send them. There's an optional couples board to join, too."

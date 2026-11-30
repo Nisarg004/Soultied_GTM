@@ -125,8 +125,10 @@ def erase_user(conn: sqlite3.Connection, user_id: str, now: datetime) -> int:
                 conn.execute(f"DELETE FROM {table} WHERE place_id = ?", (place,))
         for table in ("raw_events", "consent_ledger", "profiles"):
             conn.execute(f"DELETE FROM {table} WHERE user_id = ?", (user_id,))
-    for card in cards:
-        Path(card).unlink(missing_ok=True)
+    for card in map(Path, cards):
+        if card.parent.name != "shared":   # shared cards have no name on them and belong to many places
+            for path in (card, card.with_name(card.name.replace("-square", "-story"))):
+                path.unlink(missing_ok=True)
     _scrub_decision_log(set(places))
     if not conn.in_transaction:
         conn.execute("PRAGMA wal_checkpoint(TRUNCATE)").fetchall()

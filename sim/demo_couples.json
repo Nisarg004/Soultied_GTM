@@ -32,7 +32,9 @@
       "email": true,
       "push": false
      },
-     "meta": {}
+     "meta": {
+      "invite_url": "https://soultied.app/join/demo-aanya_rohan"
+     }
     },
     {
      "event": "invite_shared",
@@ -188,7 +190,9 @@
       "email": true,
       "push": false
      },
-     "meta": {}
+     "meta": {
+      "invite_url": "https://soultied.app/join/demo-never_shared"
+     }
     }
    ]
   },
@@ -222,7 +226,9 @@
       "email": true,
       "push": false
      },
-     "meta": {}
+     "meta": {
+      "invite_url": "https://soultied.app/join/demo-delhi_toronto"
+     }
     },
     {
      "event": "invite_shared",
@@ -286,7 +292,9 @@
       "email": false,
       "push": false
      },
-     "meta": {}
+     "meta": {
+      "invite_url": "https://soultied.app/join/demo-no_consent"
+     }
     },
     {
      "event": "invite_shared",
@@ -336,6 +344,7 @@
       "push": false
      },
      "meta": {
+      "invite_url": "https://soultied.app/join/demo-movie_limit",
       "consent_purposes": [
        "couple_updates",
        "offers"
@@ -619,6 +628,7 @@
       "push": false
      },
      "meta": {
+      "invite_url": "https://soultied.app/join/demo-already_plus",
       "consent_purposes": [
        "couple_updates",
        "offers"
@@ -861,6 +871,7 @@
       "push": false
      },
      "meta": {
+      "invite_url": "https://soultied.app/join/demo-quiet",
       "consent_purposes": [
        "couple_updates",
        "offers"
@@ -1060,7 +1071,9 @@
       "email": true,
       "push": false
      },
-     "meta": {}
+     "meta": {
+      "invite_url": "https://soultied.app/join/demo-in_renewal"
+     }
     },
     {
      "event": "invite_shared",
@@ -1442,7 +1455,9 @@
       "email": true,
       "push": false
      },
-     "meta": {}
+     "meta": {
+      "invite_url": "https://soultied.app/join/demo-holdout"
+     }
     },
     {
      "event": "invite_shared",

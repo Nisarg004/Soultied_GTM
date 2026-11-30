@@ -1,0 +1,24 @@
+# Text added around every message, and the safe wording used when a fact is missing.
+names: {recipient: "there", other: "your person"}
+card_name: "Your person"
+share_intro: "Here's a message you can copy and send. We've attached a picture of your room, too:"
+invite_placeholder: "[paste your invite link here]"
+open_link: "Open Soultied: {link}"
+footer: "You're getting this because you said yes to emails from Soultied. Stop these emails: {withdraw_link}"
+limit_lines:
+  movie_nights: "You two have used this month's {free_nights} free movie nights on Netflix and Prime Video."
+  escape_rooms: "You two have reached the end of the free escape rooms."
+  games: "You two found a game that isn't one of the five free ones."
+  default: "You two reached one of the free limits together."
+moment_lines:
+  letter: "Last time, you two opened a letter together."
+  movie_night: "Last time, you had a movie night."
+  default: "Your two seats are right where you left them."
+recap_lines:
+  both: "Letters opened together: {letters}. Movie nights: {movies}."
+  letters: "Letters opened together: {letters}."
+  movies: "Movie nights: {movies}."
+room_card:
+  headline: "{inviter} saved you a seat."
+  line: "Your seat is waiting."
+  site: "soultied.app"

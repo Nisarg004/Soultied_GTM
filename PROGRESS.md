@@ -15,6 +15,7 @@
 | R10 | Clipped post text is stripped of handles, emails, links and phone numbers before scoring | Hard rule 2 | The scorer sees slightly less context |
 | R11 | Overlap times are exact (09:00 Toronto = 19:30 Delhi), not the 09:12 in the video script | Nothing in the plan adds 12 minutes | Update the video script (done) |
 | R12 | No Telegram approvals | Optional in the plan, and it would send partner names to another company | None |
+| R14 | Seat nudges use the couple's own invite link, from an optional `meta.invite_url` (soultied.app only). Without one, the text says to paste their invite link | A link to the homepage can't seat a partner, and no event in the case carries the real one | A product change to recommend to Soultied |
 | R13 | All work is local git commits on the `build` branch; nothing is pushed | The fresh-clone check needs a repo | None |
 
 ## Phase 0: Scaffold and contracts. DONE
@@ -55,3 +56,11 @@ tests: 96 passed
 - Auckland + London with guessed zones: no shared window -> sent separately
 ```
 Erasing a user also closes their places and deletes the partner's copies of those messages, which name the erased user. A one-way hash of the user ID stays, so late events can't bring them back.
+
+## Phase 4: Message factory, brand guard and room card. DONE
+Built the prompt builder (it can't receive personal data), the variant cache, the two-stage guard, template fallbacks, local slot filling with name cleaning, and the room card renderer.
+```
+$ pytest                               -> 141 passed
+$ python -m gtm.render.room_card --demo -> 16 PNGs in out/cards/ (checked by eye)
+```
+All 13 templates and all 13 mock drafts pass the guard. The two-stage guard, the bad first draft, 2 failed regenerations, malformed replies and `LLM_DOWN` are all tested.

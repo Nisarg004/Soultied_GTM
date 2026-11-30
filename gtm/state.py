@@ -14,6 +14,7 @@ from pydantic import BaseModel
 
 from gtm.config import assumptions, settings
 from gtm.consent import is_closed, is_erased, sync_from_event
+from gtm.links import safe_soultied_url
 from gtm.schema import Consent, Event, EventName, SideState, Stage, iso, parse_event
 
 
@@ -51,6 +52,7 @@ class PlaceState(BaseModel):
     partner_country: str | None = None
     source: str | None = None
     channel: str | None = None
+    invite_url: str | None = None
     consent_by_user: dict[str, Consent] = {}
     created_at: datetime | None = None
     shared_at: datetime | None = None
@@ -199,6 +201,9 @@ def fold(events: Iterable[Event]) -> PlaceState:
         state.shared_at = shares[0].at
         state.channel = shares[0].channel or state.channel
         state.stage = Stage.SHARED
+
+    state.invite_url = next(
+        (url for e in reversed(created + shares) if (url := safe_soultied_url(e.meta.get("invite_url")))), None)
 
     for join in named.get(EventName.PARTNER_JOINED, []):
         if join.user_id == state.inviter_id:
