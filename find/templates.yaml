@@ -1,0 +1,146 @@
+# Hand-written copy. The mock provider uses it as its drafts, and it's the fallback for real models.
+disclosure: "(I'm building Soultied, so I'm biased.)"
+replies:
+  watch_together:
+    answer: "One thing that helps: pick one person to count down, and agree on a pause rule before you start. If screen sharing goes black or drops out, try a watch party extension instead. Each of you plays the show from your own account, and it stays in sync."
+    mention: true
+    mention_text: "Soultied has a free browser extension that does this. You both need a laptop or desktop, and you don't need to set up a room first."
+  going_ldr:
+    answer: "Before the move, pick two small habits you can keep on a bad day, like a short goodnight voice note and one fixed evening a week. Short and regular is easier to keep up than long calls that keep getting moved. Booking your next visit gives you both something to look forward to."
+    mention: true
+    mention_text: "If you'd like somewhere to keep those habits, Soultied is a free shared pixel room with a short letter for you both to answer each day."
+  early_ldr_struggle:
+    answer: "Calls can start to feel like a status update. Try doing something together instead: cook the same meal, play a short game, or each answer the same question and swap answers. If time zones are the hard part, leave each other something to wake up to, like a voice note."
+    mention: false
+    mention_text: ""
+  international_couple:
+    answer: "With a big time difference, write down the hours when you're both awake and keep a couple of them for each other. For the rest, use things that don't need you both online, like voice notes, turn-by-turn games or a shared photo album. They still feel like time together."
+    mention: false
+    mention_text: ""
+  other:
+    answer: "Small, regular things usually help most: one fixed evening a week, and something short to share every day."
+    mention: false
+    mention_text: ""
+posts:
+  label: "Aanya and Rohan are fictional characters. Made with AI help."
+  items:
+    - id: empty_seat
+      format: carousel
+      title: "Two seats, one room"
+      script:
+        - "Slide 1: A pixel room at night. Aanya is on the couch, next to an empty seat. Text: One seat's taken."
+        - "Slide 2: Aanya sends Rohan the link. Text: She sends the link."
+        - "Slide 3: Rohan sits down, and the lamp switches on. Text: Now it feels like the same room."
+        - "Slide 4: Text: Soultied is a shared pixel room for couples who live apart. It's free to start."
+      caption: "Save someone a seat."
+    - id: letter_reel
+      format: reel
+      title: "Same question, two answers"
+      script:
+        - "0-3s: Today's letter opens on both screens."
+        - "3-8s: Aanya taps her answers, then Rohan taps his. You can't see them yet."
+        - "8-12s: Both sets of answers appear. They picked the same silly one."
+        - "12-15s: Text: A few quick cards a day. Answer them, then see each other's."
+      caption: "Who would you open today's letter with?"
+    - id: movie_caption
+      format: caption
+      title: "Movie night, two sofas"
+      script: ["Image: Aanya and Rohan share popcorn in their pixel room."]
+      caption: "With Soultied's browser extension, you can watch the same show at the same time, from two sofas. It works on a laptop or desktop, and 3 Netflix or Prime Video nights a month are free."
+    - id: time_zones
+      format: carousel
+      title: "When it's 9 a.m. for you and 7:30 p.m. for them"
+      script:
+        - "Slide 1: Morning in Aanya's window, evening in Rohan's. Text: Different skies, same couch."
+        - "Slide 2: Aanya makes her move in a game. Text: Make your move."
+        - "Slide 3: Rohan finds it later. Text: They'll see it when they wake up."
+        - "Slide 4: Text: Five games for two are free. Play live or take turns."
+      caption: "You don't both have to be awake."
+    - id: fire_reel
+      format: reel
+      title: "A fire for two"
+      script:
+        - "0-4s: The fireplace is cold. Aanya opens the day's letter."
+        - "4-8s: Rohan opens it too, and a small flame appears."
+        - "8-12s: More days go by, and the flame grows."
+        - "12-15s: Text: The fire grows with the days you both showed up."
+      caption: "It only takes a letter. The fire grows with the days you both showed up."
+    - id: wall_caption
+      format: caption
+      title: "A wall for the little things"
+      script: ["Image: Their pixel wall, with a doodle, a photo frame and a voice note."]
+      caption: "On Soultied, you share a wall for notes, doodles, photos and voice notes. What would you pin up first?"
+    - id: escape_room
+      format: carousel
+      title: "You each see half the room"
+      script:
+        - "Slide 1: Aanya sees a locked box. Text: She's got the lock."
+        - "Slide 2: Rohan sees a number on a wall. Text: He's got the clue."
+        - "Slide 3: They talk it through. Text: You can't do it alone."
+        - "Slide 4: Text: One escape room for two is free on Soultied."
+      caption: "Who'd spot the clue first?"
+    - id: record_reel
+      format: reel
+      title: "The record player"
+      script:
+        - "0-4s: Rohan picks a record from the shelf."
+        - "4-10s: It plays in both rooms at once, and Aanya starts to sway."
+        - "10-15s: Text: 20 free songs, in sync for both of you."
+      caption: "Put a record on for two. There are 20 free songs, and they play in sync for you both."
+    - id: pet_caption
+      format: caption
+      title: "Raise a pet together"
+      script: ["Image: Their pixel pet asleep on the couch between Aanya and Rohan."]
+      caption: "Your Soultied room comes with a pet you raise together. What would you name yours?"
+briefs:
+  from_abroad:
+    title: "Watch {service} together when you're in different countries"
+    sections:
+      - "What you each need: your own access to {service}, a laptop or desktop, and the browser extension"
+      - "Check that the show is available in both your countries. A watch party doesn't change what's available where you are"
+      - "How to start: open the show, send the party link, then press play"
+      - "How to find a time that works in both time zones"
+    honest_note: "Check which countries {service} covers before publishing. Never suggest ways around region limits."
+  time_zones:
+    title: "Watch together when you're in different time zones"
+    sections:
+      - "Find the hours when you're both awake"
+      - "Pick a short show for small overlaps"
+      - "Ideas for when one of you is asleep: turn-by-turn games, letters and voice notes"
+    honest_note: "Test any time zone examples again when the clocks change."
+  on_phone:
+    title: "Can you watch {service} together on a phone?"
+    sections:
+      - "Start with the honest answer: Soultied watch parties need a laptop or desktop"
+      - "What works in a browser: YouTube together"
+      - "What to do on your phone in the meantime"
+    honest_note: "Check the iPhone app's status before publishing. Don't promise watch parties on phones."
+  with_video_call:
+    title: "Watch {service} together and see each other"
+    sections:
+      - "How the show and the call work side by side"
+      - "What's free (chat), and what needs the paid plan: cameras and voice while you watch"
+      - "Tips for headphones, so you don't hear an echo"
+    honest_note: "Say clearly that cameras and voice need the paid plan."
+  ldr_dates:
+    title: "Long-distance date ideas you can do tonight"
+    sections:
+      - "Ten-minute ideas, such as swapping answers to the same question"
+      - "Games for two, live or turn by turn"
+      - "Movie nights, and what you need for them"
+      - "Ideas that don't need Soultied, such as cooking the same meal"
+    honest_note: "At least half the ideas should work without Soultied."
+  without_screen_share:
+    title: "Watch {service} together without screen sharing"
+    sections:
+      - "Why screen sharing can show a black screen"
+      - "How a watch party is different: you each play the show from your own account"
+      - "Step by step with the browser extension"
+    honest_note: "Don't suggest ways around copy protection."
+  moving_away:
+    title: "Going long-distance for college or a job: your first month"
+    sections:
+      - "Before the move: choose two small habits"
+      - "Week one: your first letter and your first movie night"
+      - "When a call goes badly"
+    honest_note: "Be useful even to people who never sign up."

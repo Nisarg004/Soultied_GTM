@@ -67,6 +67,7 @@ state:
   second_seat_days: 7
   week1_days: 7
   week2_end_day: 14
+  plus_window_days: 30
   churn_risk_silent_days: 4
   plan_days: {monthly: 30, yearly: 365}
 

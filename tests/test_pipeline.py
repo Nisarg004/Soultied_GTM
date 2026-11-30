@@ -281,3 +281,24 @@ def test_api_runs_ticks_shows_cards_withdraws_and_erases(conn):
     assert client.post("/consent/withdraw", json={"user_id": "usr_a"}).json() == {"cancelled": 0}
     assert client.delete("/users/usr_a").json() == {"places_closed": 1}
     assert client.get("/cards/usr_a").json() == []
+
+
+def test_only_seat_emails_mention_an_attached_room_card():
+    from gtm.factory import Person, fill, specs
+
+    facts = {"other": "Rohan", "last_moment": "letter"}
+    seat = fill(specs()["S1"].fallback, "S1", Person(name="A", country="IN"), facts, "https://x")
+    ask = fill(specs()["K4"].fallback, "K4", Person(name="A", country="IN"), facts, "https://x")
+    assert "picture of your room" in seat.body and "picture of your room" not in ask.body
+    assert seat.share_text in seat.body and ask.share_text in ask.body
+
+
+def test_plus_rate_only_counts_couples_who_had_30_days(conn):
+    def couple(i, joined_h):
+        a, b, p = f"usr_{i}a", f"usr_{i}b", f"plc_{i}"
+        return [ev("place_created", joined_h - 2, user=a, place=p), ev("invite_shared", joined_h - 1, user=a, place=p),
+                ev("partner_joined", joined_h, user=b, place=p), ev("letter_opened", joined_h + 24 * 8, user=a, place=p)]
+
+    bought = ev("plus_started", 24 * 20, user="usr_1a", place="plc_1", country="US", meta={"plan": "monthly"})
+    ingest(conn, [*couple(1, 5), bought, *couple(2, 24 * 20)], T0)
+    assert dashboard(conn, at(24 * 32)).plus_per_100_week2 == 100   # plc_2 hasn't had its 30 days yet

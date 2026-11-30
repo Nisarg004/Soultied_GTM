@@ -28,6 +28,8 @@ class MockProvider:
                 return LLMResult(data=self._score(prompt), model=self.name)
             case "message":
                 return LLMResult(data=self._message(task), model=self.name)
+            case "score" | "reply" | "post" | "brief":   # Find passes its own offline answer
+                return LLMResult(data=task["sample"], model=self.name)
             case _:
                 raise LLMError("the mock has no answer for this task")
 

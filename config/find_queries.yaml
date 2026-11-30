@@ -1,0 +1,53 @@
+# What Find searches for and how it sorts results. Edit freely.
+bluesky_queries:
+  - "long distance watch together"
+  - "long distance relationship moving for uni"
+  - "study abroad boyfriend"
+  - "study abroad girlfriend"
+  - "partner got a job in another city"
+  - "watch Netflix together long distance"
+
+# Checked in code as well as by the LLM. Either one can flag a post; neither can clear the other's flag.
+risk_patterns:
+  possible_minor:
+    - "\\b(i'?m|i am|im|aged?|we'?re|we are|he'?s|she'?s|they'?re)( both| only| just)? 1[0-7]\\b(?! (hours?|months?|weeks?|days?|years|km|miles))"
+    - "\\b1[0-7] ?(f|m|nb|yo|y/o|years? old)\\b"
+    - "\\b(high ?school|middle school|year 1[01]|my parents won'?t let)\\b"
+  distress:
+    - "\\b(don'?t|do not) want to (live|be here|be alive|exist)\\b"
+    - "\\b(suicid\\w*|kill myself|self[- ]harm\\w*|hurt myself|end it all|hopeless|can'?t go on|panic attacks?)\\b"
+  abuse:
+    - "\\b(scared|afraid) of (him|her|them|my (partner|boyfriend|girlfriend|husband|wife))\\b"
+    - "\\b(hits me|hit me|abus\\w+|threatens? me|threatened me|controls who i|tracks my location|stalk\\w*)\\b"
+  breakup:
+    - "\\b(broke up|breaking up|break up|breakup|my ex|dumped me|divorc\\w*)\\b"
+sensitive_flags: [possible_minor, distress, abuse]   # for these, the post text isn't kept either
+
+# Used by the mock scorer: the first match wins.
+mock_moments:
+  watch_together: ["watch (\\w+ ){0,6}together", "movie night", "in sync", "watch party", "screen ?share", "same show"]
+  international_couple: ["never met", "met online", "visa", "different countries"]
+  going_ldr: ["moving (away|to|for)", "leaving for", "study abroad", "semester abroad", "job offer", "about to (be|go|start) long"]
+  early_ldr_struggle: ["first (few )?(weeks?|months?)", "time ?zones?", "run out of things", "miss (him|her|them)", "long[- ]distance"]
+mock_fit: {watch_together: 9, going_ldr: 8, international_couple: 7, early_ldr_struggle: 7, other: 2}
+mock_urgent: ["tonight", "this week", "tomorrow", "next week"]
+
+# Gap finder. All nine of these already have a /watch/<service>/ page (PLAN V3).
+services:
+  netflix: {name: Netflix, match: "netflix"}
+  prime-video: {name: Prime Video, match: "prime( video)?"}
+  disney-plus: {name: "Disney+", match: "disney( ?plus|\\+)?"}
+  hulu: {name: Hulu, match: "hulu"}
+  hbo-max: {name: HBO Max, match: "hbo( max)?"}
+  crunchyroll: {name: Crunchyroll, match: "crunchyroll"}
+  jiohotstar: {name: JioHotstar, match: "(jio ?)?hotstar"}
+  sony-liv: {name: Sony LIV, match: "sony ?liv"}
+  zee5: {name: ZEE5, match: "zee ?5"}
+modifiers:
+  from_abroad: "from (canada|uk|usa|abroad|australia|germany|dubai)|different countries"
+  time_zones: "time ?zones?|time difference"
+  on_phone: "on (phone|iphone|android|ipad|mobile)"
+  with_video_call: "video call|face ?time|cameras?|see each other"
+  ldr_dates: "long distance (date|games?|activities)|date ideas"
+  without_screen_share: "without (screen ?shar\\w*|discord)|black screen"
+  moving_away: "moving|college|uni\\b|semester|study abroad"

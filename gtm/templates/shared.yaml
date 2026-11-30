@@ -1,7 +1,8 @@
 # Text added around every message, and the safe wording used when a fact is missing.
 names: {recipient: "there", other: "your person"}
 card_name: "Your person"
-share_intro: "Here's a message you can copy and send. We've attached a picture of your room, too:"
+share_intro: "Your message to copy:"
+card_line: "We've attached a picture of your room to send with it."
 invite_placeholder: "[paste your invite link here]"
 open_link: "Open Soultied: {link}"
 footer: "You're getting this because you said yes to emails from Soultied. Stop these emails: {withdraw_link}"

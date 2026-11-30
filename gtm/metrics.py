@@ -117,6 +117,9 @@ def dashboard(conn: sqlite3.Connection, now: datetime) -> Dashboard:
     # Couples can only be counted in the week-2 rate once their week 2 is over.
     end = timedelta(days=settings()["state"]["week2_end_day"])
     finished = [s for s in seated if s.joined_at and now - s.joined_at >= end]
+    month = timedelta(days=settings()["state"]["plus_window_days"])
+    full_month = [s for s in back if s.joined_at and now - s.joined_at >= month]
+    bought = [s for s in full_month if s.joined_at and s.plus_started_at and s.plus_started_at - s.joined_at <= month]
     drafts = [json.loads(r["provenance"]) for r in conn.execute("SELECT provenance FROM variants")]
     written = [p for p in drafts if p["attempts"]]
     clean = sum(1 for p in written if p["regenerations"] == 0 and not p["fallback"])
@@ -126,7 +129,7 @@ def dashboard(conn: sqlite3.Connection, now: datetime) -> Dashboard:
         funnel=funnel, weeks=_weeks(states, now), treated=arms[False], holdout=arms[True],
         lift=compare_arms(arms[False], arms[True]), by_source=dict(by_source),
         week2_rate=sum(s.week2 for s in finished) / len(finished) if finished else None,
-        plus_per_100_week2=100 * len(plus) / len(back) if back else None,
+        plus_per_100_week2=100 * len(bought) / len(full_month) if full_month else None,
         guard_first_try=clean / len(written) if written else None,
         fallbacks=sum(p["fallback"] for p in drafts),
         withdrawals=conn.execute(

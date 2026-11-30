@@ -1,0 +1,24 @@
+[theme]
+base = "light"
+primaryColor = "#B8674F"
+backgroundColor = "#F4E8D0"
+secondaryBackgroundColor = "#FFF8EA"
+textColor = "#2B1E1C"
+font = "Pixelify Sans"
+headingFont = "Pixelify Sans"
+codeFont = "Pixelify Sans"
+
+[[theme.fontFaces]]
+family = "Pixelify Sans"
+url = "app/static/PixelifySans.ttf"
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
+
+[server]
+headless = true
+address = "127.0.0.1"
+enableStaticServing = true

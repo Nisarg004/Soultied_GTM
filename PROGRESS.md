@@ -64,3 +64,23 @@ $ pytest                               -> 141 passed
 $ python -m gtm.render.room_card --demo -> 16 PNGs in out/cards/ (checked by eye)
 ```
 All 13 templates and all 13 mock drafts pass the guard. The two-stage guard, the bad first draft, 2 failed regenerations, malformed replies and `LLM_DOWN` are all tested.
+
+## Phase 5: Founder console. DONE
+Built the pipeline (scan, draft, approve, re-check, send), mock/allow-listed outbox, founder time tracking, and the Streamlit console. A full live run through the real API, with chaos and bad first drafts on and a script approving drafts, gave the expected result for all 9 demo couples:
+```
+delhi_toronto  W1 drafted 22:45 UTC -> quiet_hours_deferred -> sent after 14:00 UTC (19:30 Delhi / 09:00 Toronto)
+already_plus   K1 suppressed_already_plus       holdout     S1-S3 held_out, nothing sent
+no_consent     S1-S3 in-app cards only          movie_limit K1 to both   in_renewal K2 to payer   quiet K3 to both
+messages: 1,866 sent (mock), 20 cancelled as no longer relevant, 21 approved and waiting
+volume: about 130 moments a day, so the queue batches them by text
+```
+Checked in Chrome with screenshots. Fixed: the font joined "fi" into what looked like an "A", so ligatures are off. Simulated time pauses while a demo couple's draft waits for the founder.
+
+## Phase 6: Find. DONE
+Built the clipper, the read-only Bluesky adapter, scrubbing, risk checks in both code and the LLM, reply drafts, a 3-week calendar, 5 gap briefs and the channel allocator. All of it runs offline.
+```
+tests: 212 passed
+```
+- Known limit: name removal relies on patterns, so an unusual name in a post could be missed. Posts about abuse, distress or possible minors are never sent to an LLM and their text isn't kept, whenever the code rules catch them. If only the LLM flags one, its text has already been sent to the LLM, but it still isn't kept.
+- Not tested live: Bluesky (no account here; the docs don't say whether search needs a login, so both ways are supported).
+- The gap finder's search data is made up.

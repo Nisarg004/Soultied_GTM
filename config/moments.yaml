@@ -1,0 +1,10 @@
+# Editable windows when couples go long-distance. Dates are approximate: check them each term.
+post_lead_days: 14
+moments:
+  - {id: winter_goodbyes, start: 2026-12-07, end: 2027-01-03, line: "Term is ending, and some couples are about to be in different cities."}
+  - {id: airport_goodbyes, start: 2027-01-02, end: 2027-01-10, line: "The holidays are over, so it's airport goodbye season."}
+  - {id: new_jobs, start: 2027-01-04, end: 2027-01-22, line: "New year, new job, and sometimes a new city."}
+  - {id: spring_semester, start: 2027-01-08, end: 2027-02-05, line: "Spring semester and study-abroad terms are starting."}
+  - {id: admission_results, start: 2027-03-10, end: 2027-04-15, line: "Admission results are coming in."}
+  - {id: graduation, start: 2027-05-01, end: 2027-06-30, line: "It's graduation season, and plans are changing."}
+  - {id: autumn_move_in, start: 2027-08-10, end: 2027-09-30, line: "It's move-in week for the new school year."}

@@ -35,6 +35,7 @@ class QueuedMessage(BaseModel):
     content: Message
     provenance: dict[str, Any]
     card_path: str | None
+    variant_id: int | None
     deferred: bool
 
 

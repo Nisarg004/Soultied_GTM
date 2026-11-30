@@ -53,6 +53,7 @@ class Message(BaseModel):
     share_text: str
     card: str
     link: str
+    has_card: bool = False
     problems: list[str] = []
 
     @property
@@ -63,6 +64,7 @@ class Message(BaseModel):
         parts = [self.text]
         if self.share_text:
             parts += [words["share_intro"], self.share_text]
+            parts += [words["card_line"]] if self.has_card else []
         parts += [words["open_link"].format(link=self.link), words["footer"].format(withdraw_link=withdraw)]
         return "\n\n".join(parts)
 
@@ -260,7 +262,7 @@ def fill(copy: CopyLike, trigger: str, person: Person, facts: dict[str, str], li
         return SLOT.sub(lambda m: values.get(m.group(1), m.group(0)), text)
 
     message = Message(subject=put(copy.subject), text=put(copy.body), share_text=put(copy.share_text),
-                      card=put(copy.card), link=link)
+                      card=put(copy.card), link=link, has_card=trigger.startswith("S"))
     message.problems = filled_problems(message, person.country)
     return message
 

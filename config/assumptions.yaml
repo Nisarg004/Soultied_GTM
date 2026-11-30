@@ -82,4 +82,7 @@ allocator:
     reddit: 7.0
     product_hunt: 8.0
     word_of_mouth: 4.0
-  exploration_share: 0.15                 # ASSUMPTION: 15% of time keeps testing every channel
+  not_repeatable: [product_hunt]           # ASSUMPTION: a launch can't be repeated every week, so it gets 0 minutes
+  default_week2_rate: 0.439               # CASE page 13, used until enough couples have finished week 2
+  draws: 4000                             # ASSUMPTION: random draws used to estimate the ranges
+  exploration_share: 0.5                  # ASSUMPTION: half the time is spread evenly, so one good week can't starve the other channels
