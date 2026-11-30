@@ -45,3 +45,13 @@ anomalies [('join_without_share', 2)]
 tests: 44 passed
 ```
 The 3 places that differ are ones where chaos deleted information (an invite or a time zone) that no refold can recover.
+
+## Phase 3: Policy engine. DONE
+Built 13 pure triggers, the six ordered rules, the append-only consent ledger, sticky withdrawal, and erasure.
+```
+tests: 96 passed
+- Delhi/Toronto: due 03:10 IST 22 Nov -> sent 14:00 UTC (19:30 Delhi, 09:00 Toronto)
+- 1,000 random couples x 8 times: no message ever aimed at a partner who hasn't joined
+- Auckland + London with guessed zones: no shared window -> sent separately
+```
+Erasing a user also closes their places and deletes the partner's copies of those messages, which name the erased user. A one-way hash of the user ID stays, so late events can't bring them back.

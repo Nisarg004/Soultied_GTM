@@ -13,6 +13,7 @@ from zoneinfo import ZoneInfo
 from pydantic import BaseModel
 
 from gtm.config import assumptions, settings
+from gtm.consent import is_closed, is_erased, sync_from_event
 from gtm.schema import Consent, Event, EventName, SideState, Stage, iso, parse_event
 
 
@@ -287,6 +288,10 @@ def ingest(conn: sqlite3.Connection, raws: list[Any], now: datetime) -> IngestRe
     with conn:
         for raw in raws:
             event, reason = parse_event(raw)
+            if event is not None and is_erased(conn, event.user_id):
+                event, reason = None, "user_erased"
+            elif event is not None and is_closed(conn, event.place_id):
+                event, reason = None, "place_closed"
             if event is None:
                 rejected[reason or "invalid_event"] += 1
                 conn.execute("INSERT INTO rejected_events (received_at, reason) VALUES (?, ?)", (iso(now), reason))
@@ -299,6 +304,7 @@ def ingest(conn: sqlite3.Connection, raws: list[Any], now: datetime) -> IngestRe
                 result.duplicates += 1
                 continue
             result.accepted += 1
+            sync_from_event(conn, event)
             if event.place_id:
                 touched.add(event.place_id)
         for place_id in touched:
