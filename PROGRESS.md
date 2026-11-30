@@ -84,3 +84,9 @@ tests: 212 passed
 - Known limit: name removal relies on patterns, so an unusual name in a post could be missed. Posts about abuse, distress or possible minors are never sent to an LLM and their text isn't kept, whenever the code rules catch them. If only the LLM flags one, its text has already been sent to the LLM, but it still isn't kept.
 - Not tested live: Bluesky (no account here; the docs don't say whether search needs a login, so both ways are supported).
 - The gap finder's search data is made up.
+
+## Phase 7: Keep & Grow. DONE
+The K1–K4 triggers, rules and copy were built in Phases 3–4. This phase added renewal and referral tracking (`gtm/keep.py`, shown on the dashboard) and end-to-end tests: each partner sees their own country's price, Plus couples get no offer, and buying or renewing cancels a waiting message.
+```
+tests: 223 passed
+```

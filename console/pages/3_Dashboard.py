@@ -9,7 +9,9 @@ from console.ui import SOURCES, clock_bar, note, now, setup
 from find.allocator import allocate
 from gtm import config
 from gtm.config import brand, settings
+from gtm.keep import referral_stats, renewal_stats
 from gtm.metrics import Arm, dashboard
+from gtm.state import load_states
 
 conn = setup("Dashboard")
 PALETTE = brand()["palette"]
@@ -87,6 +89,14 @@ def live() -> None:
         for r in allocate({s: (arm.seated, arm.n) for s, arm in d.by_source.items()}, d.week2_rate)
     ], hide_index=True)
     st.caption("Sign-ups per founder hour are assumptions until you've logged enough Find sessions.")
+
+    st.subheader("Keep and grow")
+    states = list(load_states(conn).values())
+    renewals = renewal_stats(states, now(conn))
+    left, right = st.columns(2)
+    left.metric("Renewed after a reminder", f"{renewals.renewed} of {renewals.reminded}",
+                help="Counted once the end date in the reminder has passed.")
+    right.metric("Referred rooms with both seats filled", rate(referral_stats(states)))
 
     st.subheader("Running the machine")
     a, b, c, e = st.columns(4)
