@@ -36,3 +36,12 @@ Place -> second seat (7 days)            42.4%     42.6%   -0.2  ok
 Second seat -> both back, week 2         44.0%     43.9%   +0.1  ok
 Week 2 -> Plus in 30 days                 7.3%      7.3%   +0.0  ok
 ```
+
+## Phase 2: Ingestion and couple state. DONE
+Built `POST /events` (idempotent, batch, optional token), the pure state fold, storage, and replay on a shared clock. A clean file and a chaos file were each replayed through a real API process:
+```
+1473 1473 places; differ: 3 | not explained by missing fields: [] | differ on a key field: []
+anomalies [('join_without_share', 2)]
+tests: 44 passed
+```
+The 3 places that differ are ones where chaos deleted information (an invite or a time zone) that no refold can recover.
