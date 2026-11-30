@@ -1,3 +1,4 @@
+import csv
 from datetime import datetime, timezone
 
 import pytest
@@ -68,6 +69,6 @@ def test_small_effects_take_longer_to_prove():
 
 def test_the_experiment_writes_a_traceable_table(tmp_path):
     rows = run(seed=42, replications=2, out=tmp_path, charts=False)
-    assert (tmp_path / "impact.csv").read_text().splitlines()[0].split(",") == COLUMNS
+    assert next(csv.reader((tmp_path / "impact.csv").open())) == COLUMNS
     assert [r["Scenario"] for r in rows][:2] == ["Baseline (machine off)", "Pessimistic"]
     assert len(rows) == 5
