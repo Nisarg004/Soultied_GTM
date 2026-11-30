@@ -1,0 +1,149 @@
+# Policy and operations settings. Behavioural ASSUMPTIONS live in assumptions.yaml.
+quiet_hours:            # recipient-local; a send may start at window_open, must be before window_close
+  window_open: "09:00"
+  window_close: "22:00"
+  inferred_open: "11:00"   # stricter window when the time zone was guessed from the country
+  inferred_close: "20:00"
+  max_overlap_wait_hours: 24   # no shared window inside this -> split the send per person
+
+caps:
+  per_user_per_local_day: 1
+  seat_nudges_per_place: 3     # counts S0-S3 only, ever
+
+holdout:
+  percent: 10
+  applies_to: [S0, S1, S2, S3]
+  # Demo places are forced so the video always shows each rule (see PROGRESS.md R1).
+  overrides:
+    plc_holdout: true
+    plc_aanya_rohan: false
+    plc_never_shared: false
+    plc_delhi_toronto: false
+    plc_no_consent: false
+    plc_movie_limit: false
+    plc_already_plus: false
+    plc_quiet: false
+    plc_in_renewal: false
+
+channels:
+  order: [email, push]
+  push_enabled: false     # the iPhone app is not on the App Store yet (case page 3)
+
+consent:
+  # An event's {email, push} says nothing about purpose, so it grants only this one.
+  event_grants: [couple_updates]
+  purposes: [couple_updates, offers]
+  trigger_purpose:
+    S0: couple_updates
+    S1: couple_updates
+    S2: couple_updates
+    S3: couple_updates
+    W1: couple_updates
+    W2: couple_updates
+    W3: couple_updates
+    W4: couple_updates
+    W5: couple_updates
+    K1: offers
+    K2: couple_updates
+    K3: offers
+    K4: offers
+
+triggers:                 # hours unless noted; `until` stops stale nudges when history is loaded
+  S0: {after: 2, until: 72}
+  S1: {after: 6, until: 24}
+  S2: {after: 24, until: 72}
+  S3: {after: 72, until: 120}
+  W1: {day: 1, until_day: 2}
+  W2: {day: 2, until_day: 3}
+  W3: {day: 3, until_day: 5}
+  W4: {day: 5, until_day: 7, fire_goal: 4}
+  W5: {day: 7, until_day: 9}
+  K1: {active_days_needed: 3, lookback_days: 7, offer_gap_days: 14, fresh_hours: 48}
+  K2: {before_expiry_days: 5}
+  K3: {gap_days: 30, fresh_days: 7}
+  K4: {fire_goal: 14, movie_nights: 3, movie_window_days: 7, gap_days: 60, fresh_hours: 48}
+
+state:
+  second_seat_days: 7
+  week1_days: 7
+  week2_end_day: 14
+  churn_risk_silent_days: 4
+  plan_days: {monthly: 30, yearly: 365}
+
+message_expiry_hours:     # an unsent draft older than this is cancelled, never sent late
+  S0: 48
+  S1: 36
+  S2: 48
+  S3: 48
+  W1: 36
+  W2: 36
+  W3: 48
+  W4: 48
+  W5: 48
+  K1: 72
+  K2: 120
+  K3: 120
+  K4: 72
+
+approval:
+  daily_session_ist: "21:00"   # v1: the founder approves everything once a day
+  timezone: Asia/Kolkata
+  tier_a: [public_post, public_reply, S0, S1, S2, S3, W1, W2, W3, W4, W5, K1, K2, K3, K4]
+  tier_b_plan: [S0, S1, S2, S3, W1, W2, W3, W4, W5, K2]   # the documented 10x plan, not active
+  reject_reasons: [off_brand, wrong_moment, too_pushy, unclear, factually_wrong, other]
+  minutes_gap_cap: 2            # a pause longer than this does not count as founder time
+
+prices:                  # case page 4
+  IN: {monthly: "₹149", yearly: "₹1,199"}
+  ROW: {monthly: "$3.99", yearly: "$29.99"}
+  refund_days: 7
+  free_movie_nights: 3
+
+limits:
+  share_text_chars: 280
+  email_words: 90
+  card_chars: 240
+  regenerations: 2
+  judge_pass: 4
+
+llm:
+  anthropic:
+    writer_model: claude-opus-5-5      # $4 / $20 per million input / output tokens
+    judge_model: claude-haiku-5-5      # $0.10 / $0.50
+    effort: low
+    max_tokens: 4000
+  gemini:
+    writer_model: gemini-3.8-flash     # check the price on ai.google.dev/pricing before use
+    judge_model: gemini-3.5-flash-lite
+  timeout_seconds: 60
+  price_per_mtok_usd:    # [input, output], checked 1 Dec 2026; used by the cost tracker
+    claude-opus-5-5: [4.0, 20.0]
+    claude-haiku-5-5: [0.1, 0.5]
+    gemini-3.8-flash: [0.75, 6.75]     # doubles on 1 Jan 2027, per search snippets
+    gemini-3.5-flash-lite: [0.3, 2.5]
+    mock: [0.0, 0.0]
+  usd_to_inr: 80         # the case equates Rs 4,000 with about $50
+
+links:
+  base: https://soultied.app/
+  couple_board: https://soultied.app/
+  withdraw_path: /consent/withdraw
+
+find:
+  retention_days: 30
+  min_fit: 6
+  calendar_weeks: 3
+  posts_per_week: 3
+  gap_briefs: 5
+  founder_minutes_per_week: 60
+  default_queries_limit: 10
+
+clock:
+  demo_speed: 3600          # simulated seconds per real second
+  demo_live_days: 9         # everything before this window is bulk-loaded
+  pause_on_demo_draft: true # freeze time when a demo couple's draft needs the founder
+
+dashboard:
+  refresh_seconds: 2
+  seat_window_hours: 72
+  min_sample: 30            # below this, show "not enough data" instead of a lift

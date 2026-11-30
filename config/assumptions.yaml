@@ -1,0 +1,85 @@
+# Every simulated behaviour. Lines marked CASE come from the case PDF; the rest are labelled ASSUMPTION.
+world:
+  start: "2026-10-05T00:00:00+00:00"      # ASSUMPTION: an arbitrary Monday; the case gives week numbers, not dates
+  places_per_week: [140, 152, 300, 175, 161, 168, 190, 178]   # CASE page 13
+  signup_to_place: 0.744                  # CASE page 13: 1,464 / 1,968
+  seat_rate_by_source:                    # CASE page 13 (second seat within 7 days)
+    search: 0.38
+    instagram: 0.41
+    reddit: 0.49
+    product_hunt: 0.27
+    word_of_mouth: 0.55
+  source_mix:                             # CASE page 13 (share of sign-ups)
+    search: 0.28
+    instagram: 0.21
+    reddit: 0.17
+    product_hunt: 0.14
+    word_of_mouth: 0.20
+  never_shared_of_unseated: 0.35          # ASSUMPTION: 35% of unseated places never shared the invite (leak 1a)
+  share_delay_median_hours: 0.5           # ASSUMPTION: most inviters share soon after building
+  share_delay_sigma: 1.6                  # ASSUMPTION: long tail, so some share days later
+  share_delay_max_hours: 96               # ASSUMPTION: truncation of that tail
+  join_delay_median_hours: 9              # ASSUMPTION: median 9h from share to join
+  join_within_72h: 0.80                   # ASSUMPTION: 80% of eventual joins come within 72h
+  join_delay_max_hours: 504               # ASSUMPTION: nobody joins after 3 weeks
+  week2_both_back: 0.439                  # CASE page 13: 274 / 624
+  plus_of_week2: 0.073                    # CASE page 13: 20 / 274
+  limit_before_plus: 0.70                 # ASSUMPTION: 70% of Plus starts follow a limit
+  limit_without_plus: 0.25                # ASSUMPTION: 25% of other week-2 couples also hit a limit
+  yearly_plan_share: 0.35                 # ASSUMPTION: 35% of Plus couples pick yearly
+  letter_days_week1_mean: 2.5             # ASSUMPTION: shared letters in week 1
+  letter_days_week2_mean: 3.0             # ASSUMPTION: shared letters in week 2, for couples who return
+  movie_night_prob: 0.45                  # ASSUMPTION: chance of a week-1 movie night
+  country_mix: {IN: 0.35, US: 0.20, GB: 0.10, CA: 0.08, AU: 0.06, DE: 0.05, AE: 0.05, SG: 0.04, NZ: 0.07}  # ASSUMPTION: "other" 7% is modelled as NZ
+  cross_timezone_share: 0.30              # ASSUMPTION: 30% of couples span two time zones
+  consent_email: 0.70                     # ASSUMPTION
+  consent_push: 0.40                      # ASSUMPTION
+  consent_offers_given_email: 0.60        # ASSUMPTION: 60% of email consenters also opt in to offers
+  channel_mix: {whatsapp: 0.65, instagram: 0.15, copy_link: 0.20}   # ASSUMPTION
+  hourly_activity: [2,1,1,1,1,1,2,3,4,5,6,7,9,10,7,6,6,7,8,9,10,11,9,5]  # ASSUMPTION: local-time weights, peaks at 13:00 and 21:00
+  max_calibration_gap_points: 3.0         # PLAN: allowed gap vs the appendix
+
+chaos:
+  duplicate: 0.02                         # ASSUMPTION
+  out_of_order: 0.01                      # ASSUMPTION
+  out_of_order_max_hours: 2               # ASSUMPTION
+  missing_timezone: 0.005                 # ASSUMPTION
+  orphan_join: 0.003                      # ASSUMPTION
+
+country_timezones:                        # ASSUMPTION: the main zone, used when an event has none
+  IN: Asia/Kolkata
+  US: America/New_York
+  GB: Europe/London
+  CA: America/Toronto
+  AU: Australia/Sydney
+  DE: Europe/Berlin
+  AE: Asia/Dubai
+  SG: Asia/Singapore
+  NZ: Pacific/Auckland
+fallback_timezone: UTC                    # ASSUMPTION: unknown country
+
+response:                                 # effect of the machine; see sim/response_model.py
+  nudge_window_hours: 24                  # ASSUMPTION: a nudge works for 24h after delivery
+  lift: {S0: 1.6, S1: 1.5, S2: 1.4, S3: 1.2}   # ASSUMPTION: hazard multipliers (S0 acts on sharing, S1-S3 on joining)
+  deferred_bonus: 1.10                    # ASSUMPTION: a nudge moved out of quiet hours is 10% more effective
+  in_app_multiplier: 0.5                  # ASSUMPTION: an in-app card is half as effective
+  recovered_week2_multiplier: 0.85        # ASSUMPTION: recovered couples are more hesitant
+  week1_plan_points: 0.08                 # ASSUMPTION: the week-1 plan adds 8 points to week-2 return
+  k1_multiplier: 1.3                      # ASSUMPTION: a well-timed offer lifts Plus among eligible couples
+  scenarios: {pessimistic: 0.5, expected: 1.0, optimistic: 1.5}   # ASSUMPTION: scales every lift
+  replications: 40                        # ASSUMPTION: simulated worlds averaged per scenario
+
+costs:
+  founder_rupees_per_hour: 300            # ASSUMPTION: value of a student founder's hour
+  founder_hours_per_week: 2.5             # PLAN target
+  tools_rupees_per_month: 1500            # PLAN target ceiling; see RUN_SHEET.md for the line items
+  weeks_per_month: 4.345                  # ASSUMPTION: calendar average
+
+allocator:
+  signups_per_founder_hour:               # ASSUMPTION: replace with logged data from the Find page
+    search: 6.0
+    instagram: 5.0
+    reddit: 7.0
+    product_hunt: 8.0
+    word_of_mouth: 4.0
+  exploration_share: 0.15                 # ASSUMPTION: 15% of time keeps testing every channel

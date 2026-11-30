@@ -1,0 +1,74 @@
+# From the case, pages 9 and 11.
+palette:
+  ink: "#2B1E1C"
+  paper: "#F4E8D0"
+  paper_light: "#FFF8EA"
+  terracotta: "#B8674F"
+  sage: "#8A9A72"
+  butter: "#E2B359"
+  cocoa: "#7A5A48"
+  starlight: "#1B1F3A"
+font: assets/PixelifySans.ttf
+
+voice:
+  sounds_like:
+    - "Make it feel like the same room."
+    - "Rohan is missing you."
+    - "One of you pays, you both get it."
+  never_like:
+    - "Revolutionise your relationship!"
+    - "Unlock premium engagement features."
+  rules:
+    - "Cosy, but clear about what a feature does."
+    - "Flirty is fine; explicit never is."
+    - "Explain any Soultied-only word the first time it appears."
+    - "Name streaming services in words, never with logos."
+    - "No guilt, no hype, no countdown pressure."
+    - "No testimonials, reviews, user numbers or claims that cannot be checked."
+
+banned_phrases:
+  - revolutionise
+  - revolutionize
+  - unlock
+  - premium engagement
+  - game-changer
+  - game changer
+  - soulmate guaranteed
+  - seamless
+  - supercharge
+  - "don't miss out"
+  - last chance
+  - act now
+  - limited time
+  - best app
+  - "#1"
+  - thousands of couples
+  - real couples love
+  - couples love us
+  - save your relationship
+explicit_terms: [sex, sexy, nude, nudes, naked, horny, nsfw]
+guilt_phrases: ["you forgot", "you abandoned", "disappointed in you", "how could you", "your partner is sad"]
+logo_references: ["netflix logo", "prime logo", "logo of", "service logo", "🅽", "🎬netflix"]
+allowed_acronyms: [AI, UPI, OK, TV, URL, USA, UK, HBO, LIV, ZEE5]
+unverifiable_patterns:
+  - "\\b\\d[\\d,]*\\+? (couples|users|people) (love|use|trust|joined)"
+  - "\\b(proven|guaranteed|scientifically)\\b"
+  - "\\b\\d+% of couples\\b"
+
+# `match` finds the term; one of `explained_by` must appear in the same message.
+glossary:
+  stitches:
+    match: "(?i)\\bstitches\\b"
+    explained_by: ["currency for decorating", "currency to decorate"]
+  after_dark:
+    match: "\\bAfter dark\\b"
+    explained_by: ["flirtier questions"]
+  fire:
+    match: "(?i)\\b(the|your) fire\\b"
+    explained_by: ["days you both showed up", "days you both show up"]
+  place:
+    match: "(?i)\\b(your|our|a|the|my) place\\b"
+    explained_by: ["shared pixel room", "shared pixel-art room", "room for the two of you", "room for two"]
+  plus:
+    match: "\\bPlus\\b"
+    explained_by: ["unlimited movie nights", "as many movie nights as you like", "all 14 games", "the paid version", "paid plan"]
