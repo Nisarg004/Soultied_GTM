@@ -242,3 +242,19 @@ def test_room_cards_have_the_right_sizes_and_only_warm_colours(tmp_path):
 
 def test_all_eight_colourways_differ(tmp_path):
     assert len({render_card("A", i, tmp_path, f"c{i}")[0].read_bytes() for i in range(8)}) == 8
+
+
+def test_card_text_never_uses_ligatures():
+    from gtm.render.room_card import font
+
+    face = font(60)
+    assert face.getlength("fi") == pytest.approx(face.getlength("f") + face.getlength("i"), abs=2)
+
+
+def test_names_the_font_cannot_draw_use_the_default(tmp_path):
+    from gtm.render.room_card import drawable
+
+    assert drawable("Sofia") and drawable("Zoë O'Neil")
+    assert not drawable("आन्या") and not drawable("王")
+    a = render_card("आन्या", 0, tmp_path, "a")[0].read_bytes()
+    assert a == render_card(None, 0, tmp_path, "b")[0].read_bytes()

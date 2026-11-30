@@ -191,9 +191,17 @@ def draw_scene(height: int, look: Look) -> Image.Image:
 
 
 def font(size: int, weight: str = "Regular") -> ImageFont.FreeTypeFont:
-    face = ImageFont.truetype(str(ROOT / brand()["font"]), size)
+    # The basic layout has no ligatures. This font's "fi" ligature looks like an "A" ("SoAa").
+    face = ImageFont.truetype(str(ROOT / brand()["font"]), size, layout_engine=ImageFont.Layout.BASIC)
     face.set_variation_by_name(weight)
     return face
+
+
+def drawable(text: str) -> bool:
+    """False if the font would draw any character as an empty box."""
+    face = font(40)
+    missing = bytes(face.getmask("\uffff"))
+    return all(ch == " " or bytes(face.getmask(ch)) != missing for ch in text)
 
 
 def _centred(draw: ImageDraw.ImageDraw, y: int, text: str, size: int, fill: RGB, width: int, weight: str) -> None:
@@ -208,6 +216,8 @@ def render_card(name: str | None, colourway: int, folder: Path, stem: str) -> li
     """Write the square and story cards and return their paths."""
     words = shared_text()["room_card"]
     inviter = clean_name(name, shared_text()["card_name"])
+    if not drawable(inviter):
+        inviter = shared_text()["card_name"]
     look = LOOKS[colourway % len(LOOKS)]
     folder.mkdir(parents=True, exist_ok=True)
     paths = []

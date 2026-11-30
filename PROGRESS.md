@@ -90,3 +90,19 @@ The K1–K4 triggers, rules and copy were built in Phases 3–4. This phase adde
 ```
 tests: 223 passed
 ```
+
+## Phase 8: Simulation and impact. DONE
+Baseline vs machine on the same couples, averaged over 40 seeded worlds. No assumption was tuned to reach a target. `make impact` takes about 20s and writes `out/impact.csv` and `out/charts/`.
+```
+Scenario (8 weeks)                        Seat rate  Whole couples  Plus   Seat lift
+Baseline (machine off)                       42.4%       272        20.0      -
+Pessimistic, approved once a day (v1)        43.8%       302        23.8    +1.6
+Expected,    approved once a day (v1)        45.2%       333        27.4    +3.2
+Optimistic,  approved once a day (v1)        46.5%       364        31.1    +4.6
+Expected, Tier B (sent on time)              47.9%       350        28.8    +6.2
+```
+- Approving once a day halves the Seat lift. Tier B gets it back.
+- A 10% holdout would need about 117 weeks to prove the v1 lift. Even with Tier B and a 50% holdout, it takes about 12 weeks. Use a 50% holdout to learn and 10% to monitor.
+- "Seat lift" compares the same couples with the machine on and off. The live dashboard measures treated vs holdout.
+- Not modelled: the daily message cap, and approval delays for Week-1 and Keep messages. Both make the results slightly optimistic.
+- The response model's biggest assumption is that a nudge lifts the average join hazard, including for couples who would otherwise never join.
