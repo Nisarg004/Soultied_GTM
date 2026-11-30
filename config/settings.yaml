@@ -140,7 +140,6 @@ find:
 
 clock:
   demo_speed: 3600          # simulated seconds per real second
-  demo_live_days: 9         # everything before this window is bulk-loaded
   pause_on_demo_draft: true # freeze time when a demo couple's draft needs the founder
 
 dashboard:

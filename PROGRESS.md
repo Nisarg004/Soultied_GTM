@@ -25,3 +25,14 @@ $ python -c "from gtm.schema import Event"   -> ok
 case page 11 example event       -> validates (tests/test_schema.py)
 ```
 Open: live Claude, Gemini and Bluesky calls are untested because there are no keys on this machine.
+
+## Phase 1: Synthetic world. DONE
+Built the seeded hidden world (`sim/world.py`), event generation with chaos mode, the 9 fictional demo couples, and the calibration gate. Outcome draws are stratified to cut random noise; the rates themselves aren't changed.
+```
+$ python -m sim.generate --seed 42 --weeks 8 --out data/events.jsonl   -> 10,509 events in 0.2s
+$ python -m sim.calibrate                                              -> exit 0
+Sign-up -> place built                   74.5%     74.4%   +0.1  ok
+Place -> second seat (7 days)            42.4%     42.6%   -0.2  ok
+Second seat -> both back, week 2         44.0%     43.9%   +0.1  ok
+Week 2 -> Plus in 30 days                 7.3%      7.3%   +0.0  ok
+```

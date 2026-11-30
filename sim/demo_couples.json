@@ -1,0 +1,1465 @@
+{
+ "note": "Every couple here is fictional. Aanya and Rohan are Soultied's made-up demo couple.",
+ "live_start": "2026-11-21T00:00:00+00:00",
+ "couples": [
+  {
+   "place_id": "plc_aanya_rohan",
+   "fictional": true,
+   "shows": "The Seat path",
+   "profiles": [
+    {
+     "user_id": "usr_aanya_rohan_1",
+     "name": "Aanya",
+     "colourway": 0
+    },
+    {
+     "user_id": "usr_aanya_rohan_2",
+     "name": "Rohan",
+     "colourway": 1
+    }
+   ],
+   "events": [
+    {
+     "event": "place_created",
+     "at": "2026-11-21T10:00:00+05:30",
+     "place_id": "plc_aanya_rohan",
+     "user_id": "usr_aanya_rohan_1",
+     "country": "IN",
+     "timezone": "Asia/Kolkata",
+     "source": "reddit",
+     "channel": "whatsapp",
+     "consent": {
+      "email": true,
+      "push": false
+     },
+     "meta": {}
+    },
+    {
+     "event": "invite_shared",
+     "at": "2026-11-21T10:30:00+05:30",
+     "place_id": "plc_aanya_rohan",
+     "user_id": "usr_aanya_rohan_1",
+     "country": "IN",
+     "timezone": "Asia/Kolkata",
+     "source": "reddit",
+     "channel": "whatsapp",
+     "consent": {
+      "email": true,
+      "push": false
+     },
+     "meta": {}
+    },
+    {
+     "event": "partner_joined",
+     "at": "2026-11-22T09:30:00+05:30",
+     "place_id": "plc_aanya_rohan",
+     "user_id": "usr_aanya_rohan_2",
+     "country": "IN",
+     "timezone": "Asia/Kolkata",
+     "source": "reddit",
+     "channel": "whatsapp",
+     "consent": {
+      "email": true,
+      "push": false
+     },
+     "meta": {}
+    },
+    {
+     "event": "movie_night",
+     "at": "2026-11-24T21:00:00+05:30",
+     "place_id": "plc_aanya_rohan",
+     "user_id": "usr_aanya_rohan_1",
+     "country": "IN",
+     "timezone": "Asia/Kolkata",
+     "source": "reddit",
+     "channel": "whatsapp",
+     "consent": {
+      "email": true,
+      "push": false
+     },
+     "meta": {
+      "service": "netflix"
+     }
+    },
+    {
+     "event": "letter_opened",
+     "at": "2026-11-25T20:00:00+05:30",
+     "place_id": "plc_aanya_rohan",
+     "user_id": "usr_aanya_rohan_1",
+     "country": "IN",
+     "timezone": "Asia/Kolkata",
+     "source": "reddit",
+     "channel": "whatsapp",
+     "consent": {
+      "email": true,
+      "push": false
+     },
+     "meta": {}
+    },
+    {
+     "event": "letter_opened",
+     "at": "2026-11-26T20:00:00+05:30",
+     "place_id": "plc_aanya_rohan",
+     "user_id": "usr_aanya_rohan_2",
+     "country": "IN",
+     "timezone": "Asia/Kolkata",
+     "source": "reddit",
+     "channel": "whatsapp",
+     "consent": {
+      "email": true,
+      "push": false
+     },
+     "meta": {}
+    },
+    {
+     "event": "letter_opened",
+     "at": "2026-11-27T20:00:00+05:30",
+     "place_id": "plc_aanya_rohan",
+     "user_id": "usr_aanya_rohan_1",
+     "country": "IN",
+     "timezone": "Asia/Kolkata",
+     "source": "reddit",
+     "channel": "whatsapp",
+     "consent": {
+      "email": true,
+      "push": false
+     },
+     "meta": {}
+    },
+    {
+     "event": "letter_opened",
+     "at": "2026-11-28T20:00:00+05:30",
+     "place_id": "plc_aanya_rohan",
+     "user_id": "usr_aanya_rohan_2",
+     "country": "IN",
+     "timezone": "Asia/Kolkata",
+     "source": "reddit",
+     "channel": "whatsapp",
+     "consent": {
+      "email": true,
+      "push": false
+     },
+     "meta": {}
+    },
+    {
+     "event": "letter_opened",
+     "at": "2026-11-29T20:00:00+05:30",
+     "place_id": "plc_aanya_rohan",
+     "user_id": "usr_aanya_rohan_1",
+     "country": "IN",
+     "timezone": "Asia/Kolkata",
+     "source": "reddit",
+     "channel": "whatsapp",
+     "consent": {
+      "email": true,
+      "push": false
+     },
+     "meta": {}
+    }
+   ]
+  },
+  {
+   "place_id": "plc_never_shared",
+   "fictional": true,
+   "shows": "Leak 1a nudge",
+   "profiles": [
+    {
+     "user_id": "usr_never_shared_1",
+     "name": "Meera",
+     "colourway": 0
+    },
+    {
+     "user_id": "usr_never_shared_2",
+     "name": "Kabir",
+     "colourway": 1
+    }
+   ],
+   "events": [
+    {
+     "event": "place_created",
+     "at": "2026-11-21T14:00:00+05:30",
+     "place_id": "plc_never_shared",
+     "user_id": "usr_never_shared_1",
+     "country": "IN",
+     "timezone": "Asia/Kolkata",
+     "source": "search",
+     "channel": "whatsapp",
+     "consent": {
+      "email": true,
+      "push": false
+     },
+     "meta": {}
+    }
+   ]
+  },
+  {
+   "place_id": "plc_delhi_toronto",
+   "fictional": true,
+   "shows": "Quiet-hours deferral across two zones",
+   "profiles": [
+    {
+     "user_id": "usr_delhi_toronto_1",
+     "name": "Ishaan",
+     "colourway": 0
+    },
+    {
+     "user_id": "usr_delhi_toronto_2",
+     "name": "Tara",
+     "colourway": 1
+    }
+   ],
+   "events": [
+    {
+     "event": "place_created",
+     "at": "2026-11-20T21:00:00+05:30",
+     "place_id": "plc_delhi_toronto",
+     "user_id": "usr_delhi_toronto_1",
+     "country": "IN",
+     "timezone": "Asia/Kolkata",
+     "source": "word_of_mouth",
+     "channel": "whatsapp",
+     "consent": {
+      "email": true,
+      "push": false
+     },
+     "meta": {}
+    },
+    {
+     "event": "invite_shared",
+     "at": "2026-11-20T21:20:00+05:30",
+     "place_id": "plc_delhi_toronto",
+     "user_id": "usr_delhi_toronto_1",
+     "country": "IN",
+     "timezone": "Asia/Kolkata",
+     "source": "word_of_mouth",
+     "channel": "whatsapp",
+     "consent": {
+      "email": true,
+      "push": false
+     },
+     "meta": {}
+    },
+    {
+     "event": "partner_joined",
+     "at": "2026-11-20T16:40:00-05:00",
+     "place_id": "plc_delhi_toronto",
+     "user_id": "usr_delhi_toronto_2",
+     "country": "CA",
+     "timezone": "America/Toronto",
+     "source": "word_of_mouth",
+     "channel": "whatsapp",
+     "consent": {
+      "email": true,
+      "push": false
+     },
+     "meta": {}
+    }
+   ]
+  },
+  {
+   "place_id": "plc_no_consent",
+   "fictional": true,
+   "shows": "In-app card, no email",
+   "profiles": [
+    {
+     "user_id": "usr_no_consent_1",
+     "name": "Zoya",
+     "colourway": 0
+    },
+    {
+     "user_id": "usr_no_consent_2",
+     "name": "Arjun",
+     "colourway": 1
+    }
+   ],
+   "events": [
+    {
+     "event": "place_created",
+     "at": "2026-11-21T10:30:00+05:30",
+     "place_id": "plc_no_consent",
+     "user_id": "usr_no_consent_1",
+     "country": "IN",
+     "timezone": "Asia/Kolkata",
+     "source": "reddit",
+     "channel": "whatsapp",
+     "consent": {
+      "email": false,
+      "push": false
+     },
+     "meta": {}
+    },
+    {
+     "event": "invite_shared",
+     "at": "2026-11-21T10:50:00+05:30",
+     "place_id": "plc_no_consent",
+     "user_id": "usr_no_consent_1",
+     "country": "IN",
+     "timezone": "Asia/Kolkata",
+     "source": "reddit",
+     "channel": "whatsapp",
+     "consent": {
+      "email": false,
+      "push": false
+     },
+     "meta": {}
+    }
+   ]
+  },
+  {
+   "place_id": "plc_movie_limit",
+   "fictional": true,
+   "shows": "Plus offer after a shared limit",
+   "profiles": [
+    {
+     "user_id": "usr_movie_limit_1",
+     "name": "Nina",
+     "colourway": 0
+    },
+    {
+     "user_id": "usr_movie_limit_2",
+     "name": "Leo",
+     "colourway": 1
+    }
+   ],
+   "events": [
+    {
+     "event": "place_created",
+     "at": "2026-11-07T18:00:00+05:30",
+     "place_id": "plc_movie_limit",
+     "user_id": "usr_movie_limit_1",
+     "country": "IN",
+     "timezone": "Asia/Kolkata",
+     "source": "reddit",
+     "channel": "whatsapp",
+     "consent": {
+      "email": true,
+      "push": false
+     },
+     "meta": {
+      "consent_purposes": [
+       "couple_updates",
+       "offers"
+      ]
+     }
+    },
+    {
+     "event": "invite_shared",
+     "at": "2026-11-07T18:10:00+05:30",
+     "place_id": "plc_movie_limit",
+     "user_id": "usr_movie_limit_1",
+     "country": "IN",
+     "timezone": "Asia/Kolkata",
+     "source": "reddit",
+     "channel": "whatsapp",
+     "consent": {
+      "email": true,
+      "push": false
+     },
+     "meta": {
+      "consent_purposes": [
+       "couple_updates",
+       "offers"
+      ]
+     }
+    },
+    {
+     "event": "partner_joined",
+     "at": "2026-11-08T20:00:00+05:30",
+     "place_id": "plc_movie_limit",
+     "user_id": "usr_movie_limit_2",
+     "country": "IN",
+     "timezone": "Asia/Kolkata",
+     "source": "reddit",
+     "channel": "whatsapp",
+     "consent": {
+      "email": true,
+      "push": false
+     },
+     "meta": {
+      "consent_purposes": [
+       "couple_updates",
+       "offers"
+      ]
+     }
+    },
+    {
+     "event": "letter_opened",
+     "at": "2026-11-17T20:30:00+05:30",
+     "place_id": "plc_movie_limit",
+     "user_id": "usr_movie_limit_1",
+     "country": "IN",
+     "timezone": "Asia/Kolkata",
+     "source": "reddit",
+     "channel": "whatsapp",
+     "consent": {
+      "email": true,
+      "push": false
+     },
+     "meta": {
+      "consent_purposes": [
+       "couple_updates",
+       "offers"
+      ]
+     }
+    },
+    {
+     "event": "letter_opened",
+     "at": "2026-11-18T20:30:00+05:30",
+     "place_id": "plc_movie_limit",
+     "user_id": "usr_movie_limit_2",
+     "country": "IN",
+     "timezone": "Asia/Kolkata",
+     "source": "reddit",
+     "channel": "whatsapp",
+     "consent": {
+      "email": true,
+      "push": false
+     },
+     "meta": {
+      "consent_purposes": [
+       "couple_updates",
+       "offers"
+      ]
+     }
+    },
+    {
+     "event": "letter_opened",
+     "at": "2026-11-19T20:30:00+05:30",
+     "place_id": "plc_movie_limit",
+     "user_id": "usr_movie_limit_1",
+     "country": "IN",
+     "timezone": "Asia/Kolkata",
+     "source": "reddit",
+     "channel": "whatsapp",
+     "consent": {
+      "email": true,
+      "push": false
+     },
+     "meta": {
+      "consent_purposes": [
+       "couple_updates",
+       "offers"
+      ]
+     }
+    },
+    {
+     "event": "letter_opened",
+     "at": "2026-11-20T20:30:00+05:30",
+     "place_id": "plc_movie_limit",
+     "user_id": "usr_movie_limit_2",
+     "country": "IN",
+     "timezone": "Asia/Kolkata",
+     "source": "reddit",
+     "channel": "whatsapp",
+     "consent": {
+      "email": true,
+      "push": false
+     },
+     "meta": {
+      "consent_purposes": [
+       "couple_updates",
+       "offers"
+      ]
+     }
+    },
+    {
+     "event": "letter_opened",
+     "at": "2026-11-21T20:30:00+05:30",
+     "place_id": "plc_movie_limit",
+     "user_id": "usr_movie_limit_1",
+     "country": "IN",
+     "timezone": "Asia/Kolkata",
+     "source": "reddit",
+     "channel": "whatsapp",
+     "consent": {
+      "email": true,
+      "push": false
+     },
+     "meta": {
+      "consent_purposes": [
+       "couple_updates",
+       "offers"
+      ]
+     }
+    },
+    {
+     "event": "letter_opened",
+     "at": "2026-11-22T20:30:00+05:30",
+     "place_id": "plc_movie_limit",
+     "user_id": "usr_movie_limit_2",
+     "country": "IN",
+     "timezone": "Asia/Kolkata",
+     "source": "reddit",
+     "channel": "whatsapp",
+     "consent": {
+      "email": true,
+      "push": false
+     },
+     "meta": {
+      "consent_purposes": [
+       "couple_updates",
+       "offers"
+      ]
+     }
+    },
+    {
+     "event": "movie_night",
+     "at": "2026-11-10T21:00:00+05:30",
+     "place_id": "plc_movie_limit",
+     "user_id": "usr_movie_limit_1",
+     "country": "IN",
+     "timezone": "Asia/Kolkata",
+     "source": "reddit",
+     "channel": "whatsapp",
+     "consent": {
+      "email": true,
+      "push": false
+     },
+     "meta": {
+      "service": "netflix",
+      "consent_purposes": [
+       "couple_updates",
+       "offers"
+      ]
+     }
+    },
+    {
+     "event": "movie_night",
+     "at": "2026-11-14T21:00:00+05:30",
+     "place_id": "plc_movie_limit",
+     "user_id": "usr_movie_limit_2",
+     "country": "IN",
+     "timezone": "Asia/Kolkata",
+     "source": "reddit",
+     "channel": "whatsapp",
+     "consent": {
+      "email": true,
+      "push": false
+     },
+     "meta": {
+      "service": "netflix",
+      "consent_purposes": [
+       "couple_updates",
+       "offers"
+      ]
+     }
+    },
+    {
+     "event": "movie_night",
+     "at": "2026-11-18T21:00:00+05:30",
+     "place_id": "plc_movie_limit",
+     "user_id": "usr_movie_limit_1",
+     "country": "IN",
+     "timezone": "Asia/Kolkata",
+     "source": "reddit",
+     "channel": "whatsapp",
+     "consent": {
+      "email": true,
+      "push": false
+     },
+     "meta": {
+      "service": "prime video",
+      "consent_purposes": [
+       "couple_updates",
+       "offers"
+      ]
+     }
+    },
+    {
+     "event": "limit_reached",
+     "at": "2026-11-22T20:45:00+05:30",
+     "place_id": "plc_movie_limit",
+     "user_id": "usr_movie_limit_2",
+     "country": "IN",
+     "timezone": "Asia/Kolkata",
+     "source": "reddit",
+     "channel": "whatsapp",
+     "consent": {
+      "email": true,
+      "push": false
+     },
+     "meta": {
+      "limit": "movie_nights",
+      "consent_purposes": [
+       "couple_updates",
+       "offers"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "place_id": "plc_already_plus",
+   "fictional": true,
+   "shows": "No upsell for a Plus couple",
+   "profiles": [
+    {
+     "user_id": "usr_already_plus_1",
+     "name": "Dev",
+     "colourway": 0
+    },
+    {
+     "user_id": "usr_already_plus_2",
+     "name": "Anika",
+     "colourway": 1
+    }
+   ],
+   "events": [
+    {
+     "event": "place_created",
+     "at": "2026-11-01T18:00:00+05:30",
+     "place_id": "plc_already_plus",
+     "user_id": "usr_already_plus_1",
+     "country": "IN",
+     "timezone": "Asia/Kolkata",
+     "source": "reddit",
+     "channel": "whatsapp",
+     "consent": {
+      "email": true,
+      "push": false
+     },
+     "meta": {
+      "consent_purposes": [
+       "couple_updates",
+       "offers"
+      ]
+     }
+    },
+    {
+     "event": "invite_shared",
+     "at": "2026-11-01T18:10:00+05:30",
+     "place_id": "plc_already_plus",
+     "user_id": "usr_already_plus_1",
+     "country": "IN",
+     "timezone": "Asia/Kolkata",
+     "source": "reddit",
+     "channel": "whatsapp",
+     "consent": {
+      "email": true,
+      "push": false
+     },
+     "meta": {
+      "consent_purposes": [
+       "couple_updates",
+       "offers"
+      ]
+     }
+    },
+    {
+     "event": "partner_joined",
+     "at": "2026-11-02T20:00:00+05:30",
+     "place_id": "plc_already_plus",
+     "user_id": "usr_already_plus_2",
+     "country": "IN",
+     "timezone": "Asia/Kolkata",
+     "source": "reddit",
+     "channel": "whatsapp",
+     "consent": {
+      "email": true,
+      "push": false
+     },
+     "meta": {
+      "consent_purposes": [
+       "couple_updates",
+       "offers"
+      ]
+     }
+    },
+    {
+     "event": "letter_opened",
+     "at": "2026-11-17T19:30:00+05:30",
+     "place_id": "plc_already_plus",
+     "user_id": "usr_already_plus_1",
+     "country": "IN",
+     "timezone": "Asia/Kolkata",
+     "source": "reddit",
+     "channel": "whatsapp",
+     "consent": {
+      "email": true,
+      "push": false
+     },
+     "meta": {
+      "consent_purposes": [
+       "couple_updates",
+       "offers"
+      ]
+     }
+    },
+    {
+     "event": "letter_opened",
+     "at": "2026-11-18T19:30:00+05:30",
+     "place_id": "plc_already_plus",
+     "user_id": "usr_already_plus_2",
+     "country": "IN",
+     "timezone": "Asia/Kolkata",
+     "source": "reddit",
+     "channel": "whatsapp",
+     "consent": {
+      "email": true,
+      "push": false
+     },
+     "meta": {
+      "consent_purposes": [
+       "couple_updates",
+       "offers"
+      ]
+     }
+    },
+    {
+     "event": "letter_opened",
+     "at": "2026-11-19T19:30:00+05:30",
+     "place_id": "plc_already_plus",
+     "user_id": "usr_already_plus_1",
+     "country": "IN",
+     "timezone": "Asia/Kolkata",
+     "source": "reddit",
+     "channel": "whatsapp",
+     "consent": {
+      "email": true,
+      "push": false
+     },
+     "meta": {
+      "consent_purposes": [
+       "couple_updates",
+       "offers"
+      ]
+     }
+    },
+    {
+     "event": "letter_opened",
+     "at": "2026-11-20T19:30:00+05:30",
+     "place_id": "plc_already_plus",
+     "user_id": "usr_already_plus_2",
+     "country": "IN",
+     "timezone": "Asia/Kolkata",
+     "source": "reddit",
+     "channel": "whatsapp",
+     "consent": {
+      "email": true,
+      "push": false
+     },
+     "meta": {
+      "consent_purposes": [
+       "couple_updates",
+       "offers"
+      ]
+     }
+    },
+    {
+     "event": "letter_opened",
+     "at": "2026-11-21T19:30:00+05:30",
+     "place_id": "plc_already_plus",
+     "user_id": "usr_already_plus_1",
+     "country": "IN",
+     "timezone": "Asia/Kolkata",
+     "source": "reddit",
+     "channel": "whatsapp",
+     "consent": {
+      "email": true,
+      "push": false
+     },
+     "meta": {
+      "consent_purposes": [
+       "couple_updates",
+       "offers"
+      ]
+     }
+    },
+    {
+     "event": "letter_opened",
+     "at": "2026-11-22T19:30:00+05:30",
+     "place_id": "plc_already_plus",
+     "user_id": "usr_already_plus_2",
+     "country": "IN",
+     "timezone": "Asia/Kolkata",
+     "source": "reddit",
+     "channel": "whatsapp",
+     "consent": {
+      "email": true,
+      "push": false
+     },
+     "meta": {
+      "consent_purposes": [
+       "couple_updates",
+       "offers"
+      ]
+     }
+    },
+    {
+     "event": "plus_started",
+     "at": "2026-11-18T20:00:00+05:30",
+     "place_id": "plc_already_plus",
+     "user_id": "usr_already_plus_1",
+     "country": "IN",
+     "timezone": "Asia/Kolkata",
+     "source": "reddit",
+     "channel": "whatsapp",
+     "consent": {
+      "email": true,
+      "push": false
+     },
+     "meta": {
+      "plan": "yearly",
+      "expires_at": "2027-11-18T20:00:00+05:30",
+      "consent_purposes": [
+       "couple_updates",
+       "offers"
+      ]
+     }
+    },
+    {
+     "event": "limit_reached",
+     "at": "2026-11-22T20:15:00+05:30",
+     "place_id": "plc_already_plus",
+     "user_id": "usr_already_plus_1",
+     "country": "IN",
+     "timezone": "Asia/Kolkata",
+     "source": "reddit",
+     "channel": "whatsapp",
+     "consent": {
+      "email": true,
+      "push": false
+     },
+     "meta": {
+      "limit": "games",
+      "consent_purposes": [
+       "couple_updates",
+       "offers"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "place_id": "plc_quiet",
+   "fictional": true,
+   "shows": "One gentle win-back",
+   "profiles": [
+    {
+     "user_id": "usr_quiet_1",
+     "name": "Sara",
+     "colourway": 0
+    },
+    {
+     "user_id": "usr_quiet_2",
+     "name": "Vikram",
+     "colourway": 1
+    }
+   ],
+   "events": [
+    {
+     "event": "place_created",
+     "at": "2026-11-03T18:00:00+05:30",
+     "place_id": "plc_quiet",
+     "user_id": "usr_quiet_1",
+     "country": "IN",
+     "timezone": "Asia/Kolkata",
+     "source": "reddit",
+     "channel": "whatsapp",
+     "consent": {
+      "email": true,
+      "push": false
+     },
+     "meta": {
+      "consent_purposes": [
+       "couple_updates",
+       "offers"
+      ]
+     }
+    },
+    {
+     "event": "invite_shared",
+     "at": "2026-11-03T18:10:00+05:30",
+     "place_id": "plc_quiet",
+     "user_id": "usr_quiet_1",
+     "country": "IN",
+     "timezone": "Asia/Kolkata",
+     "source": "reddit",
+     "channel": "whatsapp",
+     "consent": {
+      "email": true,
+      "push": false
+     },
+     "meta": {
+      "consent_purposes": [
+       "couple_updates",
+       "offers"
+      ]
+     }
+    },
+    {
+     "event": "partner_joined",
+     "at": "2026-11-04T20:00:00+05:30",
+     "place_id": "plc_quiet",
+     "user_id": "usr_quiet_2",
+     "country": "IN",
+     "timezone": "Asia/Kolkata",
+     "source": "reddit",
+     "channel": "whatsapp",
+     "consent": {
+      "email": true,
+      "push": false
+     },
+     "meta": {
+      "consent_purposes": [
+       "couple_updates",
+       "offers"
+      ]
+     }
+    },
+    {
+     "event": "letter_opened",
+     "at": "2026-11-05T20:00:00+05:30",
+     "place_id": "plc_quiet",
+     "user_id": "usr_quiet_1",
+     "country": "IN",
+     "timezone": "Asia/Kolkata",
+     "source": "reddit",
+     "channel": "whatsapp",
+     "consent": {
+      "email": true,
+      "push": false
+     },
+     "meta": {
+      "consent_purposes": [
+       "couple_updates",
+       "offers"
+      ]
+     }
+    },
+    {
+     "event": "letter_opened",
+     "at": "2026-11-06T20:00:00+05:30",
+     "place_id": "plc_quiet",
+     "user_id": "usr_quiet_2",
+     "country": "IN",
+     "timezone": "Asia/Kolkata",
+     "source": "reddit",
+     "channel": "whatsapp",
+     "consent": {
+      "email": true,
+      "push": false
+     },
+     "meta": {
+      "consent_purposes": [
+       "couple_updates",
+       "offers"
+      ]
+     }
+    },
+    {
+     "event": "letter_opened",
+     "at": "2026-11-07T20:00:00+05:30",
+     "place_id": "plc_quiet",
+     "user_id": "usr_quiet_1",
+     "country": "IN",
+     "timezone": "Asia/Kolkata",
+     "source": "reddit",
+     "channel": "whatsapp",
+     "consent": {
+      "email": true,
+      "push": false
+     },
+     "meta": {
+      "consent_purposes": [
+       "couple_updates",
+       "offers"
+      ]
+     }
+    },
+    {
+     "event": "letter_opened",
+     "at": "2026-11-08T20:00:00+05:30",
+     "place_id": "plc_quiet",
+     "user_id": "usr_quiet_2",
+     "country": "IN",
+     "timezone": "Asia/Kolkata",
+     "source": "reddit",
+     "channel": "whatsapp",
+     "consent": {
+      "email": true,
+      "push": false
+     },
+     "meta": {
+      "consent_purposes": [
+       "couple_updates",
+       "offers"
+      ]
+     }
+    },
+    {
+     "event": "movie_night",
+     "at": "2026-11-15T20:00:00+05:30",
+     "place_id": "plc_quiet",
+     "user_id": "usr_quiet_1",
+     "country": "IN",
+     "timezone": "Asia/Kolkata",
+     "source": "reddit",
+     "channel": "whatsapp",
+     "consent": {
+      "email": true,
+      "push": false
+     },
+     "meta": {
+      "service": "jiohotstar",
+      "consent_purposes": [
+       "couple_updates",
+       "offers"
+      ]
+     }
+    },
+    {
+     "event": "went_quiet",
+     "at": "2026-11-22T20:00:00+05:30",
+     "place_id": "plc_quiet",
+     "user_id": "usr_quiet_1",
+     "country": "IN",
+     "timezone": "Asia/Kolkata",
+     "source": "reddit",
+     "channel": "whatsapp",
+     "consent": {
+      "email": true,
+      "push": false
+     },
+     "meta": {
+      "consent_purposes": [
+       "couple_updates",
+       "offers"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "place_id": "plc_in_renewal",
+   "fictional": true,
+   "shows": "India Plus code ends in 5 days",
+   "profiles": [
+    {
+     "user_id": "usr_in_renewal_1",
+     "name": "Riya",
+     "colourway": 0
+    },
+    {
+     "user_id": "usr_in_renewal_2",
+     "name": "Neel",
+     "colourway": 1
+    }
+   ],
+   "events": [
+    {
+     "event": "place_created",
+     "at": "2026-10-20T18:00:00+05:30",
+     "place_id": "plc_in_renewal",
+     "user_id": "usr_in_renewal_1",
+     "country": "IN",
+     "timezone": "Asia/Kolkata",
+     "source": "reddit",
+     "channel": "whatsapp",
+     "consent": {
+      "email": true,
+      "push": false
+     },
+     "meta": {}
+    },
+    {
+     "event": "invite_shared",
+     "at": "2026-10-20T18:10:00+05:30",
+     "place_id": "plc_in_renewal",
+     "user_id": "usr_in_renewal_1",
+     "country": "IN",
+     "timezone": "Asia/Kolkata",
+     "source": "reddit",
+     "channel": "whatsapp",
+     "consent": {
+      "email": true,
+      "push": false
+     },
+     "meta": {}
+    },
+    {
+     "event": "partner_joined",
+     "at": "2026-10-21T20:00:00+05:30",
+     "place_id": "plc_in_renewal",
+     "user_id": "usr_in_renewal_2",
+     "country": "IN",
+     "timezone": "Asia/Kolkata",
+     "source": "reddit",
+     "channel": "whatsapp",
+     "consent": {
+      "email": true,
+      "push": false
+     },
+     "meta": {}
+    },
+    {
+     "event": "letter_opened",
+     "at": "2026-10-22T20:00:00+05:30",
+     "place_id": "plc_in_renewal",
+     "user_id": "usr_in_renewal_1",
+     "country": "IN",
+     "timezone": "Asia/Kolkata",
+     "source": "reddit",
+     "channel": "whatsapp",
+     "consent": {
+      "email": true,
+      "push": false
+     },
+     "meta": {}
+    },
+    {
+     "event": "letter_opened",
+     "at": "2026-10-24T20:00:00+05:30",
+     "place_id": "plc_in_renewal",
+     "user_id": "usr_in_renewal_1",
+     "country": "IN",
+     "timezone": "Asia/Kolkata",
+     "source": "reddit",
+     "channel": "whatsapp",
+     "consent": {
+      "email": true,
+      "push": false
+     },
+     "meta": {}
+    },
+    {
+     "event": "letter_opened",
+     "at": "2026-10-26T20:00:00+05:30",
+     "place_id": "plc_in_renewal",
+     "user_id": "usr_in_renewal_1",
+     "country": "IN",
+     "timezone": "Asia/Kolkata",
+     "source": "reddit",
+     "channel": "whatsapp",
+     "consent": {
+      "email": true,
+      "push": false
+     },
+     "meta": {}
+    },
+    {
+     "event": "letter_opened",
+     "at": "2026-10-28T20:00:00+05:30",
+     "place_id": "plc_in_renewal",
+     "user_id": "usr_in_renewal_1",
+     "country": "IN",
+     "timezone": "Asia/Kolkata",
+     "source": "reddit",
+     "channel": "whatsapp",
+     "consent": {
+      "email": true,
+      "push": false
+     },
+     "meta": {}
+    },
+    {
+     "event": "letter_opened",
+     "at": "2026-10-30T20:00:00+05:30",
+     "place_id": "plc_in_renewal",
+     "user_id": "usr_in_renewal_1",
+     "country": "IN",
+     "timezone": "Asia/Kolkata",
+     "source": "reddit",
+     "channel": "whatsapp",
+     "consent": {
+      "email": true,
+      "push": false
+     },
+     "meta": {}
+    },
+    {
+     "event": "letter_opened",
+     "at": "2026-11-01T20:00:00+05:30",
+     "place_id": "plc_in_renewal",
+     "user_id": "usr_in_renewal_1",
+     "country": "IN",
+     "timezone": "Asia/Kolkata",
+     "source": "reddit",
+     "channel": "whatsapp",
+     "consent": {
+      "email": true,
+      "push": false
+     },
+     "meta": {}
+    },
+    {
+     "event": "letter_opened",
+     "at": "2026-11-03T20:00:00+05:30",
+     "place_id": "plc_in_renewal",
+     "user_id": "usr_in_renewal_1",
+     "country": "IN",
+     "timezone": "Asia/Kolkata",
+     "source": "reddit",
+     "channel": "whatsapp",
+     "consent": {
+      "email": true,
+      "push": false
+     },
+     "meta": {}
+    },
+    {
+     "event": "letter_opened",
+     "at": "2026-11-05T20:00:00+05:30",
+     "place_id": "plc_in_renewal",
+     "user_id": "usr_in_renewal_1",
+     "country": "IN",
+     "timezone": "Asia/Kolkata",
+     "source": "reddit",
+     "channel": "whatsapp",
+     "consent": {
+      "email": true,
+      "push": false
+     },
+     "meta": {}
+    },
+    {
+     "event": "letter_opened",
+     "at": "2026-11-07T20:00:00+05:30",
+     "place_id": "plc_in_renewal",
+     "user_id": "usr_in_renewal_1",
+     "country": "IN",
+     "timezone": "Asia/Kolkata",
+     "source": "reddit",
+     "channel": "whatsapp",
+     "consent": {
+      "email": true,
+      "push": false
+     },
+     "meta": {}
+    },
+    {
+     "event": "letter_opened",
+     "at": "2026-11-09T20:00:00+05:30",
+     "place_id": "plc_in_renewal",
+     "user_id": "usr_in_renewal_1",
+     "country": "IN",
+     "timezone": "Asia/Kolkata",
+     "source": "reddit",
+     "channel": "whatsapp",
+     "consent": {
+      "email": true,
+      "push": false
+     },
+     "meta": {}
+    },
+    {
+     "event": "letter_opened",
+     "at": "2026-11-11T20:00:00+05:30",
+     "place_id": "plc_in_renewal",
+     "user_id": "usr_in_renewal_1",
+     "country": "IN",
+     "timezone": "Asia/Kolkata",
+     "source": "reddit",
+     "channel": "whatsapp",
+     "consent": {
+      "email": true,
+      "push": false
+     },
+     "meta": {}
+    },
+    {
+     "event": "letter_opened",
+     "at": "2026-11-13T20:00:00+05:30",
+     "place_id": "plc_in_renewal",
+     "user_id": "usr_in_renewal_1",
+     "country": "IN",
+     "timezone": "Asia/Kolkata",
+     "source": "reddit",
+     "channel": "whatsapp",
+     "consent": {
+      "email": true,
+      "push": false
+     },
+     "meta": {}
+    },
+    {
+     "event": "letter_opened",
+     "at": "2026-11-15T20:00:00+05:30",
+     "place_id": "plc_in_renewal",
+     "user_id": "usr_in_renewal_1",
+     "country": "IN",
+     "timezone": "Asia/Kolkata",
+     "source": "reddit",
+     "channel": "whatsapp",
+     "consent": {
+      "email": true,
+      "push": false
+     },
+     "meta": {}
+    },
+    {
+     "event": "letter_opened",
+     "at": "2026-11-17T20:00:00+05:30",
+     "place_id": "plc_in_renewal",
+     "user_id": "usr_in_renewal_1",
+     "country": "IN",
+     "timezone": "Asia/Kolkata",
+     "source": "reddit",
+     "channel": "whatsapp",
+     "consent": {
+      "email": true,
+      "push": false
+     },
+     "meta": {}
+    },
+    {
+     "event": "letter_opened",
+     "at": "2026-11-19T20:00:00+05:30",
+     "place_id": "plc_in_renewal",
+     "user_id": "usr_in_renewal_1",
+     "country": "IN",
+     "timezone": "Asia/Kolkata",
+     "source": "reddit",
+     "channel": "whatsapp",
+     "consent": {
+      "email": true,
+      "push": false
+     },
+     "meta": {}
+    },
+    {
+     "event": "letter_opened",
+     "at": "2026-11-21T20:00:00+05:30",
+     "place_id": "plc_in_renewal",
+     "user_id": "usr_in_renewal_1",
+     "country": "IN",
+     "timezone": "Asia/Kolkata",
+     "source": "reddit",
+     "channel": "whatsapp",
+     "consent": {
+      "email": true,
+      "push": false
+     },
+     "meta": {}
+    },
+    {
+     "event": "letter_opened",
+     "at": "2026-11-23T20:00:00+05:30",
+     "place_id": "plc_in_renewal",
+     "user_id": "usr_in_renewal_1",
+     "country": "IN",
+     "timezone": "Asia/Kolkata",
+     "source": "reddit",
+     "channel": "whatsapp",
+     "consent": {
+      "email": true,
+      "push": false
+     },
+     "meta": {}
+    },
+    {
+     "event": "letter_opened",
+     "at": "2026-11-25T20:00:00+05:30",
+     "place_id": "plc_in_renewal",
+     "user_id": "usr_in_renewal_1",
+     "country": "IN",
+     "timezone": "Asia/Kolkata",
+     "source": "reddit",
+     "channel": "whatsapp",
+     "consent": {
+      "email": true,
+      "push": false
+     },
+     "meta": {}
+    },
+    {
+     "event": "letter_opened",
+     "at": "2026-11-27T20:00:00+05:30",
+     "place_id": "plc_in_renewal",
+     "user_id": "usr_in_renewal_1",
+     "country": "IN",
+     "timezone": "Asia/Kolkata",
+     "source": "reddit",
+     "channel": "whatsapp",
+     "consent": {
+      "email": true,
+      "push": false
+     },
+     "meta": {}
+    },
+    {
+     "event": "letter_opened",
+     "at": "2026-11-29T20:00:00+05:30",
+     "place_id": "plc_in_renewal",
+     "user_id": "usr_in_renewal_1",
+     "country": "IN",
+     "timezone": "Asia/Kolkata",
+     "source": "reddit",
+     "channel": "whatsapp",
+     "consent": {
+      "email": true,
+      "push": false
+     },
+     "meta": {}
+    },
+    {
+     "event": "plus_started",
+     "at": "2026-10-29T11:00:00+05:30",
+     "place_id": "plc_in_renewal",
+     "user_id": "usr_in_renewal_1",
+     "country": "IN",
+     "timezone": "Asia/Kolkata",
+     "source": "reddit",
+     "channel": "whatsapp",
+     "consent": {
+      "email": true,
+      "push": false
+     },
+     "meta": {
+      "plan": "monthly",
+      "expires_at": "2026-11-28T11:00:00+05:30"
+     }
+    }
+   ]
+  },
+  {
+   "place_id": "plc_holdout",
+   "fictional": true,
+   "shows": "Held out: logged, nothing sent",
+   "profiles": [
+    {
+     "user_id": "usr_holdout_1",
+     "name": "Omar",
+     "colourway": 0
+    },
+    {
+     "user_id": "usr_holdout_2",
+     "name": "Lina",
+     "colourway": 1
+    }
+   ],
+   "events": [
+    {
+     "event": "place_created",
+     "at": "2026-11-21T11:30:00+05:30",
+     "place_id": "plc_holdout",
+     "user_id": "usr_holdout_1",
+     "country": "IN",
+     "timezone": "Asia/Kolkata",
+     "source": "instagram",
+     "channel": "whatsapp",
+     "consent": {
+      "email": true,
+      "push": false
+     },
+     "meta": {}
+    },
+    {
+     "event": "invite_shared",
+     "at": "2026-11-21T11:45:00+05:30",
+     "place_id": "plc_holdout",
+     "user_id": "usr_holdout_1",
+     "country": "IN",
+     "timezone": "Asia/Kolkata",
+     "source": "instagram",
+     "channel": "whatsapp",
+     "consent": {
+      "email": true,
+      "push": false
+     },
+     "meta": {}
+    }
+   ]
+  }
+ ]
+}
