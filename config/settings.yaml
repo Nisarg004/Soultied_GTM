@@ -134,6 +134,37 @@ links:
   watch: https://soultied.app/watch/
   withdraw_path: /consent/withdraw
 
+brief:                    # the founder's Monday brief (gtm/brief.py)
+  max_withdrawal_rate: 0.02     # stop approving Seat nudges above this share of messages sent (run sheet rule)
+  min_messages_for_rate: 50     # below this many sent, a withdrawal rate is too noisy to act on
+  monthly_cost_cap_rupees: 4000 # case ground rule
+  stale_queue_hours: 24         # a draft waiting longer than this is flagged
+  ship_share: 0.80              # share of invites that should see the new page...
+  canary_share: 0.20            # ...and the share that keeps today's page, as a control
+  page: C                       # the page we propose
+  minutes: 15                   # the promise at the top of the brief
+
+doorway:                  # the partner's invite page (see doorway/)
+  variants: [A, B, C]     # A is the control: what soultied.app shows a partner today
+  og_base: https://soultied.app/invite/og/   # where Soultied would host the share card
+  night_weekday: 4        # Monday = 0, so 4 is Friday
+  night_hour: 21          # 9 pm in the inviter's own time
+  min_lead_hours: 24      # never propose a night sooner than this
+  late_from: 23           # the page warns if the night lands between these hours for the partner
+  early_until: 7
+  og_max_bytes: 600000    # WhatsApp's limit on a preview image is 600 KB
+  test:                   # the A/B test of the doorway (gtm/experiment.py)
+    arms: [A, C]          # a three-way split is too slow at one founder's traffic (see the power table)
+    control: A
+    metric_hours: 72      # a partner counts if they joined this soon after the invite went out
+    ship_probability: 0.975  # ship when the chance the new page beats today's reaches this. Higher than the usual 95%, because we peek every week and peeking makes false wins likelier
+    stop_probability: 0.05   # drop it when that chance falls to this
+    min_per_arm: 100      # never decide on fewer finished invites per arm than this
+    harm_points: 10       # a new page that is this many points WORSE than today's counts as harm
+    harm_probability: 0.90   # raise the alarm when the chance of harm reaches this
+    draws: 20000          # random draws behind each probability
+    credible: 0.90        # the range shown for the lift
+
 find:
   retention_days: 30
   min_fit: 6

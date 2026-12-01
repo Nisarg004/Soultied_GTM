@@ -49,7 +49,8 @@ banned_phrases:
 explicit_terms: [sex, sexy, nude, nudes, naked, horny, nsfw]
 guilt_phrases: ["you forgot", "you abandoned", "disappointed in you", "how could you", "your partner is sad"]
 logo_references: ["netflix logo", "prime logo", "logo of", "service logo", "🅽", "🎬netflix"]
-allowed_acronyms: [AI, UPI, OK, TV, URL, USA, UK, HBO, LIV, ZEE5]
+allowed_acronyms: [AI, UPI, OK, TV, URL, USA, UK, HBO, LIV, ZEE5,
+  IST, EST, EDT, CST, CDT, MST, MDT, PST, PDT, GMT, BST, CET, CEST, AEST, AEDT, NZST, NZDT, SGT, GST, UTC]   # the last row: time zone codes, which are data, not shouting
 unverifiable_patterns:
   - "\\b\\d[\\d,]*\\+? (couples|users|people) (love|use|trust|joined)"
   - "\\b(proven|guaranteed|scientifically)\\b"

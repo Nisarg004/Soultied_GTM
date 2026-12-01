@@ -25,9 +25,10 @@ JOIN, SHARE = join_delay(), share_delay()
 
 
 class Machine(BaseModel):
-    on: bool = True
+    on: bool = True                  # the nudges, the week-1 plan and the Plus offers
     scale: float = 1.0               # multiplies every lift: 0.5 pessimistic, 1.5 optimistic
     instant_approval: bool = False   # False = approved once a day (v1); True = Tier B
+    doorway: str = "A"               # the invite page the partner sees; A is today's, so it changes nothing
 
 
 class Outcome(BaseModel):
@@ -36,6 +37,14 @@ class Outcome(BaseModel):
     whole: bool
     plus: bool
     nudges: int
+    shared_at: datetime | None = None   # when the invite went out, in this run
+    joined_at: datetime | None = None   # when the partner took the seat, in this run
+
+
+def doorway_multiplier(machine: Machine) -> float:
+    """How much the partner's invite page multiplies the join hazard in the first hours after the invite."""
+    m = assumptions()["doorway"]["join_hazard_multiplier"][machine.doorway]
+    return 1 + (m - 1) * machine.scale
 
 
 class Window(BaseModel):
@@ -94,8 +103,13 @@ def _delivery(couple: Couple, trigger: str, due: datetime, machine: Machine) -> 
     return sent, 1 + (r["lift"][trigger] - 1) * machine.scale * _reach(couple.inviter) * bonus
 
 
-def _seat(couple: Couple, machine: Machine, rng: random.Random) -> tuple[datetime | None, int]:
-    """Return when the partner joins and how many Seat nudges were delivered."""
+def _seat(couple: Couple, machine: Machine, rng: random.Random,
+          nudges_on: bool = True) -> tuple[datetime | None, datetime | None, int]:
+    """Return when the invite went out, when the partner joins, and how many Seat nudges were delivered.
+
+    `nudges_on` is False for a place held out from nudges. The partner's invite page still applies to it,
+    because the page is part of the product and not a message.
+    """
     world, r, triggers = assumptions()["world"], assumptions()["response"], settings()["triggers"]
     share_energy, join_energy = rng.expovariate(1), rng.expovariate(1)
     u_join, u_delay = rng.random(), rng.random()
@@ -107,7 +121,7 @@ def _seat(couple: Couple, machine: Machine, rng: random.Random) -> tuple[datetim
 
     # S0 acts on sharing: a couple who never shared has no join hazard to multiply.
     due = couple.created_at + timedelta(hours=triggers["S0"]["after"])
-    if shared is None or shared > due:
+    if nudges_on and (shared is None or shared > due):
         sent, multiplier = _delivery(couple, "S0", due, machine)
         if shared is None or sent < shared:
             nudges += 1
@@ -125,10 +139,13 @@ def _seat(couple: Couple, machine: Machine, rng: random.Random) -> tuple[datetim
                     joined = joined - (shared - new_share) if joined else None
                     shared = new_share
     if shared is None:
-        return joined, nudges
+        return shared, joined, nudges
 
     windows: list[Window] = []
-    order = ["S2", "S3"] if nudges else ["S1", "S2", "S3"]
+    door = doorway_multiplier(machine)
+    if door > 1:   # a better invite page works from the moment the invite lands
+        windows.append(Window(start=0, end=assumptions()["doorway"]["window_hours"], multiplier=door))
+    order = (["S2", "S3"] if nudges else ["S1", "S2", "S3"]) if nudges_on else []
     for i, trigger in enumerate(order):
         due = shared + timedelta(hours=triggers[trigger]["after"])
         sent, multiplier = _delivery(couple, trigger, due, machine)
@@ -148,7 +165,7 @@ def _seat(couple: Couple, machine: Machine, rng: random.Random) -> tuple[datetim
     if extra is not None:
         new_join = shared + timedelta(hours=extra)
         joined = new_join if joined is None else min(joined, new_join)
-    return joined, nudges
+    return shared, joined, nudges
 
 
 def simulate(couple: Couple, machine: Machine) -> Outcome:
@@ -157,8 +174,11 @@ def simulate(couple: Couple, machine: Machine) -> Outcome:
     u_offer, u_active = rng.random(), rng.random()
     holdout = in_holdout(couple.place_id, settings()["holdout"]["percent"], {})
     before = couple.seated()
-    joined, nudges = (
-        _seat(couple, machine, rng) if machine.on and not holdout else (couple.joined_at, 0))
+    nudged = machine.on and not holdout
+    if nudged or doorway_multiplier(machine) > 1:
+        shared, joined, nudges = _seat(couple, machine, rng, nudges_on=nudged)
+    else:
+        shared, joined, nudges = couple.shared_at, couple.joined_at, 0
     limit = timedelta(days=settings()["state"]["second_seat_days"])
     seated = joined is not None and joined - couple.created_at <= limit
 
@@ -178,4 +198,5 @@ def simulate(couple: Couple, machine: Machine) -> Outcome:
         reach = (_reach(couple.inviter, True) + _reach(couple.partner, True)) / 2
         boost = (r["k1_multiplier"] - 1) * machine.scale * reach
         plus = u_active < r["k1_active_share"] and u_offer < boost * buyers / others
-    return Outcome(holdout=holdout, seated=seated, whole=whole, plus=plus, nudges=nudges)
+    return Outcome(holdout=holdout, seated=seated, whole=whole, plus=plus, nudges=nudges,
+                   shared_at=shared, joined_at=joined)

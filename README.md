@@ -4,15 +4,38 @@ A go-to-market machine for [Soultied](https://soultied.app) that **wins couples,
 
 > **All couples and results here are simulated.** They're calibrated to the case appendix (page 13). Aanya, Rohan and every other named couple are fictional.
 
+## What makes it different
+
+Most machines for this case nudge the person who built the room. Ours does that too, and then works on the other side of the invite, where the case's own numbers say most couples are lost.
+
+1. **The partner's doorway** (`doorway/`, console page **Doorway**). Today a partner who taps an invite lands on a sign-in wall: no name, no room, no plan. We built the page they should see instead. It says who invited them, shows the room, and proposes a first night converted to *their* time zone by their own browser, so we never learn where they are. It also builds a 1200 × 630 link card for chat previews. Page A is today's page, kept word for word as the control. We never message the partner.
+2. **A test that tells the truth** (`gtm/experiment.py`, `sim/doorway_experiment.py`, Dashboard). No public benchmark says how much a better invite page helps, so it ships as an A/B test with a weekly readout: *ship*, *drop*, *keep testing* or *not enough*, plus a rollback alarm. We simulated the test itself at Soultied's traffic. It shows that a small gain can't be proven in 8 weeks, and the plan is built around that: ship page C to 80% of invites and keep a 20% control.
+3. **The founder's Monday brief** (`gtm/brief.py`, console page **Brief**, `make brief`). A dashboard shows numbers. The brief says what to do in 15 minutes. It puts the biggest leak first, says where to spend the Find hour and what to ask Soultied's developers for, and starts with **Stop** if withdrawals, costs or the queue go over their limits. It holds no names, emails or user IDs.
+
+In the simulation, nudges alone take rooms with a second person from 42.4% to 45.2%, and nudges plus page C take them to 48.7% (`out/impact.csv`). The page's effect is a stated, modest assumption (`config/assumptions.yaml`). See [PLAN_V2.md](PLAN_V2.md) for the research behind these choices.
+
 ## Set up (about 10 minutes)
 
-You need macOS or Linux and Python 3.11. Installing packages needs the internet; after that, everything runs offline.
+You need Python 3.11 or newer. Installing packages needs the internet; after that, everything runs offline.
+
+**Windows (PowerShell).** Put the folder somewhere with a short path, such as `C:\soultied`, because some packages have very long file names.
+
+```powershell
+python -m venv .venv
+.venv\Scripts\python -m pip install -r requirements.txt
+.venv\Scripts\python -m pytest
+$env:CHAOS_BAD_DRAFT=1; .venv\Scripts\python -m scripts.demo
+```
+
+**macOS or Linux.**
 
 ```bash
 make setup
 make test
 CHAOS_BAD_DRAFT=1 make demo
 ```
+
+`python -m scripts.demo` works on every system and does the same as `make demo`.
 
 The demo opens the queue in your browser and replays events at 1 simulated hour per second. **Time pauses whenever a demo couple needs you.** Press **A** to approve, **X** to reject, and Ctrl+C in the terminal to stop.
 
@@ -26,6 +49,9 @@ The first run takes about 20 seconds longer, because it also runs the impact sim
 | A slower replay | `SPEED=1200 make demo` |
 | Data that matches the case appendix | `make calibrate` |
 | The impact table and charts | `make impact` (writes to `out/`) |
+| The partner pages and the A/B test simulation | `make doorway` (writes `out/doorways/` and `out/doorway.json`) |
+| The founder's Monday brief | `make brief` (writes `out/monday_brief.html` and `.md`) |
+| The deck and the one-page run sheet | `python -m scripts.build_deck` and `python -m scripts.build_run_sheet` (need Chrome or Edge) |
 
 ## How it works
 
@@ -92,9 +118,10 @@ curl -X DELETE localhost:8000/users/usr_123 -H "Authorization: Bearer $INGEST_TO
 
 | Folder | What's in it |
 |---|---|
-| `gtm/` | The engine: state, triggers, policy, messages, guard, API |
+| `gtm/` | The engine: state, triggers, policy, messages, guard, API, the A/B readout and the Monday brief |
+| `doorway/` | The partner's invite pages (A, B, C) and the link card |
 | `find/` | Post scoring, reply drafts, content calendar, page gaps, channel allocator |
-| `console/` | The founder's screens: queue, Find, dashboard, audit |
+| `console/` | The founder's screens: queue, Find, dashboard, audit, doorway, brief |
 | `sim/` | Simulated couples, calibration and the impact experiment |
 | `config/` | Policy settings, **labelled assumptions**, brand rules, seasonal dates |
 

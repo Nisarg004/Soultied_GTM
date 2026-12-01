@@ -71,4 +71,8 @@ def test_the_experiment_writes_a_traceable_table(tmp_path):
     rows = run(seed=42, replications=2, out=tmp_path, charts=False)
     assert next(csv.reader((tmp_path / "impact.csv").open())) == COLUMNS
     assert [r["Scenario"] for r in rows][:2] == ["Baseline (machine off)", "Pessimistic"]
-    assert len(rows) == 5
+    assert len(rows) == 7
+    assert [r["Scenario"] for r in rows][-2:] == ["Partner page C only", "Expected, plus partner page C"]
+    page_only = rows[-2]
+    assert page_only["Weeks to prove (10% holdout)"] == "-", "a page sends nothing, so there is no holdout to prove it with"
+    assert page_only["Cost per whole couple (Rs)"] == "-"

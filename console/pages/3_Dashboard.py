@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import csv
+import json
 
 import altair as alt
 import streamlit as st
@@ -118,5 +119,41 @@ def impact() -> None:
         st.dataframe(list(csv.DictReader(file)), hide_index=True)
 
 
+def doorway_test() -> None:
+    st.subheader("Partner page test (simulated)")
+    path = config.OUT / "doorway.json"
+    if not path.exists():
+        st.info("Run `make doorway` to create this table.")
+        return
+    data = json.loads(path.read_text(encoding="utf-8"))
+    a, c = data["control"], data["arms"][-1]
+    note(f"Page {a} is what a partner sees today. Page {c} is our proposal. We read the test every week on one measure: "
+         f"of the invites that went out, how many partners took the seat within 72 hours. "
+         f"Simulated at about {data['invites_per_week']:.0f} invites a week, so the readout can say how fast it would answer.")
+    labels = {"none": "It changes nothing", "pessimistic": "It helps a little", "expected": "It helps some",
+              "optimistic": "It helps a lot"}
+    rows = []
+    for name, s in data["scenarios"].items():
+        rows.append({
+            "If the new page really…": labels[name],
+            f"Joined in 72h, page {a} → {c}": f"{s['true_rate'][a]:.0%} → {s['true_rate'][c]:.0%}",
+            "Test says ship": f"{s['calls']['ship']:.0%}", "Says drop": f"{s['calls']['drop']:.0%}",
+            "Still undecided": f"{s['calls']['keep_testing'] + s['calls']['not_enough']:.0%}",
+            "Median week it decides": s["median_decision_week"] if s["median_decision_week"] else "-",
+        })
+    st.dataframe(rows, hide_index=True)
+    st.caption("Out of 8 simulated weeks. A small lift often can't be settled in 8 weeks at this traffic, "
+               "which is why the plan is to ship page C, keep a small share on page A, and let the readout "
+               "raise a rollback alarm if C is clearly worse.")
+    st.markdown("**One simulated run, week by week**")
+    st.dataframe([{
+        "Week": w["week"], f"Finished invites, page {a}": w["counts"][a]["n"], f"Page {c}": w["counts"][c]["n"],
+        f"Joined in 72h, page {a}": f"{w['counts'][a]['joined'] / max(1, w['counts'][a]['n']):.0%}",
+        f"Page {c}": f"{w['counts'][c]['joined'] / max(1, w['counts'][c]['n']):.0%}",
+        f"Chance {c} beats {a}": "-" if w["p"] is None else f"{w['p']:.0%}", "Call": w["call"].replace("_", " "),
+    } for w in data["example"]], hide_index=True)
+
+
 live()
+doorway_test()
 impact()

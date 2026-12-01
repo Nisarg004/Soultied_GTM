@@ -1,0 +1,57 @@
+# Words in the founder's Monday brief. Dynamic parts are {placeholders} filled in gtm/brief.py.
+title: "Your Monday brief"
+promise: "About 15 minutes to read and decide. The daily approvals and your Find hour are in the run sheet."
+simulated: "Every couple in this brief is simulated. Real numbers appear once Soultied sends events."
+kinds: {stop: "Stop", do: "Do", ask: "Ask"}
+headline:
+  with_week: "{built} rooms built. {seated} got their second person within 7 days ({share}). Last finished week: {whole} whole couples."
+  no_week: "{built} rooms built. {seated} got their second person within 7 days ({share}). No week has finished yet."
+leak:
+  never_shared: "The bigger leak is rooms where the invite was never sent: {a}, against {b} sent but not joined. Spend approval time on the S0 invite help first."
+  not_joined: "The bigger leak is invites that were sent but never joined: {b}, against {a} never sent. The partner's page is where this gets fixed."
+  none: "No rooms are waiting for a second seat right now."
+checks_title: "Safety and cost checks"
+stop:
+  title: "Stop approving Seat nudges until you've looked"
+  ask: "A check below is over its limit."
+  why: "Your own rule from the run sheet: if withdrawals rise, stop approving. Approving sends messages that are due, so pausing is the safe default."
+partner_page:
+  title: "Ship the new partner page to {ship_share} of invites"
+  ask: "Keep {canary} on today's page, so you can tell if it helps and roll back if it hurts."
+  why: "Today a partner who taps an invite lands on a sign-in wall: no name, no room, no plan. Page {page} says who invited them, shows the room, offers a first night in their own time zone and lets them peek first."
+  numbers:
+    - "Assumed effect: {a} of invites joined within 72 hours today, {c} with page {page}. This is an assumption. No public benchmark exists."
+    - "At your traffic (about {invites} invites a week) the test calls a clear win in {win} of simulated 8-week runs, and stays undecided in the rest. A small gain can't be proven in 8 weeks."
+    - "The readout raises a rollback alarm if page {page} looks {harm} points or more worse than today's."
+  time: "5 minutes to decide. About an hour, once, to host the page."
+  missing: "Run `make doorway` to create the page test."
+approvals:
+  title: "Approve today's queue in one sitting"
+  ask: "{groups} moments are waiting, with {texts} different texts. Read each text once, then approve in batches."
+  why: "Messages wait for you, so a slow queue means a late nudge. In our simulation, approving once a day halves the Seat lift."
+  numbers:
+    - "Oldest draft waiting: {oldest}."
+    - "Seat lift in the simulation: {v1} points approved once a day, {tier_b} if sent on time (Tier B, not built)."
+  time: "About 10 minutes a day."
+  empty: "Nothing is waiting."
+find:
+  title: "Spend your {minutes} Find minutes like this"
+  ask: "Put the hour where each minute brings the most whole couples."
+  why: "Sources differ a lot. Word of mouth and Reddit seat more couples per sign-up than Product Hunt, so an hour there is worth more."
+  line: "{source}: {minutes} minutes ({rate} seat rate, likely {low} to {high})"
+  time: "60 minutes, as logged in Find."
+asks:
+  title: "Ask Soultied's developers for four small things"
+  ask: "Each one makes this machine work on live couples."
+  why: "The machine can only act on what the product reports. These are the smallest changes that matter, most useful first."
+  list:
+    - "Add the couple's own invite link to the place_created and invite_shared events (meta.invite_url). Without it, nudges can't carry the real link."
+    - "Host the partner page and its link card at the invite link, and add meta.invite_variant to invite_shared and partner_joined events."
+    - "Record consent by purpose (couple_updates and offers) on each event, and build the page where people withdraw consent."
+    - "Add the end date to plus_started in India (meta.expires_at), so renewal reminders are accurate."
+  time: "A day or two for a developer."
+limits_title: "What this brief cannot tell you"
+limits:
+  - "These numbers come from simulated couples. They show how the machine would behave, not how real couples will."
+  - "The partner page's effect is an assumption. The test will tell you, but a small gain needs more traffic than one founder has."
+  - "Nothing here was tested with a live AI model, Bluesky or real email."

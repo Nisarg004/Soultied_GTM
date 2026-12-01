@@ -70,7 +70,10 @@ def machine_cost() -> float:
                     + c["founder_hours_per_week"] * c["founder_rupees_per_hour"])
 
 
-def _row(name: str, approval: str, r: Result, base: Result, places_per_week: float) -> dict[str, Any]:
+def _row(name: str, approval: str, r: Result, base: Result, places_per_week: float,
+         messages: bool = True) -> dict[str, Any]:
+    """`messages` is False for a change to the invite page alone: it sends nothing, so there is no holdout
+    to prove it against and no founder time to cost. The A/B readout (gtm/experiment.py) is how it is proven."""
     on = r is not base
     # Draws are stratified to pin the baseline to the appendix, so a baseline range would be falsely exact.
     # The same couples in both runs, so this isn't blurred by which couples landed in the holdout.
@@ -83,9 +86,10 @@ def _row(name: str, approval: str, r: Result, base: Result, places_per_week: flo
 
     values = [
         name, approval, f"{r.seat_rate:.1%}", f"{r.whole:.0f}", f"{r.whole / WEEKS:.1f}", f"{r.plus:.1f}",
-        f"{r.plus_low}-{r.plus_high}" if on else "-", f"{100 * lift:+.1f}" if on else "-", weeks(0.10), weeks(0.50),
-        f"{machine_cost() / r.whole:.0f}" if on else "-",
-        f"{machine_cost() / extra:.0f}" if on and extra > 0 else "-",
+        f"{r.plus_low}-{r.plus_high}" if on else "-", f"{100 * lift:+.1f}" if on else "-",
+        weeks(0.10) if messages else "-", weeks(0.50) if messages else "-",
+        f"{machine_cost() / r.whole:.0f}" if on and messages else "-",
+        f"{machine_cost() / extra:.0f}" if on and messages and extra > 0 else "-",
     ]
     return dict(zip(COLUMNS, values, strict=True))
 
@@ -104,6 +108,12 @@ def run(seed: int, replications: int, out: Path, charts: bool = True) -> list[di
         rows.append(_row(name.capitalize(), "Once a day, 21:00 IST (v1)", results[name.capitalize()], base, places))
     results["Automatic"] = summarise(worlds, Machine(instant_approval=True))
     rows.append(_row("Expected, with Tier B", "Pre-approved templates, sent on time", results["Automatic"], base, places))
+    results["Partner page"] = summarise(worlds, Machine(on=False, doorway="C"))
+    rows.append(_row("Partner page C only", "No messages; only the invite page changes", results["Partner page"],
+                     base, places, messages=False))
+    results["Nudges and page"] = summarise(worlds, Machine(doorway="C"))
+    rows.append(_row("Expected, plus partner page C", "Once a day, 21:00 IST (v1), and the new page",
+                     results["Nudges and page"], base, places))
 
     out.mkdir(parents=True, exist_ok=True)
     with (out / "impact.csv").open("w", newline="", encoding="utf-8") as file:

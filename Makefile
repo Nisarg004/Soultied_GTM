@@ -1,5 +1,5 @@
 PY := .venv/bin/python
-.PHONY: setup test gen calibrate demo impact export deck api console tick
+.PHONY: setup test gen calibrate demo impact export deck api console tick doorway brief
 
 setup:
 	python3.11 -m venv .venv
@@ -19,6 +19,15 @@ demo:
 
 impact:
 	$(PY) -m sim.run_experiment
+
+# The partner's invite pages (out/doorways/) and how fast an A/B test of them would answer (out/doorway.json).
+doorway:
+	PYTHONPATH=. $(PY) -m doorway.build
+	PYTHONPATH=. $(PY) -m sim.doorway_experiment
+
+# The founder's Monday brief (out/monday_brief.html)
+brief:
+	PYTHONPATH=. $(PY) -m gtm.brief
 
 deck:
 	$(PY) -m scripts.build_deck

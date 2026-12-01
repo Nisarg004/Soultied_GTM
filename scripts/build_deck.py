@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import csv
+import json
 import shutil
 import subprocess
 import sys
@@ -11,7 +12,10 @@ from gtm import config
 from gtm.config import ROOT, assumptions, brand
 from gtm.render.room_card import render_card
 
-CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+CHROMES = ["/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+           r"C:\Program Files\Google\Chrome\Application\chrome.exe",
+           r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe",
+           r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"]
 DOCS = ROOT / "docs"
 FOOT = "Every couple and result is simulated, calibrated to the case appendix (page 13). Aanya and Rohan are fictional."
 NAMES = {"search": "Search", "instagram": "Instagram", "reddit": "Reddit",
@@ -60,10 +64,20 @@ def impact() -> dict[str, dict[str, str]]:
         return {row["Scenario"]: row for row in csv.DictReader(file)}
 
 
+def doorway() -> dict:
+    path = config.OUT / "doorway.json"
+    if not path.exists():
+        sys.exit("Run `make doorway` first.")
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
 def slides(card: str) -> list[tuple[str, str]]:
-    rows = impact()
+    rows, door = impact(), doorway()
     base, low = rows["Baseline (machine off)"], rows["Pessimistic"]
     mid, high, tier_b = rows["Expected"], rows["Optimistic"], rows["Expected, with Tier B"]
+    page_only, both = rows["Partner page C only"], rows["Expected, plus partner page C"]
+    sc = door["scenarios"]
+    hours = assumptions()["costs"]["founder_hours_per_week"]
     lift, weeks10, weeks50 = ("Seat lift, same couples on vs off (points)", "Weeks to prove (10% holdout)",
                               "Weeks to prove (50% holdout)")
     whole = "Whole couples (8 weeks)"
@@ -75,10 +89,17 @@ def slides(card: str) -> list[tuple[str, str]]:
         f"<td>{100 * world['signup_to_place'] * rate * world['week2_both_back']:.0f}</td></tr>"
         for s, rate in ranked)
     scenario_rows = "".join(
-        f"<tr{' class=hi' if r is mid else ''}><td>{name}</td><td>{r['Seat rate']}</td><td>{r[whole]}</td>"
+        f"<tr{' class=hi' if r is both else ''}><td>{name}</td><td>{r['Seat rate']}</td><td>{r[whole]}</td>"
         f"<td>{r['Plus couples']}</td><td>{r[lift]}</td></tr>"
-        for name, r in (("Machine off", base), ("Pessimistic", low), ("<b>Expected (v1)</b>", mid),
-                        ("Optimistic", high), ("Expected, sent on time (Tier B)", tier_b)))
+        for name, r in (("Machine off", base), ("Nudges only", mid),
+                        ("Partner page C only, no messages", page_only), ("<b>Nudges + partner page C</b>", both),
+                        ("Nudges sent on time (Tier B, not built)", tier_b)))
+    test_rows = "".join(
+        f"<tr><td>{label}</td><td>{sc[k]['true_rate']['A']:.0%} → {sc[k]['true_rate']['C']:.0%}</td>"
+        f"<td>{sc[k]['calls']['ship']:.0%}</td><td>{sc[k]['calls']['drop']:.0%}</td>"
+        f"<td>{sc[k]['calls']['keep_testing'] + sc[k]['calls']['not_enough']:.0%}</td></tr>"
+        for k, label in (("none", "Changes nothing"), ("pessimistic", "Helps a little"), ("expected", "Helps some"),
+                         ("optimistic", "Helps a lot")))
     return [
         ("night", f"""<div class=cols style="grid-template-columns: 1.15fr 1fr; align-items: center; height: 590px">
 <div><h1 style="font-size: 58px">A room with one empty seat is a lonely room.</h1>
@@ -87,7 +108,8 @@ different fix:</p>
 <ul><li><b>1a. Never shared.</b> The invite was never sent, so help them send it. We assume this is 35% of them.</li>
 <li><b>1b. Shared, but not joined.</b> Show their person what's inside, or start with a movie night. We assume
 65%.</li></ul>
-<p style="margin-top: 18px">So we went deepest on <b>Seat</b>. The cheapest new couple is one you almost had.</p></div>
+<p style="margin-top: 18px">So we went deepest on <b>Seat</b>, on <b>both sides of the invite</b>: we help the person
+who sent it, and we redesign the page their person lands on.</p></div>
 <img src="{card}" style="border: 0"></div>"""),
         ("", f"""<h1>Count couples, not users</h1><div class=cols>
 <table><tr><th>Source</th><th>Share of sign-ups</th><th>Second seat</th><th>Whole couples per 100 sign-ups*</th></tr>
@@ -100,26 +122,34 @@ Each week, the machine suggests how to split the founder's 60 Find minutes. It a
 lucky few couples can't decide it.</div></div></div>
 <p style="font-size: 17px; margin-top: 22px">*Our estimate: the case's second-seat rate for each source, times its
 overall sign-up-to-room (74%) and week-2 (44%) rates, which it doesn't split by source.</p>"""),
-        ("", f"""<div class=cols style="grid-template-columns: 1.25fr 1fr"><div>
-<h1>Never message the partner. Equip the inviter.</h1>
-<p>Until they join, the partner isn't a user and hasn't agreed to anything. So every Seat nudge goes to the person
-who built the room. It comes with:</p>
-<ul><li>a message to send in their own chat</li>
-<li>a <b>room card</b>: their character next to an empty, glowing seat</li>
-<li>the couple's own invite link, tagged with a draft ID and no personal data</li></ul>
-<p style="margin-top: 14px"><b>Second way in:</b> after a day, we suggest a watch party, which works before
-their person has joined.</p>
-<div class=note>A test checks <b>1,000 random couples</b> at 8 moments each. No message was ever aimed at a partner
-who hadn't joined.</div></div><img src="{card}" style="border: 0"></div>"""),
+        ("", """<h1>Win the partner without ever messaging them</h1>
+<div class=cols style="grid-template-columns: 1.05fr 0.62fr 0.62fr; gap: 26px"><div>
+<p><b>The partner hasn't agreed to anything, so we never contact them.</b> Instead, two things reach them through
+their own person:</p>
+<ul class=tight><li><b>The invite kit</b> for the inviter: a message for their own chat, the couple's link, and a
+<b>link card</b> that shows in the chat preview (WhatsApp reads it from the page)</li>
+<li><b>A better door.</b> Today the partner lands on a sign-in wall: no name, no room, no plan. Page C says who
+invited them, shows the room, proposes a first night <b>in their own time zone</b> (worked out in their browser,
+so we never learn where they are), and notes that movie nights need a laptop</li></ul>
+<div class=note style="font-size: 18px"><b>Why we think it matters:</b> a real couples app cut its first partner's
+onboarding by a third and partner joins stayed flat (31% vs 32%, RevenueCat, Nov 2026). The lever is the second
+person's first screen. Specific plans raise follow-through (d = 0.65 across 94 tests, Gollwitzer and Sheeran).
+<b>No public benchmark exists for invite pages</b>, so we test it.</div></div>
+<div><p style="font-size: 18px; margin-bottom: 6px"><b>Today (read on soultied.app)</b></p>
+<img src="img/doorway-today.png" style="height: 250px; width: 100%; object-fit: cover; object-position: top">
+<p style="font-size: 18px; margin: 14px 0 6px"><b>The chat preview</b></p><img src="img/doorway-card.png"></div>
+<div><p style="font-size: 18px; margin-bottom: 6px"><b>Page C, our proposal</b></p>
+<img src="img/doorway.png" style="height: 500px; width: 100%; object-fit: cover; object-position: top"></div></div>"""),
         ("", """<h1>The whole funnel</h1><table class=small>
 <tr><th>Stage</th><th>What triggers it</th><th>What goes out</th><th>Who sends it</th><th>Number to watch</th></tr>
 <tr><td><b>Find</b></td><td>Public posts (Bluesky, or pasted in), seasonal dates, search gaps</td>
 <td>Helpful replies that say who's behind them, 3 posts a week, page briefs</td><td>AI drafts; the founder edits
 and posts by hand</td><td>Whole couples per founder hour</td></tr>
 <tr class=hi><td><b>Seat</b> (deepest)</td><td>Not shared after 2 hours. Shared but not joined after 6, 24 and
-72 hours. Days 1, 2, 3, 5 and 7 together</td><td>Message and room card, watch-party idea, first-week plan that
-skips what they've done</td><td>AI drafts, founder approves, machine sends on time</td>
-<td>72-hour seat rate (nudged vs holdout), week-2 return</td></tr>
+72 hours. Days 1, 2, 3, 5 and 7 together. A partner opens the invite link</td><td>Message and room card,
+watch-party idea, first-week plan that skips what they've done. <b>The partner page</b></td><td>AI drafts, founder
+approves, machine sends on time. Soultied hosts the page</td>
+<td>72-hour seat rate (nudged vs holdout), partners joined in 72h (page A vs C), week-2 return</td></tr>
 <tr><td><b>Keep and grow</b></td><td>A free limit reached while both are active. Indian Plus ending within 5 days.
 A quiet week. A 14-day streak, or 3 movie nights in a week</td><td>Plus offer, renewal reminder, one gentle hello,
 an invite for another couple</td><td>AI drafts, founder approves, machine sends on time</td>
@@ -141,42 +171,53 @@ that, or if the AI is down, a labelled, hand-written template is used.</p></div>
 then reused. Couples' personal data stays out of message prompts.</p></div></div>
 <div class=note><b>Tested:</b> clean and messy data gave the same key results for all 1,473 rooms. The full demo
 also ran with internet access blocked and the AI switched off.</div>"""),
-        ("", """<div class=cols style="grid-template-columns: 1fr 1.05fr"><div><h1>Seat, running live</h1>
-<p><b>Right:</b> Aanya's 6-hour nudge. The guard rejected the bad first draft (a planned failure), and the
-rewrite passed.</p>
-<p><b>Below:</b> Delhi and Toronto. The message was due around 03:10 in Delhi, so it waited until
-<b>19:30 in Delhi and 09:00 in Toronto</b>.</p>
-<img src="img/deferral.png" style="height: 205px; width: 100%; object-fit: cover; object-position: top">
-<ul style="margin-top: 16px"><li><b>No consent:</b> an in-app card instead of an email</li>
-<li><b>Partner joins first:</b> the waiting draft is cancelled</li></ul></div>
-<img src="img/queue.png" style="height: 600px; width: 100%; object-fit: cover; object-position: bottom"></div>"""),
-        ("", """<h1>Find and Keep, running</h1><div class=cols><div>
-<img src="img/find.png" style="height: 335px; width: 100%; object-fit: cover; object-position: top">
-<p style="margin-top: 16px"><b>Find helps first</b>, and says who built Soultied. Of 32 invented test posts, the 11
-with risk flags (such as a possible minor, distress or abuse) got <b>no reply draft</b>.</p></div>
-<div><img src="img/gaps.png" style="height: 160px; width: 100%; object-fit: cover; object-position: 0 50%">
-<p style="margin: 10px 0 10px; font-size: 20px"><b>Soultied already has watch-party pages</b>, so we look for what they miss
-(made-up search data).</p>
+        ("", """<h1>What it produced, running live</h1>
+<div class=cols style="grid-template-columns: 1fr 1fr 1fr; gap: 24px"><div>
+<img src="img/queue.png" style="height: 300px; width: 100%; object-fit: cover; object-position: bottom">
+<p style="font-size: 19px; margin-top: 12px"><b>Seat:</b> the AI's first draft for Aanya ("Unlock premium
+engagement...") was <b>blocked by the guard</b> and rewritten. No consent means an in-app card. If the partner joins
+first, the waiting draft is cancelled.</p></div>
+<div><img src="img/deferral.png" style="height: 140px; width: 100%; object-fit: cover; object-position: top">
+<p style="font-size: 19px; margin: 12px 0 16px"><b>Both time zones:</b> due at 03:10 in Delhi, it waited until
+<b>19:30 Delhi, 09:00 Toronto</b>.</p>
 <div class="box tight"><b>Keep: the right moment, or nothing</b><ul style="margin-top: 6px">
-<li>Fourth movie night: a Plus offer to both partners, in their own currency</li>
-<li>Already on Plus: the offer is <b>held back</b>, and the reason is logged</li>
-<li>Plus ending in India: only the person who paid is reminded</li></ul></div></div></div>"""),
-        ("", f"""<h1>About {float(mid['Plus couples']) - float(base['Plus couples']):.0f} more Plus couples in 8 weeks (simulated)</h1>
-<div class=cols style="grid-template-columns: 1.3fr 1fr"><div><table class=small>
+<li>Fourth movie night: a Plus offer to both, in their own currency</li>
+<li>Already on Plus: the offer is <b>held back</b>, with the reason logged</li>
+<li>Plus ending in India: only the payer is reminded</li></ul></div></div>
+<div><img src="img/find.png" style="height: 300px; width: 100%; object-fit: cover; object-position: top">
+<p style="font-size: 19px; margin-top: 12px"><b>Find helps first</b> and says who built Soultied. Of 32 invented
+posts, the 11 with risk flags (a possible minor, distress, abuse) got <b>no reply draft</b>. It never posts.</p></div>
+</div>"""),
+        ("", f"""<h1>{int(both[whole]) - int(base[whole])} more whole couples in 8 weeks, from the same traffic (simulated)</h1>
+<div class=cols style="grid-template-columns: 1.35fr 1fr"><div><table class=small>
 <tr><th>Scenario</th><th>Second seat</th><th>Whole couples</th><th>Plus couples</th><th>Seat lift (points)</th></tr>
 {scenario_rows}</table>
-<p style="font-size: 17px; margin-top: 18px">Average of {assumptions()['response']['replications']} simulated
-8-week runs, with the same couples in every scenario. The main assumption is that each nudge multiplies the chance of
-sharing (S0) or joining (S1 to S3) by 1.2 to 1.6 for 24 hours. The 8-week baseline must match the case within 3
-points, or nothing runs. Not modelled: the daily message limit, and approval delays outside Seat.</p></div>
-<div><div class=box><div class=big>2x</div><p style="margin: 0">Approving only once a day <b>halves the Seat lift</b>.
-Sending on time nearly doubles it, from {mid[lift]} to {tier_b[lift]} points.</p></div>
-<div class=note><b>Proving it takes time.</b> A random 10% of couples get no Seat nudges, so we can compare them
-fairly. But proving the v1 lift that way would take about {mid[weeks10]} weeks. With Tier B and a 50% holdout, it
-takes about {tier_b[weeks50]}. Use 50% to learn, then 10% to keep watch.</div></div></div>"""),
-        ("", f"""<h1>2.5 founder hours a week, well under budget</h1><div class="cols three">
-<div class=box><div class=big>2.5 h</div><p>a week (our target)</p><ul><li>Approving: 10 min a day, in batches</li>
-<li>Find: 60 min</li><li>Content calendar: 20 min</li></ul></div>
+<p style="font-size: 16px; margin-top: 14px">Average of {assumptions()['response']['replications']} simulated
+8-week runs, same couples in every row. Nudges alone: {low['Seat rate']} to {high['Seat rate']}. Assumed: a nudge
+multiplies the chance of sharing or joining by 1.2 to 1.6 for 24h; page C, the chance of joining by 1.15 for 72h.
+Guesses, kept modest, all in one file. The baseline must match the case within 3 points.</p></div>
+<div><div class=box><div class=big>2 doors</div><p style="margin: 0">Nudges and the partner page fix different
+people, so they add up: <b>{base['Seat rate']} → {both['Seat rate']}</b> of rooms get their second person, and Plus
+couples go from {base['Plus couples']} to {both['Plus couples']}.</p></div>
+<div class=note><b>Approval speed matters:</b> approving once a day halves the nudge lift ({mid[lift]} vs {tier_b[lift]}
+points if sent on time). The page needs no approval, because it is not a message.</div></div></div>"""),
+        ("", f"""<h1>How you'll know, and what to do on Monday</h1>
+<div class=cols style="grid-template-columns: 1.15fr 1fr"><div>
+<p style="font-size: 20px">We read the page test every week on one number: of the invites sent, how many partners
+joined within 72 hours. Simulated at Soultied's traffic (about {door['invites_per_week']:.0f} invites a week), over
+8 weeks:</p>
+<table class=small><tr><th>If page C really…</th><th>Joined in 72h, A → C</th><th>Says ship</th><th>Says drop</th>
+<th>Undecided</th></tr>{test_rows}</table>
+<div class=note style="font-size: 18px"><b>The honest answer to "day 7, not day 70":</b> at this traffic a small gain
+can't be proven in weeks. So <b>ship page C to 80% of invites, keep 20% on today's page</b>. Day 7 rules out a
+disaster (a rollback alarm if C looks 10 points worse); later weeks confirm a win.</div></div>
+<div><img src="img/brief.png" style="height: 430px; width: 100%; object-fit: cover; object-position: top">
+<p style="font-size: 18px; margin-top: 10px"><b>The Monday brief</b> turns the numbers into a few decisions in 15
+minutes: fix the biggest leak first, where to spend the Find hour, what to ask Soultied's developers for, and a
+stop rule if withdrawals or costs go over their limits. No names, emails or user IDs in it.</p></div></div>"""),
+        ("", f"""<h1>{hours:g} founder hours a week, well under budget</h1><div class="cols three">
+<div class=box><div class=big>{hours:g} h</div><p>a week (our target)</p><ul><li>Approving: 10 min a day, in batches</li>
+<li>Find: 60 min</li><li>Content calendar: 20 min</li><li>Monday brief: 15 min</li></ul></div>
 <div class=box><div class=big>Rs 1,250</div><p>a month, or up to Rs 1,950 in month 1. The cap is Rs 4,000.</p>
 <ul><li>AI: about Rs 150, plus up to Rs 700 in month 1</li><li>Email: under Rs 100</li>
 <li>Server: up to Rs 1,000 (an allowance)</li></ul></div>
@@ -185,7 +226,8 @@ of them). This uses Rs {costs['tools_rupees_per_month']:,} a month for tools and
 Rs {costs['founder_rupees_per_hour']} an hour for the founder's time.</p></div></div>
 <div class=note><b>What breaks first at 10x:</b> (1) The approval queue, at about 1,300 moments a day. The fix is
 Tier B, where approved templates send automatically. (2) Email delivery. (3) The database. (4) Bluesky's rate
-limits. AI cost isn't on this list, because copy is reused.</div>"""),
+limits. AI cost isn't on this list, because copy is reused. The partner page costs nothing extra and its test gets
+<b>faster</b> at 10x.</div>"""),
         ("night", """<h1>What we chose not to do, and the risks</h1><div class=cols>
 <div class=box><b>We chose not to</b><ul style="margin-top: 10px">
 <li><b>Use Reddit's API or scrape it.</b> Commercial use needs a contract, so the founder pastes in posts</li>
@@ -196,18 +238,20 @@ India's DPDP Rules start in May 2027.</p></div>
 <div class=box><b>Risks</b><ul style="margin-top: 10px">
 <li><b>The results are simulated.</b> We show a range, list our assumptions and use a holdout</li>
 <li><b>Nudges could annoy people.</b> At most 3 Seat nudges per couple, ever. If withdrawals rise, we stop</li>
+<li><b>The page's effect is a guess.</b> No benchmark exists, so it ships with a control group and a rollback alarm</li>
 <li><b>Not tested live yet:</b> AI models, Bluesky and real email. The demo doesn't need them</li>
 <li><b>Name removal in public posts isn't perfect.</b> The founder sees what's kept</li></ul>
-<p style="margin: 14px 0 0"><b>We'd ask Soultied for:</b> the room card in invite previews, an invite link in events,
-consent by purpose, and Plus end dates.</p></div></div>"""),
+<p style="margin: 14px 0 0"><b>We'd ask Soultied for:</b> to host the partner page and its link card, an invite link
+and page variant in events, consent by purpose, and Plus end dates.</p></div></div>"""),
     ]
 
 
 def build() -> Path:
-    chrome = CHROME if Path(CHROME).exists() else shutil.which("google-chrome") or shutil.which("chromium")
+    chrome = next((c for c in CHROMES if Path(c).exists()), None) or shutil.which("google-chrome") or shutil.which("chromium")
     if not chrome:
-        sys.exit("The deck needs Google Chrome or Chromium to make the PDF.")
-    missing = [n for n in ("queue", "deferral", "find", "gaps") if not (DOCS / "img" / f"{n}.png").exists()]
+        sys.exit("The deck needs Google Chrome, Chromium or Edge to make the PDF.")
+    missing = [n for n in ("queue", "deferral", "find", "gaps", "doorway", "doorway-today", "doorway-card", "brief")
+               if not (DOCS / "img" / f"{n}.png").exists()]
     if missing:
         sys.exit(f"Missing screenshots in docs/img: {', '.join(missing)}")
     card = render_card("Aanya", 0, DOCS / "img", "card")[0]

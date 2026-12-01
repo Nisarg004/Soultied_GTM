@@ -132,6 +132,28 @@ This was done by the author, not a fresh reviewer. Each of these 4 bugs got a te
 tests: 243 passed
 ```
 
+## Phase 11: Differentiators (v2, 2 Dec 2026). DONE
+Research first (see PLAN_V2.md): the live partner page is a bare sign-in wall; a real couples app's partner-joined
+rate didn't move when only the first partner's onboarding changed; no public benchmark exists for invite pages.
+- **Partner doorway** (`doorway/`): pages A (today's, word for word), B (plan) and C (peek and plan), a 1200 x 630
+  link card under WhatsApp's 600 KB limit, and the Doorway console page. Self-contained HTML, no trackers, names
+  cleaned and escaped, links only to soultied.app, the partner's time zone worked out in their browser.
+- **Proof kit** (`gtm/experiment.py`, `sim/doorway_experiment.py`): a Beta-posterior readout with ship, drop, keep
+  testing and not enough, a stricter bar when there are more pages, and a rollback alarm. The simulator now has a
+  partner-page effect (modest, labelled assumption) that leaves every existing result unchanged when page A is used.
+- **Monday brief** (`gtm/brief.py`, Brief console page, `make brief`): decisions ordered by the biggest leak, a Stop
+  first if any check is over its limit, and no personal data.
+- **Windows**: `python -m scripts.demo` replaces `make demo`; the deck and run sheet find Chrome or Edge on Windows.
+```
+tests: 298 passed (55 new)
+make impact: page A changes nothing; nudges 45.2%, page C alone 45.8%, both 48.7% (baseline 42.4%)
+make doorway (40 worlds): at ~148 invites a week, the expected gain is called a win by week 8 in 40% of runs;
+  a page that does nothing is wrongly called a win in 7.5% (weekly peeking), so the ship bar is 97.5%
+```
+Rulings: R15 founder hours rise from 2.5 to 2.75 (the brief), so cost-per-couple figures moved slightly.
+R16 the doorway effect was first set at 1.2 / 1.3 and lowered to 1.10 / 1.15 before any result was used, because
+the only real-world evidence points to small effects.
+
 ### Known limits (not fixed)
 - An event dated in the future could stop later consent changes in events from being recorded. Withdrawing consent through the API still works.
 - The console has no login, so keep it on your own computer.

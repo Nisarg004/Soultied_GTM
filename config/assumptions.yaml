@@ -70,13 +70,22 @@ response:                                 # effect of the machine; see sim/respo
   scenarios: {pessimistic: 0.5, expected: 1.0, optimistic: 1.5}   # ASSUMPTION: scales every lift
   replications: 40                        # ASSUMPTION: simulated worlds averaged per scenario
 
+doorway:                                  # the page a partner lands on from the invite link (see doorway/)
+  # ASSUMPTION, and the least certain number in this file. We found no public benchmark for what a
+  # partner-facing invite page adds to the chance that a partner joins. Everlove, a real couples app,
+  # found that shortening the FIRST partner's onboarding left partner-joined flat (31.3% vs 32.0%), so
+  # this model puts the effect on the partner's own first screen, and keeps it modest. This is exactly
+  # why the doorway ships as an A/B test with a stopping rule (gtm/experiment.py) and not as a promise.
+  window_hours: 72                        # ASSUMPTION: the page matters most in the first 3 days (80% of joins land there)
+  join_hazard_multiplier: {A: 1.0, B: 1.10, C: 1.15}   # ASSUMPTION: A is today's sign-in wall; B adds a plan; C adds a peek too. Modest on purpose.
+
 experiment:
-  confidence: 0.95                        # ASSUMPTION: the usual standard for calling a lift real
+  confidence: 0.95                       # ASSUMPTION: the usual standard for calling a lift real
   power: 0.80                             # ASSUMPTION: an 80% chance of detecting a lift that really exists
 
 costs:
   founder_rupees_per_hour: 300            # ASSUMPTION: value of a student founder's hour
-  founder_hours_per_week: 2.5             # PLAN target
+  founder_hours_per_week: 2.75            # PLAN target: 2.5, plus the 15-minute Monday brief
   tools_rupees_per_month: 1500            # PLAN target ceiling; see RUN_SHEET.md for the line items
   weeks_per_month: 4.345                  # ASSUMPTION: calendar average
 

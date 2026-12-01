@@ -13,7 +13,7 @@ from gtm.state import ingest
 from tests.conftest import T0, ev
 
 CONSOLE = Path(__file__).parents[1] / "console"
-PAGES = ["app.py", "pages/1_Queue.py", "pages/2_Find.py", "pages/3_Dashboard.py", "pages/4_Audit.py"]
+PAGES = ["app.py", "pages/1_Queue.py", "pages/2_Find.py", "pages/3_Dashboard.py", "pages/4_Audit.py", "pages/5_Doorway.py", "pages/6_Brief.py"]
 
 
 @pytest.fixture

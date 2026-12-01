@@ -1,0 +1,47 @@
+# Every word on the partner's invite page. Variant A is what soultied.app shows a partner today
+# (read live on 2 Dec 2026), kept word for word as the control. B and C are our proposals.
+eyebrow: "You're invited"      # shown in capitals by the page's style, written in normal case so the brand check reads it as words
+fallback_name: "Your person"
+variants:
+  A:
+    label: "Today"
+    summary: "The sign-in wall, as it is now. No name, no room, no plan."
+    heading: "Sign in to take your seat."
+    lead: "Your seat is saved to your Google account, so you can come back from any phone or laptop."
+    button: "Continue with Google"
+    trust: "We only use your Google account to sign you in. Your letters stay between the two of you."
+  B:
+    label: "Plan"
+    summary: "Says who invited you, shows the room, and offers a first night in your own time zone."
+    heading: "{inviter} saved you a seat."
+    lead: "Soultied is a shared pixel room for two people who live apart. You each get a character on the same couch, and a short letter to answer every day."
+    plan_label: "{inviter} suggests a first night"
+    plan_mine: "That's {local} where you are."
+    plan_hint: "Too early or too late for you? Tell {inviter} what works."
+    free_line: "It's free to start, and you don't need to install anything to take your seat."
+    button: "Take my seat"
+    trust: "We only use your Google account to sign you in. Your letters stay between the two of you."
+  C:
+    label: "Peek and plan"
+    summary: "Plan, plus a look at the first night and a way to peek at a demo room before signing in."
+    heading: "{inviter} saved you a seat."
+    lead: "Soultied is a shared pixel room for two people who live apart. You each get a character on the same couch, and a short letter to answer every day."
+    plan_label: "{inviter} suggests a first night"
+    plan_mine: "That's {local} where you are."
+    plan_hint: "Too early or too late for you? Tell {inviter} what works."
+    steps_title: "How your first night goes"
+    steps:
+      - "Take your seat. Sign in with Google and you're on the couch."
+      - "Open the day's letter. Answer a few quick cards, then see how {inviter} answered."
+      - "Watch something together. Movie nights need a laptop or desktop with Chrome, Edge or Brave."
+    free_line: "It's free to start, and you don't need to install anything to take your seat."
+    button: "Take my seat"
+    peek: "Peek at a demo room first"
+    trust: "We only use your Google account to sign you in. Your letters stay between the two of you."
+phone_note: "You're on a phone. The room works on your phone. Movie nights need a laptop or desktop, so save those for later."
+alt: "A pixel living room. {inviter} sits on the couch beside an empty seat with a cushion saved for you."
+og:
+  title: "{inviter} saved you a seat."
+  description: "A shared pixel room for two people who live apart. Free to start."
+  card_line: "A pixel room for two."
+  card_site: "soultied.app"
