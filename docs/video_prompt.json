@@ -1,0 +1,644 @@
+{
+  "task": "Produce a finished, verified demo video of the Soultied GTM machine (v2: partner doorway, A/B proof kit, Monday brief). Don't just plan it. Work inside this repo on this Windows PC.",
+  "role": "Act as a senior cinematographer, motion designer, editor and sound mixer who can also code. Treat accuracy as more important than spectacle.",
+  "repo": {
+    "path": "C:\\Users\\Shubh Tanna\\Documents\\soultied-gtm-v2",
+    "branch": "feat/partner-doorway-and-founder-brief",
+    "os": "Windows 11. Use PowerShell. There is no make, no lsof and no Mac tools here."
+  },
+  "deliverable": {
+    "file": "out/video/soultied_demo.mp4",
+    "target_seconds": 289.0,
+    "hard_max_seconds": 295,
+    "why_max": "The competition limit is 5:00. Leave a margin.",
+    "resolution": "1920x1080",
+    "fps": 30,
+    "video": "H.264 (libx264), yuv420p, CRF 18, +faststart",
+    "audio": "AAC 48 kHz stereo, 192 kbps, -14 LUFS integrated (+/-1), true peak at or below -1 dBTP",
+    "also_make": [
+      "out/video/captions.srt",
+      "out/video/evidence.json",
+      "out/video/contact_sheet.png",
+      "out/video/QA.md"
+    ]
+  },
+  "deadline": {
+    "submit_by": "2 Dec 2026, 12:00 PM IST",
+    "rule": "Check the time first (Get-Date). Make a complete rough cut within 90 minutes. If less than 2 hours remain before 12:00 PM IST, use only straight cuts, simple labels, captions and voice. Finish by 10:30 AM IST so a person has time to watch it."
+  },
+  "audience_and_story": {
+    "audience": "Competition judges, pitched to as if they were investors",
+    "speaker": "A member of the team that built the machine. Not Soultied's real founder and not a real person.",
+    "big_idea": "Most teams nudge the person who sent the invite. We also fix the other side: the page the partner lands on. And we are honest about what we can and cannot prove.",
+    "arc": [
+      "Show the problem",
+      "Show the whole product",
+      "Run the automation step by step, with before and after",
+      "Show the differentiator: a better door for the partner",
+      "Show how it fails safely",
+      "Share simulated results, and the honest test behind them",
+      "Show how the founder runs it in 15 minutes a week",
+      "Be open about the limits",
+      "Make the ask"
+    ]
+  },
+  "hard_rules": [
+    "The competition requires a screen-recorded automation running for real; a walk through slides doesn't count. At least 75% of the running time must be genuine screen recording. Scenes of type motion_graphics are the only exceptions, apart from the S13 charts.",
+    "Never fake, redraw or generate app screens, clicks, results, logs or numbers. Crops, zooms and labels are fine. Don't change any text in the app.",
+    "Each before/after pair must show the same couple or page, and come from captured evidence. 'Before' is the state before a step, not proof of what would have happened without the machine. In S05, both texts come from the same page: the rejected draft, then the final one. In S10, both pages come from the same Doorway console page for the same fictional couple.",
+    "Page A on the Doorway page is our rebuild of the wording soultied.app showed a partner on 2 Dec 2026, used as the test's control. Label it 'Page A: today's wording, rebuilt as our control'. Never call it a screenshot of soultied.app, and never imply Soultied hosts page C yet. Page C is a proposal shown for fictional couples.",
+    "Never claim the partner page's effect is measured. It is a stated, modest assumption. The video must say so out loud in S14 or S16.",
+    "Label any sped-up footage 'Time-lapse' and any drawn scene 'Illustration'. S01 and S17 are clearly animation, so they don't need that label. Label the planned bad draft and the planned AI failure too.",
+    "Keep 'Simulated data' visible in every real_screen_recording scene. Label Aanya and Rohan as fictional whenever they're shown or named.",
+    "Say clearly that a pre-written stand-in writes the drafts, not a live AI model. Never claim that live AI, Bluesky or real email were tested, that Tier B (auto-send) is built, or that a nudge made Rohan join.",
+    "Never claim the results are real, proven or guaranteed. Don't add testimonials, user counts, market sizes or revenue claims.",
+    "The voice is AI-generated, in natural Indian English. Use an original or licensed voice. Never clone or imitate a real person. Keep the accent natural and respectful, never a caricature. Show 'Voice: AI-generated' in S01 and S17.",
+    "Use only Pixelify Sans (assets/PixelifySans.ttf), with ligatures off (its 'fi' looks like 'A'). It has no rupee sign or arrow character, so write 'Rs' and draw arrows as shapes. Its 5 looks like an S, so make key numbers large and have the voice say them.",
+    "Use only these colours in graphics, and don't pair sage with terracotta to show meaning: ink #2B1E1C, paper #F4E8D0, paper light #FFF8EA, terracotta #B8674F, sage #8A9A72, butter #E2B359, cocoa #7A5A48, starlight #1B1F3A.",
+    "Graphics need square corners, thick ink borders and hard shadows. No logos, stock footage, photos of couples, neon, gradients, glitch effects or 3D. Name services in words only.",
+    "Never show .env files, keys, Windows notifications, the taskbar, email addresses, file paths with a username (C:\\Users\\...), or unrelated windows. Set the PowerShell prompt to '$ ' with: function prompt { '$ ' }. Set the window title with: $Host.UI.RawUI.WindowTitle = 'Soultied demo'. Turn on Focus / Do not disturb before recording.",
+    "Don't change the app, its config, tests or data to improve a shot. Put all video code in out/video/ (ignored by git) and its Python packages in out/video/.venv. Don't commit, push, upload or publish anything.",
+    "Use original music made in code, or no music. Don't download songs, effects or fonts."
+  ],
+  "facts": {
+    "source_files": [
+      "README.md",
+      "PROGRESS.md",
+      "PLAN_V2.md",
+      "RUN_SHEET.md",
+      "out/impact.csv",
+      "out/doorway.json",
+      "docs/img/card-square.png",
+      "assets/PixelifySans.ttf"
+    ],
+    "use_exactly": {
+      "rooms_without_second_person_after_7_days": "840 of 1,464 (57%), from the case",
+      "whole_couples_8_weeks": "272 machine off; 333 nudges only (expected); 292 partner page only; 356 nudges + partner page",
+      "plus_couples_8_weeks": "20.0 off; 27.4 nudges only (23.8 pessimistic, 31.1 optimistic); 21.6 page only; 29.2 nudges + page",
+      "second_seat_rate": "42.4% off; 45.2% nudges only; 45.8% page only; 48.7% nudges + page",
+      "seat_lift": "+3.2 points with daily approval; +6.2 with automatic sending (Tier B, not built); +6.7 with nudges + page",
+      "holdout": "A 10% holdout would need about 117 weeks to prove the +3.2 point lift. Automatic sending with a 50% holdout would need about 12 weeks (not a claim about a pilot)",
+      "partner_page_test": "About 148 invites a week. Expected case: 48% of partners join within 72 hours today, 53% with page C (an assumption). By week 8 the test says 'ship' in 40% of simulated runs (expected), 70% (helps a lot), 18% (helps a little). A page that changes nothing is wrongly called a win in about 8% (7.5%), which is why the ship bar is 97.5%. Rollback alarm at 10 points worse. Plan: page C for 80% of invites, today's page for 20%",
+      "cost": "Estimate: about Rs 1,250 a month, or up to Rs 1,950 in month 1. The cap is Rs 4,000. The partner page adds Rs 0. Excludes tax and founder time",
+      "founder_time": "2.75 hours a week is a target, not a measurement (2.5 plus the 15-minute Monday brief)"
+    },
+    "live_values": "The Brief's leak counts (invites never sent vs sent but not joined) change with each run. Read them from the screen into evidence.json and only say 'more invites were sent than joined' if the captured numbers show that.",
+    "if_numbers_differ": "If out/impact.csv or out/doorway.json disagrees with these figures, stop and tell the user. Don't pick a number yourself."
+  },
+  "before_you_start": [
+    "Read CLAUDE.md, then the files in facts.source_files.",
+    "Python: the repo has no .venv yet. Create it with: python -m venv .venv ; .venv\\Scripts\\python -m pip install -r requirements.txt . If pip fails with a long-path error, tell the user; don't move the repo yourself.",
+    "Run .venv\\Scripts\\python -m pytest . If it fails, stop and tell the user. If out/impact.csv is missing, run .venv\\Scripts\\python -m sim.run_experiment . If out/doorway.json is missing, run .venv\\Scripts\\python -m sim.doorway_experiment --replications 40 (40, not 12, so it matches the deck).",
+    "Check for ffmpeg and ffprobe (Get-Command ffmpeg). They are probably NOT installed. Ask the user before installing; the simplest is: winget install --id Gyan.FFmpeg -e . Also check for Google Chrome (C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe). Install Playwright in out/video/.venv and use Chrome with channel='chrome'. Installing needs the internet.",
+    "Check ports 8000 and 8501 (Get-NetTCPConnection -LocalPort 8000,8501 -State Listen). A demo may already be running. Ask the user before you stop it. Starting a demo clears the previous demo's data.",
+    "Record 5 seconds of the screen with ffmpeg's gdigrab (ffmpeg -f gdigrab -framerate 30 -i desktop -t 5 test.mp4, or -i title=\"<window title>\" for one window), then check that the frames aren't black. If it fails, record the same real, visible Chrome session with Chrome DevTools' Page.startScreencast, keep its frame timings, and say so in QA.md. DevTools can't record the terminal, so ask the user to film those shots with the Snipping Tool's screen recorder or Win+Alt+R. If they can't, report the shots as missing. Never recreate them.",
+    "Set Windows display scaling and the browser so app text is sharp at 1920x1080 after cropping."
+  ],
+  "capture": {
+    "commands": {
+      "main": "$env:CHAOS_BAD_DRAFT='1'; $env:LLM_DOWN='0'; $env:NO_BROWSER='1'; .venv\\Scripts\\python -m scripts.demo",
+      "ai_down": "$env:CHAOS_BAD_DRAFT='0'; $env:LLM_DOWN='1'; $env:NO_BROWSER='1'; .venv\\Scripts\\python -m scripts.demo",
+      "stop": "Press Ctrl+C in the demo's terminal. It stops every process it started. Then confirm ports 8000 and 8501 are free."
+    },
+    "urls": {
+      "home": "http://127.0.0.1:8501/",
+      "brief": "http://127.0.0.1:8501/Brief",
+      "queue": "http://127.0.0.1:8501/Queue",
+      "find": "http://127.0.0.1:8501/Find",
+      "dashboard": "http://127.0.0.1:8501/Dashboard",
+      "audit": "http://127.0.0.1:8501/Audit",
+      "doorway": "http://127.0.0.1:8501/Doorway",
+      "couple_json": "http://127.0.0.1:8000/places/{place_id}"
+    },
+    "browser": "Use a visible Chrome window with a clean profile and a 1600x900 view at 2x scale. Hide bookmarks, extensions and notifications. Record at the highest native resolution, then crop it to fit 1920x1080.",
+    "how_the_app_behaves": [
+      "Simulated time pauses when a demo couple needs approval. Between pauses, one simulated hour takes one real second.",
+      "To approve with the keyboard, click an empty part of the Queue and press A. A approves only the first demo draft, so check its place ID and trigger first. If the Queue has focus, A may approve the next draft, so never press it twice quickly.",
+      "Wait for text to appear on the page, not for a fixed time. The Queue refreshes every 2 seconds.",
+      "For Audit, type the place ID into 'Or any place ID' and press Enter. Its message rows show the live status, e.g. 'S0 to the inviter · pending'. Reload the page and search again to see a change.",
+      "There's no outbox screen. The proof of sending is 'sent' in Audit.",
+      "Doorway page: choose the demo couple 'Aanya (plc_aanya_rohan)'. Tabs are 'A · Today', 'B · Plan', 'C · Peek and plan'. Each tab shows a phone-sized page you can scroll. The link preview card is below the tabs. The proposed night uses the simulated clock, and the 'where you are' line uses this PC's own time zone.",
+      "Dashboard: 'Partner page test (simulated)' comes before 'Simulated impact'. Brief: one long page; scroll it slowly."
+    ],
+    "observed_order": {
+      "note": "From one real run. Order and times can vary, so follow the place ID and trigger on screen. Reject nothing, or the story changes.",
+      "moments": [
+        "plc_never_shared S0",
+        "plc_aanya_rohan S1",
+        "plc_no_consent S1",
+        "plc_delhi_toronto W1 (about 03:20 IST)",
+        "plc_no_consent S2 (approve, then cut)",
+        "plc_quiet K3 (approve, then cut)",
+        "plc_movie_limit K1",
+        "plc_delhi_toronto W2 (approve, then cut)",
+        "plc_aanya_rohan W1",
+        "plc_in_renewal K2 (approve, then cut; not used in this cut)"
+      ]
+    },
+    "takes": [
+      {
+        "name": "main",
+        "records": [
+          "S03",
+          "S04",
+          "S05",
+          "S06",
+          "S07",
+          "S08",
+          "S09"
+        ],
+        "order": "Start recording before the demo starts. Follow the real order above. At the first pause, film S0 and its 'pending' row before approving it. Film Aanya's SHARED JSON at the S1 pause and her SEATED JSON at the W1 pause. After plc_movie_limit K1, search Audit for plc_already_plus and plc_holdout."
+      },
+      {
+        "name": "tour_doorway_dashboard_brief",
+        "records": [
+          "S02",
+          "S10",
+          "S13",
+          "S14",
+          "S15"
+        ],
+        "order": "Restart the main demo, load the demo posts in Find, let the replay run at least 60 seconds so the Brief and Dashboard have numbers, then film the tour, the Doorway page, the Dashboard (partner page test, then impact table) and the Brief."
+      },
+      {
+        "name": "find",
+        "records": [
+          "S11"
+        ],
+        "order": "Restart the main demo so Find is empty, then film the posts loading live."
+      },
+      {
+        "name": "ai_down",
+        "records": [
+          "S12"
+        ],
+        "order": "Stop the demo, start ai_down, and film the first demo draft. Don't approve it."
+      }
+    ],
+    "evidence": "For every key press and page change, save the take name, real time, simulated time, place ID, trigger, and the before and after text to out/video/evidence.json. Read these values from the app and take them while recording. Every number, keycap and before/after label that comes from the app must use this file. Impact chart values must come from out/impact.csv; partner page test values from out/doorway.json and the live Dashboard. Keep full, unedited takes in out/video/raw/."
+  },
+  "voice": {
+    "type": "AI-generated text-to-speech in natural Indian English. The user has asked for this.",
+    "character": "A confident Indian businessman pitching to investors, around 35 to 45. Warm, clear and persuasive, but never pushy.",
+    "accent": "Natural Indian English, en-IN",
+    "pace": "About 150 words a minute. Pause for about 0.3s between 'Before' and 'After'.",
+    "delivery": {
+      "S01": "Quiet and personal",
+      "S02": "Confident, walking through the product",
+      "S03_to_S10": "Clear and energetic; emphasise 'Before' and 'After'. S10 is the highlight: a little slower and prouder",
+      "S11_to_S15": "Steady and factual",
+      "S16": "Slower and sincere, with no sales tone",
+      "S17": "Warm, with a short pause between each sentence"
+    },
+    "options_in_order": [
+      "1. An Indian English male neural voice the user already has and is licensed to use in this video (for example on a text-to-speech account they already pay for). Ask the user first. Don't create accounts, spend money or send the script to an online service without asking.",
+      "2. A Windows built-in English (India) voice, such as 'Microsoft Ravi' or a natural en-IN voice if installed. List installed voices with: Add-Type -AssemblyName System.Speech; (New-Object System.Speech.Synthesis.SpeechSynthesizer).GetInstalledVoices().VoiceInfo | Select Name, Culture . If none is installed, ask the user to add one in Settings > Time & language > Speech > Add voices > English (India). Generate one WAV per scene with System.Speech (SetOutputToWaveFile). Ask the user to check Microsoft's terms before using it in the final video. Never assume this is allowed.",
+      "3. Don't use unofficial or reverse-engineered text-to-speech endpoints."
+    ],
+    "pronunciation": {
+      "Soultied": "soul-tied",
+      "Aanya": "AHN-ya",
+      "Zoya": "ZOY-a",
+      "Ishaan": "ee-SHAHN",
+      "Meera": "MEE-ra",
+      "Nina": "NEE-na"
+    },
+    "pronunciation_how": "If a name sounds wrong, use SSML phonemes or a respelling only in the speech input (e.g. 'Soul tied'), never in the captions.",
+    "processing": "Generate one file per scene. Trim silence, remove noise only if needed, then use gentle compression. Don't speed up any line by more than 5%.",
+    "words": "Use each scene's voiceover exactly as written. If a fact is wrong, tell the user instead of rewriting it."
+  },
+  "direction": {
+    "look": "A cosy pixel living room around a clean, readable product demo. The app is always the hero.",
+    "framing": "Keep text inside a 5% safe area. Crop in so the text being discussed is readable on a phone. Only use one camera move at a time, and hold each important line for at least 2.5 seconds.",
+    "motion": "Smooth cubic easing for zooms on the app (0.6 to 0.9s). Stepped 12 fps motion for pixel art only. No shaking, spinning or fast zooms.",
+    "before_after_system": "Use the same layout each time: 'BEFORE' in cocoa on the left and 'AFTER' in terracotta on the right, both 40px or larger. Use a 0.4s hard-edged wipe. Hold each side for at least 1.5s. Match crops when both sides come from the same page. Never put labels over the evidence. Always include the words, so colour isn't the only clue.",
+    "step_marker": "Show 'STEP n · name' at the top left for the first 2.5s of S03 to S10. Show an 8-part progress bar along the top in those scenes.",
+    "text": "At most 9 words per label on screen at once, except for required disclosures. Use 44px or larger for labels, 72px or larger for key numbers and 30px or larger for disclosures. Show a scene's on-screen text one item at a time, except disclosures, and never cover the app's important text. If space is tight, keep the disclosures.",
+    "captions": "Burn in captions, up to 2 lines of 42 characters, at 40px or larger, at the bottom in paper light on ink. Move them if they'd cover evidence. Save the same text as captions.srt."
+  },
+  "sound": {
+    "music": "Make a quiet, original track in code: soft plucked notes at about 84 BPM. Keep it at least 18 dB below the voice, and lower it when someone speaks. Remove it in S16.",
+    "effects": "Make short sounds in code, at least 12 dB below the voice. Only play a key click at the logged time of a real key press.",
+    "check": "The voice must be clear on laptop speakers."
+  },
+  "build_order": [
+    "1. Run before_you_start and settle the voice and any demo that's already running.",
+    "2. Make the voice files and measure them with ffprobe. If a line doesn't fit, extend its scene and shorten pauses elsewhere. Keep the total under hard_max_seconds. If that still doesn't work, ask the user which lines to cut.",
+    "3. Write the capture script, test each shot, then record every take and evidence.json.",
+    "4. Make a rough cut with real footage, voice and required disclosures. Check its length and that it plays.",
+    "5. Add zooms and matching before/after pairs, using timings from evidence.json.",
+    "6. Make the graphics as transparent PNG frames with HTML and Playwright. Don't use ffmpeg's drawtext, which can apply the font's ligatures. Use the local font file, set font-variant-ligatures: none, and wait for document.fonts.ready.",
+    "7. Add captions, music and effects, then do a two-pass loudness mix with ffmpeg's loudnorm and export.",
+    "8. Run every check in quality_checks, fix what fails, and export again. Keep the rough cut as a backup."
+  ],
+  "scenes": [
+    {
+      "id": "S01",
+      "title": "The empty seat",
+      "start_s": 0,
+      "end_s": 16.0,
+      "duration_s": 16.0,
+      "type": "motion_graphics",
+      "voiceover": "Imagine building a home for two, and only one of you ever walks in. In Soultied's case data, fifty-seven percent of rooms have no second person after a week. We built a machine to fill that seat.",
+      "capture": "Animate layers of docs/img/card-square.png, starting on the empty seat. This is the only full-screen graphic before the close.",
+      "camera": "Slow push-in on the glowing empty seat, 100% to 112%, then settle on the whole room.",
+      "motion_graphics": "Use stepped 12 fps pixel motion. The fire flickers with 2 frames. The seat's butter glow pulses once per sentence. '57%' appears on the word 'fifty-seven'.",
+      "before_after": null,
+      "on_screen_text": [
+        "Two seats, one room",
+        "57% of rooms have no second person after 7 days (case data)",
+        "Aanya is fictional. Voice: AI-generated"
+      ],
+      "sound": "Soft room tone and a low fire crackle",
+      "transition_out": "The room's window opens into the real Home page (match cut)"
+    },
+    {
+      "id": "S02",
+      "title": "The whole product",
+      "start_s": 16.0,
+      "end_s": 36.5,
+      "duration_s": 20.5,
+      "type": "real_screen_recording",
+      "voiceover": "Here is the product. A Monday brief with the week's decisions. A queue, where every message is approved. Find, for new couples. A dashboard that counts couples. An audit trail. And the page a partner sees. Every couple is simulated, and pre-written drafts stand in for a live AI.",
+      "capture": "Visit Home, Brief, Queue, Find, Dashboard, Audit, Doorway in that order, about 3s each. Load the 32 demo posts in Find BEFORE this shot, in a warm-up, so Find isn't empty. Scroll smoothly and never faster than a viewer can read the page title.",
+      "camera": "Start on a full frame so the real app is recognisable. Then push in gently (up to 115%) on one area per page.",
+      "motion_graphics": "A 7-part tab strip at the bottom highlights the current page. Keep the app's 'all couples are synthetic' line visible on Home.",
+      "before_after": null,
+      "on_screen_text": [
+        "Decide",
+        "Approve",
+        "Reach",
+        "Measure",
+        "Explain",
+        "Welcome the partner",
+        "Simulated couples. Drafts by a pre-written stand-in, not a live AI model"
+      ],
+      "sound": "One soft tick per page",
+      "transition_out": "Hard cut to the terminal on 'Step one'"
+    },
+    {
+      "id": "S03",
+      "title": "Step 1: Understand every couple",
+      "start_s": 36.5,
+      "end_s": 51.0,
+      "duration_s": 14.5,
+      "type": "real_screen_recording",
+      "voiceover": "Step one. Events arrive late, duplicated or incomplete. Before, a messy stream. After, one clear status per couple. If our baseline drifts more than three points from the case, the demo does not start.",
+      "capture": "Terminal (PowerShell, prompt '$ '): start the main take with the demo command and hold on the calibration table ('ok' on all four rows). After the first pause, open http://127.0.0.1:8000/places/plc_aanya_rohan (formatted JSON) while she is waiting, and frame \"stage\": \"SHARED\". Film the JSON in step with the demo and edit it in here.",
+      "camera": "Locked-off terminal, then a slow 4% push onto the calibration rows. Cut to the JSON with 'stage' on the left third.",
+      "motion_graphics": "Underline each 'ok' as the viewer reaches it. Highlight the real stage value with a butter box. Don't retype it.",
+      "before_after": {
+        "before": "A file of simulated events, some duplicate, late or incomplete",
+        "after": "One clear status per couple, such as SHARED",
+        "proof_on_screen": "The calibration table, then stage in the live JSON"
+      },
+      "on_screen_text": [
+        "STEP 1 · Understand",
+        "Baseline within 3 points of the case"
+      ],
+      "sound": "Quiet keyboard clicks, then a warm chime on the last 'ok'",
+      "transition_out": "Cut on action to the Queue"
+    },
+    {
+      "id": "S04",
+      "title": "Step 2: Spot the moment",
+      "start_s": 51.0,
+      "end_s": 70.0,
+      "duration_s": 19.0,
+      "type": "real_screen_recording",
+      "voiceover": "Step two. Spot the moment. Meera built a room, but never shared the invite. Before, nobody follows up. After, a draft is ready, with a message and a picture of the empty seat. It goes to Meera, never to her partner, who has not joined.",
+      "capture": "Main take, first pause: plc_never_shared, S0. Hold on 'Why now', the draft, then the room card. Keep 'To the inviter' readable. Show \"stage\": \"BUILT\" and \"shared_at\": null from its JSON as the 'before' picture.",
+      "camera": "A three-point move: 'Why now', 'To the inviter', room card. Ease in and out, about 0.8s per move.",
+      "motion_graphics": "Draw a thin terracotta line from 'Why now' to the draft. Never cover the app's text.",
+      "before_after": {
+        "before": "Stage BUILT, invite never shared",
+        "after": "A draft, message to share and room card are ready for Meera",
+        "proof_on_screen": "JSON, then the live S0 draft"
+      },
+      "on_screen_text": [
+        "STEP 2 · Spot the moment",
+        "Goes to Meera, never to a partner who hasn't joined"
+      ],
+      "sound": "Soft page turn when the draft appears",
+      "transition_out": "Straight cut on 'Step three'"
+    },
+    {
+      "id": "S05",
+      "title": "Step 3: Protect the brand",
+      "start_s": 70.0,
+      "end_s": 89.0,
+      "duration_s": 19.0,
+      "type": "real_screen_recording",
+      "voiceover": "Step three. Protect the brand. Aanya and Rohan are fictional, and we planted a bad first draft. Before: unlock premium engagement features. The guard blocks it. After, a warm rewrite that passes. Her name is added on our own computer, never in the AI prompt.",
+      "capture": "Main take, second pause: plc_aanya_rohan, S1. Record the rejected draft, the scores and the approved draft in the same real page. Scroll between them.",
+      "camera": "Start low on the rejected text, then make one smooth scroll up to the passed draft.",
+      "motion_graphics": "Split screen using two crops of the SAME take: rejected on the left, passed on the right. Put a hard-edged stamp beside each, never on top of the text. Label the left 'Planned bad draft'.",
+      "before_after": {
+        "before": "Rejected: 'Unlock premium engagement features now!!'",
+        "after": "A warm rewrite, with 'Passed the guard · ... · rewritten 1x'",
+        "proof_on_screen": "Both texts and the guard's result, from the same page"
+      },
+      "on_screen_text": [
+        "STEP 3 · Protect the brand",
+        "Planned bad draft",
+        "Aanya and Rohan are fictional"
+      ],
+      "sound": "Dull wooden thud for rejected, soft chime for passed",
+      "transition_out": "Close the split back into one screen"
+    },
+    {
+      "id": "S06",
+      "title": "Step 4: The founder decides",
+      "start_s": 89.0,
+      "end_s": 101.0,
+      "duration_s": 12.0,
+      "type": "real_screen_recording",
+      "voiceover": "Step four. The founder decides, with one key. Before, waiting for approval. The rules are checked again. After, sent, to a mock outbox. Without approval, nothing goes out.",
+      "capture": "Use the same S0 message as Step 2. Before pressing A, open Audit in tab 2, enter plc_never_shared under 'Or any place ID' and frame 'S0 to the inviter · pending'. Return to Queue, click an empty area and press A. Then reload Audit, enter the place ID again and frame 'S0 to the inviter · sent'. Record this in the main take; it happens before Step 3, so edit it in here.",
+      "camera": "Keep both Audit crops exactly the same size and position, so only the status changes.",
+      "motion_graphics": "At the logged time of the real key press, show a pixel 'A' keycap for 0.6s. Then wipe between the two matching Audit frames. Label it 'Same message as Step 2'.",
+      "before_after": {
+        "before": "S0 to the inviter · pending",
+        "after": "S0 to the inviter · sent",
+        "proof_on_screen": "The same Audit row before and after the real key press"
+      },
+      "on_screen_text": [
+        "STEP 4 · Founder approves",
+        "Same message as Step 2",
+        "Mock outbox: no real email is sent"
+      ],
+      "sound": "One real-sounding key click, then 0.3s of silence",
+      "transition_out": "Cut on the word 'out'"
+    },
+    {
+      "id": "S07",
+      "title": "Step 5: Respect people",
+      "start_s": 101.0,
+      "end_s": 121.0,
+      "duration_s": 20.0,
+      "type": "real_screen_recording",
+      "voiceover": "Step five. Respect people. Zoya has not agreed to emails, so she gets a card in the app. Ishaan is in Delhi, Tara in Toronto. It is past three a.m. in Delhi, so we wait for seven thirty in the evening there, nine in the morning in Toronto.",
+      "capture": "Main take: plc_no_consent S1 (frame 'in-app'), then plc_delhi_toronto W1 (frame both send times and 'held for quiet hours or the daily limit'). Approve each only after it's been held on screen for 3s. If Zoya's S1 appears before Aanya's, use whichever order is real.",
+      "camera": "Push in on 'in-app'. Then frame Ishaan's and Tara's send times together, scrolling if needed.",
+      "motion_graphics": "Two pixel clocks move from '~03:20 Delhi / ~16:50 Toronto' to '19:30 / 09:00'. Take the first pair from the paused clock in evidence.json and the second pair from the app.",
+      "before_after": {
+        "before": "Zoya: no consent. Ishaan: past 3 a.m. in Delhi",
+        "after": "Zoya gets an in-app card. Ishaan and Tara's message waits for 19:30 Delhi / 09:00 Toronto",
+        "proof_on_screen": "The channel, the send times and the hold label, all in the Queue"
+      },
+      "on_screen_text": [
+        "STEP 5 · Respect people",
+        "No consent: in-app card",
+        "19:30 Delhi = 09:00 Toronto"
+      ],
+      "sound": "Clock ticks stop when the message is held",
+      "transition_out": "Clocks shrink into the corner, then a straight cut"
+    },
+    {
+      "id": "S08",
+      "title": "Step 6: The second seat",
+      "start_s": 121.0,
+      "end_s": 137.0,
+      "duration_s": 16.0,
+      "type": "real_screen_recording",
+      "voiceover": "Step six. The second seat. Before, invited, and still waiting. After, Rohan has joined. The reminders stop, and their first-week plan begins. To be clear, this replay is scripted. He did not join because of our message.",
+      "capture": "Reuse the Step 1 JSON for 'before' (stage SHARED, joined_at null). At the plc_aanya_rohan W1 pause, BEFORE pressing A, reload the same JSON for 'after' (stage SEATED, joined_at filled). Then show the live W1 draft. Approve the Delhi/Toronto W2 if it appears first, and cut it.",
+      "camera": "Use matching crops of the two JSON pages, then cut to W1.",
+      "motion_graphics": "Wipe from SHARED to SEATED. In a small picture-in-picture, a second pixel character fades onto the couch. Label it 'Illustration'. Keep 'Scripted replay' on screen for the whole scene.",
+      "before_after": {
+        "before": "Stage SHARED, joined_at null",
+        "after": "Stage SEATED, joined_at filled, first-week draft ready",
+        "proof_on_screen": "The same couple's JSON at both times, then the live W1 draft"
+      },
+      "on_screen_text": [
+        "STEP 6 · The second seat",
+        "Scripted replay: not caused by our message",
+        "Aanya and Rohan are fictional"
+      ],
+      "sound": "A soft two-note motif, played only once",
+      "transition_out": "Couch illustration shrinks away"
+    },
+    {
+      "id": "S09",
+      "title": "Step 7: Earn at the right moment, or stay quiet",
+      "start_s": 137.0,
+      "end_s": 155.5,
+      "duration_s": 18.5,
+      "type": "real_screen_recording",
+      "voiceover": "Step seven. Earn at the right moment, and know when to stay quiet. Nina and Leo used their free movie nights, so they get one clear offer. This couple already has Plus, so no offer. This one is in our holdout, so no nudge.",
+      "capture": "Main take: plc_movie_limit K1, sent to both partners. Frame 'Why now', the price, the refund and 'One of you pays, you both get it'. Zoya's S2 and the quiet couple's K3 may come first; approve them in real time and cut them. Then search Audit for plc_already_plus (K1, suppressed_already_plus) and plc_holdout (S1, held_out).",
+      "camera": "Move from 'Why now' to the price and refund, then hold. Use the same crop for both Audit results. Make each reason code at least 48px tall in the final video.",
+      "motion_graphics": "Butter highlight on each reason code as it's mentioned. The word 'Quiet' appears without any sound. No flashing or urgency on the offer.",
+      "before_after": {
+        "before": "Nina and Leo hit the movie_nights limit. Two other couples reach a trigger",
+        "after": "One offer to both, with price and refund. The other two get nothing, with a reason logged",
+        "proof_on_screen": "The live K1 draft and both reason codes in Audit"
+      },
+      "on_screen_text": [
+        "STEP 7 · Earn, or stay quiet",
+        "Sent to both partners",
+        "suppressed_already_plus",
+        "held_out"
+      ],
+      "sound": "A single warm bell for the offer, then two muted taps",
+      "transition_out": "Straight cut to the Doorway page"
+    },
+    {
+      "id": "S10",
+      "title": "Step 8: Open a better door (the differentiator)",
+      "start_s": 155.5,
+      "end_s": 181.5,
+      "duration_s": 26.0,
+      "type": "real_screen_recording",
+      "voiceover": "Step eight. Open a better door. In our simulation, most empty rooms did send the invite. The partner just never came in. Before, they land on a sign-in wall. No name, no room, no plan. After, our page says Aanya saved them a seat, shows the room, and suggests Friday night in their own time zone. We still never message the partner.",
+      "capture": "Take 'tour_doorway_dashboard_brief'. First, 2s on the Brief or Dashboard line that shows invites 'never sent' vs 'sent but not joined' (log both numbers in evidence.json; if 'never sent' is larger, stop and tell the user, because the first two sentences would be false). Then the Doorway page with 'Aanya (plc_aanya_rohan)': tab 'A · Today' (hold), tab 'C · Peek and plan' (hold on the heading, the room, then scroll to the plan box with 'That's ... where you are'), then scroll down to the link preview card.",
+      "camera": "Frame the phone-sized page large and centred. Match the crop of A and C so they line up. Slow scroll on C, one move at a time.",
+      "motion_graphics": "Before/after wipe from page A to page C at the same crop. Under A, the label 'Page A: today's wording, rebuilt as our control'. Under C, 'Page C: our proposal'. A small note: 'Time zone worked out in the partner's own browser'.",
+      "before_after": {
+        "before": "Page A: 'Sign in to take your seat.' No name, no room, no plan",
+        "after": "Page C: 'Aanya saved you a seat.' The room, a first night in their time zone, a peek link",
+        "proof_on_screen": "Both tabs of the live Doorway page, same couple, same crop"
+      },
+      "on_screen_text": [
+        "STEP 8 · Open a better door",
+        "Page A: today's wording, rebuilt as our control",
+        "Page C: our proposal",
+        "We never message the partner",
+        "Aanya is fictional"
+      ],
+      "sound": "A soft door-latch click (made in code) on the wipe",
+      "transition_out": "Cut to Find"
+    },
+    {
+      "id": "S11",
+      "title": "Reach new couples",
+      "start_s": 181.5,
+      "end_s": 199.5,
+      "duration_s": 18.0,
+      "type": "real_screen_recording",
+      "voiceover": "How do we reach new couples? Thirty-two invented posts go in. Eleven with risk flags, like distress or a possible minor, are hidden. Good fits get a helpful draft that says who is building Soultied. The founder posts by hand. No automated Reddit.",
+      "capture": "Film a fresh Find page: click 'Load the 32 demo posts (invented)' live, then show the hidden-post counts, open one 'watch together' reply and hold on its disclosure. Don't click 'Search Bluesky now' or 'I posted this'. Don't film this in the main take: use a demo restarted for this shot.",
+      "camera": "Follow the cursor into the click, push to the counts, then hold on 'I'm building Soultied, so I'm biased.'",
+      "motion_graphics": "A counter built from evidence.json: 32 posts, 11 hidden. If the real counts differ, show the real ones and tell the user, because the voiceover says eleven.",
+      "before_after": {
+        "before": "Find before the posts are loaded",
+        "after": "11 posts hidden and reply drafts ready",
+        "proof_on_screen": "The live hidden counts and an open reply"
+      },
+      "on_screen_text": [
+        "FIND · Help first",
+        "Invented demo posts",
+        "Posted by hand. No automated Reddit"
+      ],
+      "sound": "Soft paper shuffle",
+      "transition_out": "Hard cut to black for 6 frames"
+    },
+    {
+      "id": "S12",
+      "title": "When the AI fails",
+      "start_s": 199.5,
+      "end_s": 207.5,
+      "duration_s": 8.0,
+      "type": "real_screen_recording",
+      "voiceover": "And if the AI fails? Labelled, hand-written templates take over. The founder still approves every one.",
+      "capture": "Separate take: stop the first demo, run the ai_down command, and frame 'Hand-written template (reason: llm_error)' under the first draft.",
+      "camera": "Locked shot with one small push onto the label.",
+      "motion_graphics": "Lower the colour saturation for 0.5s, then bring it back as the template appears. Don't use glitch effects over the app.",
+      "before_after": {
+        "before": "AI stand-in switched off for the test (LLM_DOWN=1)",
+        "after": "A labelled template is ready for approval",
+        "proof_on_screen": "The llm_error label in the live Queue"
+      },
+      "on_screen_text": [
+        "Planned failure test: LLM_DOWN=1",
+        "Separate take"
+      ],
+      "sound": "The room tone drops, then returns",
+      "transition_out": "Dissolve into the Dashboard"
+    },
+    {
+      "id": "S13",
+      "title": "The simulated impact",
+      "start_s": 207.5,
+      "end_s": 223.5,
+      "duration_s": 16.0,
+      "type": "real_screen_recording",
+      "voiceover": "Now the numbers, and these are simulated. Over eight weeks, nudges alone lift whole couples from two hundred seventy-two to three hundred thirty-three. Add the partner page, and it is three hundred fifty-six.",
+      "capture": "Film the Dashboard's 'Simulated impact' table for at least 5s, with the rows 'Baseline (machine off)', 'Expected' and 'Expected, plus partner page C' readable. Finish on one simple chart made from out/impact.csv. Never show the numbers without the word 'Simulated'.",
+      "camera": "Start on the real table, then hold still on the chart. Never move while a number is being read.",
+      "motion_graphics": "Three bars that start at zero: 272 (starlight), 333 (cocoa), 356 (terracotta), labelled 'Machine off', 'Nudges', 'Nudges + page'. Below: 'Rooms with a second person: 42.4% to 48.7%' with the arrow drawn as a shape.",
+      "before_after": {
+        "before": "Machine off: 272 whole couples, 42.4% second seat",
+        "after": "Nudges + partner page: 356 whole couples, 48.7% second seat",
+        "proof_on_screen": "The live impact table, then a chart from impact.csv"
+      },
+      "on_screen_text": [
+        "SIMULATED · 8 weeks · stated assumptions",
+        "Plus couples: 20.0 to 29.2 (simulated)"
+      ],
+      "sound": "Low pulse as each bar finishes",
+      "transition_out": "Scroll up to the partner page test on the same Dashboard"
+    },
+    {
+      "id": "S14",
+      "title": "A test that tells the truth",
+      "start_s": 223.5,
+      "end_s": 244.0,
+      "duration_s": 20.5,
+      "type": "real_screen_recording",
+      "voiceover": "But nobody has published how much a better invite page helps, so we test it. At Soultied's traffic, a small gain may take more than eight weeks to prove. So: the new page for eighty percent of invites, today's page for twenty, and roll back if the alarm fires.",
+      "capture": "Dashboard, 'Partner page test (simulated)': hold on the table (rows 'It changes nothing' to 'It helps a lot'), then the week-by-week table. Take every number shown from the live page into evidence.json.",
+      "camera": "One slow push onto the 'Test says ship' column, then hold.",
+      "motion_graphics": "Butter box around the 'It helps some' row (40%). A small label: 'The page's effect is our assumption, not a measurement'. Then '80% new page · 20% today's page · rollback alarm'.",
+      "before_after": null,
+      "on_screen_text": [
+        "SIMULATED test of the test",
+        "The page's effect is our assumption, not a measurement",
+        "80% new page · 20% today's page · rollback alarm"
+      ],
+      "sound": "None beyond the music bed",
+      "transition_out": "Straight cut to the Brief"
+    },
+    {
+      "id": "S15",
+      "title": "The founder's Monday brief",
+      "start_s": 244.0,
+      "end_s": 263.0,
+      "duration_s": 19.0,
+      "type": "real_screen_recording",
+      "voiceover": "A dashboard shows numbers. The Monday brief says what to do, in fifteen minutes. Biggest leak first, where to spend the Find hour, and a Stop if withdrawals or costs cross a limit. About twelve hundred and fifty rupees a month to run.",
+      "capture": "Brief page: hold on the headline and leak line, scroll slowly to decision 1 (the 'Do · 1' chip), then to 'Safety and cost checks' with all rows 'OK'.",
+      "camera": "One move at a time: headline, decision 1, checks table. Hold each for at least 2.5s.",
+      "motion_graphics": "A thin terracotta underline under 'Ship the new partner page' and under the checks table. A small label: 'No names, emails or user IDs in the brief'.",
+      "before_after": null,
+      "on_screen_text": [
+        "Monday brief · about 15 minutes",
+        "About Rs 1,250 a month (month 1: up to Rs 1,950; cap Rs 4,000)",
+        "2.75 founder hours a week is a target"
+      ],
+      "sound": "One soft page turn",
+      "transition_out": "Blur the Brief and slow it down for the next scene"
+    },
+    {
+      "id": "S16",
+      "title": "The honest part, and the ask",
+      "start_s": 263.0,
+      "end_s": 279.5,
+      "duration_s": 16.5,
+      "type": "motion_graphics",
+      "voiceover": "Let me be straight with you. Live AI, Bluesky and real email are not tested. Automatic sending is not built. The partner page's effect is our assumption. So our ask: a small, real pilot, with a proper control group.",
+      "capture": "A simple text scene over a blurred, slowed-down Dashboard or Brief recording. Don't make it look like a slide.",
+      "camera": "Very slow pull-back. Give the words room.",
+      "motion_graphics": "Four short lines appear one at a time as they're spoken. The ask appears last, and larger.",
+      "before_after": null,
+      "on_screen_text": [
+        "Not tested live: AI, Bluesky, email",
+        "Auto-send isn't built",
+        "The page's effect is an assumption",
+        "Our ask: a small, real pilot with a control group"
+      ],
+      "sound": "Music drops away so only the voice is left",
+      "transition_out": "Background moves back into the pixel room"
+    },
+    {
+      "id": "S17",
+      "title": "Two seats, one room",
+      "start_s": 279.5,
+      "end_s": 289.0,
+      "duration_s": 9.5,
+      "type": "motion_graphics",
+      "voiceover": "AI for the words. Rules for the trust. A founder for the final call. Two seats. One room.",
+      "capture": "Return to the opening room with its empty seat. Add a short title card. The only logo-like element is the word Soultied in Pixelify Sans.",
+      "camera": "Reverse the opening push-in and settle.",
+      "motion_graphics": "The empty seat glows once. Don't show a second person arriving, because that could look like a real result. Hold the last frame for 2s.",
+      "before_after": null,
+      "on_screen_text": [
+        "Two seats, one room",
+        "Simulated demo. Aanya and Rohan are fictional",
+        "Voice: AI-generated"
+      ],
+      "sound": "Warm final chord, fading to silence",
+      "transition_out": "Fade to starlight"
+    }
+  ],
+  "quality_checks": [
+    "ffprobe confirms the length (under 295 s), 1920x1080, 30 fps, yuv420p, H.264 and 48 kHz AAC. The whole file decodes without errors.",
+    "Measure the real screen recording time. It must be at least 75% of the video (planned: S01, S16 and S17 are 42 s of 289, so about 85% is real).",
+    "Every scene's voiceover is included word for word. Captions match it, and the gap between them is under 0.3s.",
+    "Make a contact sheet with the start, middle and end of every scene, plus both sides of each before/after pair. Look at it yourself. Check for black frames, overflowing or hidden text, wrong fonts, 'fi' looking like 'A', private information (usernames in paths, the taskbar, notifications), and missing disclosures.",
+    "For every before/after pair, compare both sides with the raw recording and evidence.json. Remove anything you can't verify.",
+    "Check every number against facts.use_exactly, out/impact.csv, out/doorway.json or evidence.json. Confirm that nothing says or implies something hard_rules forbids, especially that the partner page's effect is measured or that Soultied hosts it.",
+    "Measure loudness and true peak. Check that there's no clipping and that the voice stays clear over the music.",
+    "Run 'git status --short' and confirm there are no changes beyond those present at the start. Stop any demo you started.",
+    "In QA.md, list each check with its real result, where each before/after came from, the voice and its licence status, how you recorded the screen, and any known problems. Don't call the video final until every check passes."
+  ],
+  "ask_the_user_only_about": [
+    "Which Indian English AI voice to use, and its licence",
+    "Installing ffmpeg (winget) or other tools",
+    "Screen recording, or filming the terminal if gdigrab doesn't work",
+    "Stopping a demo that's already running",
+    "Any fact that doesn't match",
+    "Which lines to cut if the voiceover can't fit"
+  ],
+  "final_reply": "Give the video's path, length and voice, how much is real screen recording, the result of each check, and any problems. Ask the user to watch all of it before submitting. Then remind them to upload it themselves with a link that opens without signing in, and test it in a private window."
+}
