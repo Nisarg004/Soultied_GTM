@@ -1,8 +1,76 @@
 # Soultied GTM machine
 
-A go-to-market machine for [Soultied](https://soultied.app) that **wins couples, not users**. It spots the moment a couple needs a nudge, works out whether, when and how to reach them, and drafts a message in Soultied's voice. Then it waits for you to approve.
+*Two seats, one room.* An AI-assisted go-to-market machine for [Soultied](https://soultied.app) that **wins couples, not users**: it finds the moments a couple needs help, drafts the message in Soultied's voice, and waits for a person to approve. Built for the Case Union 4.0 AI & Analytics case.
 
-> **All couples and results here are simulated.** They're calibrated to the case appendix (page 13). Aanya, Rohan and every other named couple are fictional.
+> **All couples and results here are simulated** and calibrated to the case appendix (page 13). Aanya, Rohan and every other named couple are fictional. A pre-written stand-in writes the drafts, not a live AI model.
+
+## For judges: start here
+
+| Submission item | Where it is |
+|---|---|
+| Deck (10 slides) | [docs/deck.pdf](docs/deck.pdf) |
+| One-page run sheet (what runs when, what a person approves, hours, cost, what breaks at 10x) | [docs/run_sheet.pdf](docs/run_sheet.pdf), source [RUN_SHEET.md](RUN_SHEET.md) |
+| Demo video (screen-recorded, under 5 minutes) | linked in the Unstop submission; script in [docs/VIDEO_SCRIPT.md](docs/VIDEO_SCRIPT.md) |
+| The automation (this repo) | run it in 3 commands below; `make demo` or `python -m scripts.demo` |
+
+**The problem we chose.** In the case's data, 57% of rooms never get their second person (840 of 1,464). Most of those invites were sent; the partner just never came in. So we went deepest on **Seat**, on *both* sides of the invite: we help the person who sent it, and we redesign the page their person lands on.
+
+**Where to look for each judging criterion**
+
+| Criterion | What to look at |
+|---|---|
+| It actually works (25%) | `python -m scripts.demo` runs the whole thing offline. 298 tests (`python -m pytest`). It shows failures on purpose: a planned bad AI draft the guard blocks, the AI being down (templates take over), duplicate/late/incomplete events. |
+| Funnel thinking (25%) | Funnel map: deck slide 4. Numbers to watch and impact estimate with stated assumptions: deck slides 7 to 8, [config/assumptions.yaml](config/assumptions.yaml). Hypothesis check on the case's hint: [PLAN_V2.md](PLAN_V2.md). |
+| Sounds and looks like Soultied (20%) | Message templates in `gtm/templates/`, brand rules in `config/brand.yaml` (palette, banned phrases, glossary), the room card (`gtm/render/room_card.py`), the partner page (`doorway/`). All checked by the brand guard (`gtm/guard.py`). |
+| Cost, effort and scale (15%) | About Rs 1,250 a month (cap Rs 4,000), 2.75 founder hours a week (a target), and what breaks first at 10x: [RUN_SHEET.md](RUN_SHEET.md). |
+| Responsible by design (15%) | Consent per person, channel and purpose (`gtm/consent.py`); a person approves every message and every public post; the partner who hasn't joined is never contacted; withdrawal and deletion endpoints; no Reddit automation. See "Hard rules" in [CLAUDE.md](CLAUDE.md). |
+
+**The funnel, in one table** (full version: deck slide 4)
+
+| Stage | Trigger | What goes out | Who sends | Number to watch | Built here |
+|---|---|---|---|---|---|
+| Find | public posts (pasted or Bluesky), seasonal dates, search gaps | helpful reply drafts, 3 posts a week, page briefs | AI drafts, founder posts by hand | whole couples per founder hour | `find/` |
+| Seat (deepest) | room built, invite not shared / shared but not joined; partner opens the invite | message and room card for the inviter, watch-party idea, first-week plan, **the partner's page** | AI drafts, founder approves | 72-hour seat rate, partners joined in 72h (page A vs C) | `gtm/`, `doorway/` |
+| Keep and grow | free limit hit while both are active, Plus ending in India, quiet week, streak | Plus offer, renewal reminder, one gentle hello, invite another couple | AI drafts, founder approves | Plus per 100 week-2 couples, renewals | `gtm/triggers.py`, `gtm/keep.py` |
+
+**Simulated results** (`out/impact.csv`, average of 40 seeded 8-week runs, same couples in every row):
+
+| Scenario | Second seat | Whole couples | Plus couples |
+|---|---|---|---|
+| Machine off | 42.4% | 272 | 20.0 |
+| Nudges only | 45.2% | 333 | 27.4 |
+| Nudges + partner page C | 48.7% | 356 | 29.2 |
+
+**What we did not do, and what we have not tested.** Live AI models, Bluesky and real email have not been tested (the demo runs offline on a mock). Automatic sending ("Tier B") is simulated, not built. The partner page's effect is an assumption (no public benchmark exists), which is why it ships as an A/B test with a rollback alarm. We never use Reddit's API, never post automatically, and never contact a partner who has not joined.
+
+## How the code is organised
+
+```
+sim/ (synthetic couples, calibrated to the case)  -->  POST /events (gtm/api.py)
+  -->  couple state (gtm/state.py, a pure fold over events)
+  -->  triggers (gtm/triggers.py)  -->  policy: consent, time zones, caps, holdout (gtm/policy.py)
+  -->  message factory + brand guard (gtm/factory.py, gtm/guard.py)  -->  founder approves (console/)
+  -->  mock outbox (gtm/outbox.py)
+
+find/      Stage 1: scoring public posts, reply drafts, content calendar, channel allocator (drafts only)
+doorway/   The partner's invite page (A today / B plan / C peek and plan) and the link-preview card
+gtm/brief.py, gtm/experiment.py   Founder's Monday brief, and the A/B readout with a rollback alarm
+console/   The founder's screens: Brief, Queue, Find, Dashboard, Audit, Doorway
+config/    Settings, labelled assumptions, brand rules, seasonal dates   tests/   298 tests
+```
+
+Read [PROGRESS.md](PROGRESS.md) for what was built, every ruling that departs from the plan, test output and known limits. Read [PLAN_V2.md](PLAN_V2.md) for the research behind the partner page and the A/B test.
+
+**Quick start** (Python 3.11+; installing packages needs the internet, everything else runs offline):
+
+```powershell
+python -m venv .venv ; .venv\Scripts\python -m pip install -r requirements.txt
+$env:CHAOS_BAD_DRAFT=1; .venv\Scripts\python -m scripts.demo     # opens the console at http://127.0.0.1:8501/Queue
+```
+
+In the demo, simulated time pauses whenever a demo couple needs you. Click an empty part of the page and press **A** to approve, **X** to reject. Then open the **Doorway**, **Dashboard** and **Brief** pages. macOS/Linux: `make setup && make test && CHAOS_BAD_DRAFT=1 make demo`.
+
+---
 
 ## What makes it different
 
