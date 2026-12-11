@@ -23,7 +23,7 @@ You are building the repo described in `PLAN.md`. Read `PLAN.md` section 0 (veri
 4. Never automate Reddit access (API or scraping). Use the clipper for Reddit.
 5. Never invent testimonials, reviews or "real couple" claims. Aanya and Rohan are labelled fictional everywhere they appear.
 6. Real email sends go only to addresses in `TEST_INBOX_ALLOWLIST`. Otherwise the outbox is a mock.
-7. Brand: only Pixelify Sans; palette from `config/brand.yaml`; no service logos; flirty is fine, explicit never.
+7. Brand: Pixelify Sans for headings, labels and pictures; `body_font` from `config/brand.yaml` for body text (readability, decided 11 Dec 2026); palette from `config/brand.yaml`; no service logos (one exception, ruled 11 Dec 2026: the prototype draws the share apps' own icons, WhatsApp, Snapchat, Instagram and Messages, where Aanya picks how to send and on Rohan's screens; streaming services are still named in words only); flirty is fine, explicit never.
 8. Never commit `.env`, databases or API keys.
 
 ## Commands

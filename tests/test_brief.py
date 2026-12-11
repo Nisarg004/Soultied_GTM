@@ -99,7 +99,7 @@ def test_the_page_is_plain_safe_html_in_the_brand(conn, tmp_path) -> None:
     page = render_html(build(conn, NOW, out=tmp_path))
     allowed = {v.lower() for v in brand()["palette"].values()}
     assert {c.lower() for c in re.findall(r"#[0-9a-fA-F]{6}\b", page)} <= allowed
-    assert set(re.findall(r"font-family:\s*([^;}]+)", page)) == {"'Pixelify Sans'"}
+    assert {f.strip() for f in re.findall(r"font-family:\s*([^;}]+)", page)} <= {"'Pixelify Sans'", "inherit", brand()["body_font"]}
     assert "<script" not in page and "http://" not in page and "<img" not in page
 
 

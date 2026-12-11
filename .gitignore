@@ -11,3 +11,11 @@ data/
 .DS_Store
 .superpowers/
 *.zip
+prototype/generated/
+prototype/local/
+
+# demo video: recordings, media and render output stay local
+demo_video/assets/rec/
+demo_video/assets/photo/
+demo_video/renders/
+demo_video/.hyperframes/

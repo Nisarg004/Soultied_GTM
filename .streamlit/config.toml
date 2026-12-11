@@ -4,9 +4,9 @@ primaryColor = "#B8674F"
 backgroundColor = "#F4E8D0"
 secondaryBackgroundColor = "#FFF8EA"
 textColor = "#2B1E1C"
-font = "Pixelify Sans"
+font = "sans-serif"
 headingFont = "Pixelify Sans"
-codeFont = "Pixelify Sans"
+codeFont = "monospace"
 
 [[theme.fontFaces]]
 family = "Pixelify Sans"

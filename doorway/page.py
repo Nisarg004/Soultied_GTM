@@ -68,13 +68,18 @@ def _day_text(night: datetime) -> str:
 
 STYLE = Template("""
 @font-face { font-family: 'Pixelify Sans'; src: url($font) format('truetype'); font-weight: 400 700; }
-* { box-sizing: border-box; border-radius: 0; font-family: 'Pixelify Sans'; font-variant-ligatures: none; }
-body { margin: 0; background: $paper; color: $ink; padding: 20px 14px 40px; }
+* { box-sizing: border-box; border-radius: 0; font-family: inherit; }
+h1, .eyebrow { font-family: 'Pixelify Sans'; font-variant-ligatures: none; }
+body { font-family: $body_font; -webkit-font-smoothing: antialiased; margin: 0; background: $paper; color: $ink; padding: 20px 14px 40px;
+  text-rendering: optimizeLegibility; font-feature-settings: 'kern', 'liga'; font-kerning: normal; }
+p, li { text-wrap: pretty; }
+h1, h2 { text-wrap: balance; letter-spacing: .3px; }
+strong, b { font-weight: 600; }
 .card { max-width: 440px; margin: 0 auto; background: $paper_light; border: 4px solid $ink; box-shadow: 8px 8px 0 $cocoa; padding: 22px 20px; }
-.eyebrow { color: $terracotta; font-size: 14px; letter-spacing: 2px; text-transform: uppercase; margin: 0 0 8px; }
+.eyebrow { color: $terracotta; font-size: 13px; letter-spacing: 3px; text-transform: uppercase; margin: 0 0 8px; }
 h1 { font-size: 32px; line-height: 1.1; margin: 0 0 14px; }
 .scene { display: block; width: 100%; height: auto; image-rendering: pixelated; border: 4px solid $ink; box-shadow: 5px 5px 0 $cocoa; margin: 0 0 18px; }
-p { font-size: 17px; line-height: 1.45; margin: 0 0 14px; }
+p { font-size: 17px; line-height: 1.6; margin: 0 0 14px; }
 .plan { background: $paper; border: 3px solid $ink; padding: 12px 14px; margin: 0 0 16px; }
 .plan .label { color: $cocoa; font-size: 14px; margin: 0 0 4px; }
 .plan .when { font-size: 20px; margin: 0 0 6px; }
@@ -82,12 +87,31 @@ p { font-size: 17px; line-height: 1.45; margin: 0 0 14px; }
 .plan .hint { font-size: 14px; color: $cocoa; margin: 0; }
 .steps { margin: 0 0 16px; padding-left: 22px; }
 .steps li { font-size: 16px; line-height: 1.4; margin-bottom: 8px; }
-.btn { display: block; text-align: center; text-decoration: none; background: $terracotta; color: $paper_light; font-size: 19px; padding: 12px 14px; border: 3px solid $ink; box-shadow: 4px 4px 0 $ink; margin: 0 0 12px; }
+.btn { display: block; text-align: center; text-decoration: none; background: $terracotta; color: $paper_light; font-weight: 600; letter-spacing: .3px; font-size: 19px; padding: 12px 14px; border: 3px solid $ink; box-shadow: 4px 4px 0 $ink; margin: 0 0 12px; }
 .btn:active { box-shadow: none; transform: translate(4px, 4px); }
 .btn:focus-visible, .ghost:focus-visible { outline: 3px solid $starlight; outline-offset: 3px; }
 .ghost { display: block; text-align: center; color: $ink; font-size: 16px; padding: 10px; border: 3px solid $ink; background: $paper; text-decoration: none; margin: 0 0 12px; }
 .small { font-size: 14px; color: $cocoa; margin: 6px 0 0; }
 .device { background: $butter; border: 3px solid $ink; padding: 10px 12px; font-size: 15px; margin: 0 0 14px; }
+.site { max-width: 440px; margin: 0 auto 18px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.wordmark { font-family: 'Pixelify Sans'; font-size: 24px; color: $ink; }
+.tagline { font-size: 14px; color: $cocoa; }
+/* On a laptop or desktop: a wide page, the room on the left and the invite on the right */
+@media (min-width: 900px) {
+  body { padding: 0 48px 48px; }
+  .site { max-width: 1080px; margin: 0 auto 36px; padding: 16px 0; border-bottom: 2px solid $ink; }
+  .wordmark { font-size: 22px; }
+  .card { max-width: 1080px; background: none; border: none; box-shadow: none; padding: 0; }
+  h1 { font-size: 36px; margin-bottom: 24px; }
+  .cols { display: grid; grid-template-columns: 1.1fr 1fr; gap: 44px; align-items: start; }
+  .cols.solo { grid-template-columns: minmax(0, 560px); }
+  .scene { margin: 0; }
+  p { font-size: 16.5px; }
+  .text { max-width: 470px; }
+  .plan .when { font-size: 18px; }
+  .steps li { font-size: 15px; }
+  .btn { font-size: 17px; padding: 12px 16px; }
+}
 """)
 
 SCRIPT = """
@@ -125,12 +149,13 @@ def render(variant: str, *, name: str | None, colourway: int, invite_url: str | 
     fill = {"inviter": inviter}
     title = esc(v["heading"].format(**fill))
 
-    body = [f'<p class="eyebrow">{esc(words["eyebrow"])}</p>', f"<h1>{title}</h1>"]
+    top = f'<p class="eyebrow">{esc(words["eyebrow"])}</p><h1>{title}</h1>'
+    art = ""
     if variant != "A":
         alt = esc(words["alt"].format(**fill), quote=True)
         scene = "data:image/png;base64," + base64.b64encode(scene_png(colourway)).decode()
-        body.append(f'<img class="scene" alt="{alt}" src="{scene}">')
-    body.append(f"<p>{esc(v['lead'])}</p>")
+        art = f'<div class="art"><img class="scene" alt="{alt}" src="{scene}"></div>'
+    body = [f"<p>{esc(v['lead'])}</p>"]
     if "plan_label" in v:
         body.append(
             f'<div class="plan" id="plan" data-night="{esc(night.isoformat(), quote=True)}">'
@@ -161,12 +186,15 @@ def render(variant: str, *, name: str | None, colourway: int, invite_url: str | 
         meta += (f'<meta property="og:image" content="{image}">'
                  f'<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
                  f'<meta name="twitter:card" content="summary_large_image">')
-    style = STYLE.substitute(font=_font_data_uri(), **brand()["palette"])
+    style = STYLE.substitute(font=_font_data_uri(), body_font=brand()["body_font"], **brand()["palette"])
     script = SCRIPT.replace("LATE", str(cfg["late_from"])).replace("EARLY", str(cfg["early_until"]))
     return (f'<!doctype html><html lang="en"><head><meta charset="utf-8">'
             f'<meta name="viewport" content="width=device-width, initial-scale=1">'
             f'<title>{title}</title>{meta}<style>{style}</style></head>'
-            f'<body><main class="card">{"".join(body)}</main><script>{script}</script></body></html>')
+            f'<body><header class="site"><span class="wordmark">Soultied</span>'
+            f'<span class="tagline">{esc(words["site_tagline"])}</span></header>'
+            f'<main class="card">{top}<div class="cols{"" if art else " solo"}">{art}'
+            f'<div class="text">{"".join(body)}</div></div></main><script>{script}</script></body></html>')
 
 
 def visible_text(page: str) -> str:

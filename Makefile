@@ -1,5 +1,5 @@
 PY := .venv/bin/python
-.PHONY: setup test gen calibrate demo impact export deck api console tick doorway brief
+.PHONY: setup test gen calibrate demo impact export deck api console tick doorway brief prototype invite-kit
 
 setup:
 	python3.11 -m venv .venv
@@ -44,3 +44,13 @@ console:
 
 tick:
 	@$(PY) -m scripts.tick
+
+# A clickable mock of soultied.app with the GTM machine shown beside each step (needs the demo run once).
+prototype:
+	PYTHONPATH=. $(PY) -m prototype.build
+	@echo "Open http://127.0.0.1:8520"
+	$(PY) -m http.server 8520 --bind 127.0.0.1 --directory prototype
+
+# The WhatsApp invite kit for the demo couples: out/invite_kit/<place>/ (clip, stickers, cards, page)
+invite-kit:
+	PYTHONPATH=. $(PY) -m invite_kit.build

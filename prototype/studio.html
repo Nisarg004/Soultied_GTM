@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soultied Studio · make your own stickers</title>
+<link rel="stylesheet" href="studio.css?v=2">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html#4">Soultied</a><span class="crumb">Studio</span>
+  <span class="tag">Prototype</span>
+  <a class="back" id="back" href="index.html#4"></a>
+</header>
+<main>
+  <section class="intro">
+    <h1 id="title"></h1>
+    <p id="lead"></p>
+    <p class="privacy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg><span id="privacy"></span></p>
+  </section>
+  <div class="layout">
+    <form class="panel" id="panel" autocomplete="off">
+      <div class="modes" role="tablist">
+        <button type="button" role="tab" class="on" data-mode="prompt" id="tab-prompt"></button>
+        <button type="button" role="tab" data-mode="photo" id="tab-photo"></button>
+      </div>
+      <div class="mode" id="mode-prompt">
+        <label for="prompt" id="prompt-label"></label>
+        <textarea id="prompt" rows="2"></textarea>
+        <div class="chips" id="chips"></div>
+      </div>
+      <div class="mode" id="mode-photo" hidden>
+        <p class="label" id="photo-label"></p>
+        <p class="note" id="photo-note"></p>
+        <label class="drop"><input type="file" id="file" accept="image/*"><span id="photo-button"></span></label>
+        <p class="note" id="samples-label"></p>
+        <div class="samples" id="samples"></div>
+        <label for="say" id="say-label"></label>
+        <input id="say" type="text">
+        <div class="two">
+          <label for="px"><span id="px-label"></span> <b id="px-value"></b></label>
+          <label class="check"><input type="checkbox" id="soft" checked> <span id="soft-label"></span></label>
+        </div>
+        <input type="range" id="px" min="32" max="128" step="16" value="64">
+      </div>
+      <label for="caption" id="caption-label"></label>
+      <input id="caption" type="text" maxlength="26">
+      <div class="actions">
+        <button type="submit" class="btn primary" id="make"></button>
+        <button type="button" class="btn" id="shuffle"></button>
+      </div>
+    </form>
+    <section class="results" aria-live="polite">
+      <article class="out">
+        <h2 id="h-sticker"></h2>
+        <div class="stage check"><img id="o-sticker" alt=""></div>
+        <div class="row"><a class="btn" id="s-sticker" download="soultied-sticker.png"></a><button type="button" class="btn ghost" data-add="sticker"></button></div>
+      </article>
+      <article class="out">
+        <h2 id="h-gif"></h2>
+        <div class="stage check"><img id="o-gif" alt=""></div>
+        <div class="row"><a class="btn" id="s-gif" download="soultied-moving.gif"></a><button type="button" class="btn ghost" data-add="gif"></button></div>
+      </article>
+      <article class="out wide">
+        <h2 id="h-card"></h2>
+        <div class="stage card"><img id="o-card" alt=""></div>
+        <div class="row"><a class="btn" id="s-card" download="soultied-card.png"></a><button type="button" class="btn ghost" data-add="card"></button></div>
+      </article>
+      <article class="out wide">
+        <h2 id="h-msg"></h2>
+        <ul class="msgs" id="o-msgs"></ul>
+      </article>
+    </section>
+  </div>
+</main>
+<p class="toast" id="toast" role="status"></p>
+<script src="generated/data.js"></script>
+<script src="studio.js?v=2"></script>
+</body>
+</html>

@@ -40,9 +40,9 @@ def live() -> None:
             x=alt.X("week:N", sort=None, title="Week built", axis=alt.Axis(labelAngle=0)),
             y=alt.Y("whole:Q", title="Whole couples"), tooltip=["week:N", "whole:Q"])
         chart = bars.mark_bar(color=PALETTE["terracotta"], size=36) + bars.mark_text(
-            dy=-9, color=PALETTE["ink"], font="Pixelify Sans", fontSize=15).encode(text="whole:Q")
+            dy=-9, color=PALETTE["ink"], font=brand()["body_font"], fontSize=15).encode(text="whole:Q")
         st.altair_chart(chart.properties(height=240, background=PALETTE["paper_light"]).configure(
-            font="Pixelify Sans").configure_axis(
+            font=brand()["body_font"]).configure_axis(
             labelColor=PALETTE["ink"], titleColor=PALETTE["ink"], gridColor=PALETTE["paper"]), theme=None)
     else:
         st.info("No week has finished its second week yet.")

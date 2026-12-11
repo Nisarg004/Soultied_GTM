@@ -178,8 +178,9 @@ def build(conn: sqlite3.Connection, now: datetime, out: Path | None = None) -> B
 
 STYLE = """
 @font-face {{ font-family: 'Pixelify Sans'; src: url({font}) format('truetype'); font-weight: 400 700; }}
-* {{ box-sizing: border-box; border-radius: 0; font-family: 'Pixelify Sans'; font-variant-ligatures: none; }}
-body {{ margin: 0; background: {paper}; color: {ink}; padding: 24px 16px 48px; }}
+* {{ box-sizing: border-box; border-radius: 0; font-family: inherit; }}
+h1, h2, h3, .chip {{ font-family: 'Pixelify Sans'; font-variant-ligatures: none; }}
+body {{ font-family: {body_font}; -webkit-font-smoothing: antialiased; margin: 0; background: {paper}; color: {ink}; padding: 24px 16px 48px; }}
 main {{ max-width: 860px; margin: 0 auto; }}
 h1 {{ font-size: 38px; margin: 0 0 6px; }}
 h2 {{ font-size: 22px; margin: 26px 0 10px; }}
@@ -218,7 +219,7 @@ def render_html(brief: Brief) -> str:
                    f"<td class='{'ok' if c.ok else 'bad'}'>{'OK' if c.ok else 'OVER'}</td></tr>" for c in brief.checks)
     parts.append(f"<h2>{esc(w['checks_title'])}</h2><table><tr><th>Check</th><th>Now</th><th>Limit</th><th></th></tr>{rows}</table>")
     parts.append(f"<h2>{esc(w['limits_title'])}</h2><ul>{''.join(f'<li>{esc(x)}</li>' for x in brief.limits)}</ul>")
-    style = STYLE.format(font=font, **brand()["palette"])
+    style = STYLE.format(font=font, body_font=brand()["body_font"], **brand()["palette"])
     return (f"<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'>"
             f"<title>{esc(w['title'])}</title><style>{style}</style></head><body><main>{''.join(parts)}</main></body></html>")
 
