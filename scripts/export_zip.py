@@ -7,7 +7,7 @@ from pathlib import Path
 from gtm.config import ROOT
 
 NAME = "soultied-gtm"
-SKIP_DIRS = {".git", ".venv", "out", "data", "__pycache__", ".pytest_cache", ".superpowers", ".claude", "graphify-out"}
+SKIP_DIRS = {".git", ".venv", "out", "data", "local", "__pycache__", ".pytest_cache", ".superpowers", ".claude", "graphify-out"}
 SKIP_SUFFIXES = {".pyc", ".zip", ".db", ".db-wal", ".db-shm", ".log"}
 SKIP_NAMES = {".DS_Store", "secrets.toml"}
 

@@ -1,5 +1,6 @@
 # Every word on the partner's invite page. Variant A is what soultied.app shows a partner today
 # (read live on 2 Dec 2026), kept word for word as the control. B and C are our proposals.
+site_tagline: "A home for two, however far apart."
 eyebrow: "You're invited"      # shown in capitals by the page's style, written in normal case so the brand check reads it as words
 fallback_name: "Your person"
 variants:

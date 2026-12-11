@@ -1,0 +1,575 @@
+# The Soultied app, rebuilt as a clickable prototype so the invite work can sit inside it.
+# Words follow the app's own screens. Aanya and Rohan are a fictional couple.
+page:
+  title: "The Soultied app"
+  lead: "A clickable copy of the app, so we can see where the invite lives. Tap the tabs at the bottom of the phone."
+  fictional: "Aanya and Rohan are a made-up couple for this prototype."
+  state_label: "Show the app"
+  state_alone: "Before Rohan joins"
+  state_together: "After Rohan joins"
+  invite_flow: "Invite flow"
+  studio: "Studio"
+  walkthrough: "Walkthrough"
+  notes:
+    home: "The room. Your two characters share one couch. Before your partner joins, their seat glows and the invite starts here."
+    letters: "Letters. A few quick, tap-to-answer cards each day. You both answer, then you see each other's."
+    watch: "Watch. Press play at the same moment, wherever you are, from the same couch."
+    play: "Play. Games for two: some live together, some you take turns on whenever you're free."
+    us: "Our wall. Notes, doodles and photos for each other, and the memories you keep."
+nav: {home: "Home", letters: "Letters", watch: "Watch", play: "Play", us: "Us"}
+home:
+  title: "Our Little Place"
+  days: "321 days together"
+  day_one: "Day 1 · your room is ready"
+  coins: 380
+  me: "Aanya"
+  me_mood: "How are you feeling?"
+  partner: "Rohan"
+  partner_mood: "missing you · “counting the days”"
+  nudge: "Rohan is missing you: “counting the days”"
+  hug: "Send a hug"
+  ok: "OK"
+  hugged: "Hug sent. Rohan feels it on his couch."
+  seat_title: "Rohan's seat is saved"
+  seat_note: "The room fills in when he sits down. Send him a moment to start."
+  invite: "Invite Rohan"
+letters:
+  title: "Letters"
+  date: "Monday, November 23"
+  chips: ["Today", "30 days", "After dark", "Ask"]
+  eyebrow: "THIS OR THAT"
+  card: "Card {n} of {total}"
+  question: "This or that?"
+  pairs:
+    - ["Sing in the shower", "Dance in the kitchen"]
+    - ["Sunrise walk", "Midnight snack"]
+    - ["Window seat", "Aisle seat"]
+    - ["Mountains", "Beach"]
+    - ["Call", "Voice note"]
+  footer: "5 cards · about a minute, all taps"
+  done: "All done. You'll see Rohan's answers when he's played too."
+  thirty: "Day 4 of your 30 days is waiting for you."
+  open: "Open"
+  streak: "4-day streak"
+  best: "Best 7 · 14 letters opened together"
+  week: ["M", "T", "W", "T", "F", "S", "S"]
+watch:
+  title: "Watch"
+  lead: "Press play at the same moment, wherever you are."
+  tonight: "TONIGHT"
+  pick: "Movie night on the couch"
+  status: "Rohan is on the couch"
+  play: "Press play together"
+  counting: "Starting together in"
+  playing: "Playing together · in sync"
+  ways: ["Paste a link", "Our watchlist", "Pick for us"]
+  list_title: "Up next"
+  list: ["Something cosy", "Something scary", "Something to cry at"]
+play:
+  title: "Play"
+  lead: "Games for two, and the rooms behind the dark door"
+  asked_eyebrow: "ROHAN ASKED"
+  asked: "Go on the couples board as The Sleepy Lanterns?"
+  move_eyebrow: "YOUR MOVE"
+  move_title: "Fireflies"
+  move_note: "Rohan dropped a Firefly in the middle in Fireflies. Your move."
+  move_button: "Play"
+  live: "Live"
+  live_note: "when you're both here at once"
+  anytime: "Anytime"
+  anytime_note: "take turns whenever you're here"
+  plus: "PLUS"
+  your_move: "YOUR MOVE"
+  opening: "Opening {game}…"
+  locked: "{game} comes with Plus."
+  play_now: "Play now"
+  invite: "Invite Rohan"
+  invite_note: "Send it as an invite, with its own moving sticker and card."
+  games_live: [["Tug of War", rope, false], ["Quick Draw", flame, false], ["Paper, Scissors, Stone", star, false],
+               ["Doodle Guess", pencil, false], ["Coasters", coin, true], ["Kitchen Rush", pan, true]]
+  games_anytime: [["Fireflies", firefly, false], ["Paper Boats", boat, true], ["Noughts & Hearts", heart, true],
+                  ["Fence the Garden", flower, true], ["Lanterns", lantern, true], ["Ludo", dice, true],
+                  ["Chess", knight, true], ["Carrom", carrom, true], ["Escape rooms", door, false]]
+us:
+  title: "Our wall"
+  lead: "Notes, doodles and photos for each other, and the memories you keep"
+  tabs: [["Notes", note], ["Doodle", pencil], ["Photos", photo], ["Voices", mic], ["Memories", star]]
+  note_for: "A note for Rohan"
+  placeholder: "Left you a playlist for the train…"
+  pin: "Pin it up"
+  pinned: "Pinned to your wall."
+  wall:
+    - {kind: doodle, by: "Rohan", colour: butter}
+    - {kind: text, text: "Twelve days. I've started packing in my head.", by: "Rohan", colour: butter}
+    - {kind: text, text: "Left you a playlist for the train. Track 4 is us.", by: "Aanya", colour: pink}
+  photos_title: "Turn a trip photo into stickers"
+  photos_note: "Make a sticker, a moving sticker and a card from any photo. It stays on your phone."
+  photos_button: "Open the Studio"
+  soon: "Coming in this prototype soon."
+
+# Activation, end to end: Aanya's app on the left, Rohan's phone on the right.
+activation_demo:
+  title: "Activation, end to end"
+  lead: "Aanya invites Rohan, he opens it, takes his seat, and they share a first moment. Tap whatever glows, on either phone."
+  steps: ["Aanya invites", "Rohan opens it", "Rohan takes his seat", "First moment together", "Rohan comes back"]
+  restart: "Start again"
+  aanya_phone: "Aanya's phone"
+  aanya_what: "Soultied app"
+  rohan_phone: "Rohan's phone"
+  rohan_what: {lock: "Lock screen", chat: "WhatsApp chat with Aanya", landing: "Opens the link", app: "Soultied app"}
+  hints:
+    alone: "Rohan hasn't joined yet. Tap Invite Rohan on Aanya's phone."
+    sheet: "Pick a moment and something sweet, then tap Send."
+    sent: "Rohan's phone just lit up. Tap the message."
+    chat: "Tap the sticker in Rohan's chat. It opens the moment Aanya picked."
+    chat_custom: "Tap Aanya's sticker. One tap and Rohan is on the couch."
+    snap_inbox: "A new chat from Aanya. Tap her name to open it."
+    custom: "Type a moment, add one photo of you two, tap Make it, then Send."
+    landing: "Tap the button on Rohan's phone."
+    joining: "Sign-in is skipped for the demo."
+    together: "Both seats are full. Tap the first moment on Rohan's phone."
+    first: "They're doing it together, right now, on both phones."
+    aanya_turn: "Now Aanya's turn. Tap on her phone."
+    end: "Tap the button to jump to the next day."
+    day2: "The next morning. Tap the nudge on Rohan's phone."
+    answer: "Rohan answers the letter. Tap one."
+    done: "That's activation: both seats filled, a first moment shared, and a habit starting."
+  lock_date: "Monday, 23 November"
+  lock_date2: "Tuesday, 24 November"
+  lock_time: "21:04"
+  lock_time2: "08:12"
+  wa_label: "WhatsApp"
+  now: "now"
+  sheet:
+    eyebrow: "Invite Rohan"
+    moment: "Pick a moment"
+    extras: "Add something sweet"
+    extras_note: "up to two"
+    via: "Send it with"
+    via_note: "Snapchat and Instagram work too. The walkthrough shows those."
+    preview: "Rohan gets"
+    send: "Send to Rohan"
+    custom_tile: "Make your own"
+    custom_title: "Make a one-of-a-kind invite"
+    custom_note: "Type a moment and add one photo of the two of you. It becomes a moving sticker, face stickers and art for your wall, made on this phone."
+    prompt_label: "The moment"
+    photos_label: "A photo of you two"
+    photo_you: "You"
+    photo_them: "Rohan"
+    samples: "Use sample photos"
+    make: "Make it"
+    remake: "Try another look"
+    making: "Making…"
+    caption_default: "Sit with me?"
+    custom_message: "I made us something. Tap it and you're on our couch."
+    one_tap: "One tap and he's in: no page to read first."
+    privacy: "Photos stay on this phone. Nothing is uploaded."
+    faces:
+      label: "Face stickers from your photo"
+      add: "Add a photo of you both"
+      change: "Change photo"
+      sample: "Use a sample couple photo (fictional)"
+      hint: "Drag each circle onto a face. Pull the small dot to resize."
+      make: "Make our face stickers"
+      making: "Making your stickers…"
+      title: "Your face stickers"
+      pick: "Tap up to 3. They go with the invite."
+      pack:
+        - {key: us, feel: love, caption: "Us, always"}
+        - {key: boop, feel: tease, caption: "Boop"}
+        - {key: cutie, feel: love, caption: "Hi cutie"}
+        - {key: winner, feel: win, caption: "Winner"}
+        - {key: sorry, feel: sorry, caption: "Sorry? Pls?"}
+        - {key: miss, feel: miss, caption: "Miss you"}
+        - {key: mwah, feel: love, caption: "Mwah"}
+        - {key: movie, feel: tease, caption: "Movie night?"}
+      art_label: "Turn our photo into art"
+      art_note: "Pick a look. Hang it in your room, or send it as a sticker."
+      styles: [{key: pixel, name: "Pixel"}, {key: sketch, name: "Pencil sketch"}, {key: cartoon, name: "Cartoon"}]
+      hang: "Hang it on our wall"
+      hung: "Hung above the couch. Rohan sees it the moment he walks in."
+      art_sticker: "Make it a sticker"
+      art_caption: "Us"
+  status:
+    sent: "Invite sent"
+    delivered: "Delivered"
+    opened: "Rohan opened your invite"
+    looking: "Rohan is looking at it now"
+    joined: "Rohan took his seat"
+  landing:
+    free_pill: "Free"
+    eyebrow: "Aanya saved you a seat"
+    steps: ["Tap the button. No password to make.", "Your half of the couch fills in.", "You start the moment together, right away."]
+    free: "Free to start. Takes about a minute."
+    url: "soultied.app"
+  joining: "Taking your seat…"
+  skipped: "Sign-in skipped for the demo"
+  joined_toast: "You took your seat"
+  partner_joined: "Rohan took his seat!"
+  first:
+    movie: {title: "Movie night", invite: "Aanya picked movie night. Press play together?", button: "Press play together",
+            waiting: "Waiting for Rohan to press play…", playing: "Playing together · in sync", line: "Okay, this is so us.",
+            end: "Your first movie night. Same time tomorrow?", next: "Plan tomorrow"}
+    letter: {title: "This or that", invite: "Aanya sent a this or that. Answer it together?", button: "Answer together",
+             waiting: "Waiting for Rohan…", question: "A rainy Sunday:", options: ["Blanket and a film", "A long walk in the rain"],
+             match: "You both picked: {pick}", differ: "Rohan picked {his}. Aanya picked {hers}. Something to talk about tonight.",
+             end: "First letter answered together. A new one comes tomorrow.", next: "See tomorrow"}
+    game: {title: "Fireflies", invite: "Aanya dropped a firefly. Your move.", button: "Make your move",
+           waiting: "Rohan's move…", your_move: "Your move, Aanya", their_move: "Rohan's move",
+           end: "First game together. It carries on whenever you're both free.", next: "See tomorrow"}
+    seat: {title: "A hug", invite: "Aanya saved you this seat. Send her a hug?", button: "Send a hug",
+           waiting: "Waiting for Rohan…", line: "Finally. Hi, you.", end: "First hug from your shared couch.", next: "See tomorrow"}
+    night: {title: "Good night", invite: "Aanya said good night. Say it back?", button: "Say good night",
+            waiting: "Waiting for Rohan…", line: "Good night, you. Same moon.", end: "Your first good night from the same couch.", next: "See tomorrow"}
+  day2:
+    push_app: "Soultied"
+    push: "Aanya answered today's letter. Your turn, then you see hers."
+    push_note: "A comeback nudge from our growth machine. The founder approved it before it went out."
+    letter_title: "Aanya answered"
+    letter_note: "Answer yours to see hers."
+    question: "Which would you rather do this weekend?"
+    options: ["Cook the same recipe on a call", "Watch the sunrise together"]
+    reveal: "Aanya picked: {hers}"
+    week_title: "Your first week together"
+    week: ["Rohan took his seat", "First moment together", "First letter opened together", "First game", "Three days in a row"]
+    answering: "Rohan is answering now"
+  library:
+    more: "More"
+    eyebrow: "The sweet library"
+    title: "Something sweet"
+    count: "{n} of 2 picked"
+    done: "Done"
+    empty: "Nothing here yet. Make your own in the Studio."
+    tabs:
+      feelings: "Feelings"
+      gifs: "Moving"
+      stickers: "Stickers"
+      notes: "Notes"
+      cards: "Cards"
+      game: "Game"
+      watch: "Watch"
+      yours: "Yours"
+  tap_to_join: "Tap to join"
+  desktop:
+    title: "Activation, on desktop"
+    aanya_label: "Aanya's laptop"
+    rohan_label: "Rohan's laptop"
+    what:
+      web: "Soultied on the web"
+      idle: "Desktop"
+      landing: "Safari"
+      whatsapp: "WhatsApp"
+      snapchat: "Snapchat"
+      instagram: "Instagram"
+      copy: "Messages"
+    menu: ["File", "Edit", "View", "Window", "Help"]
+    nav_links: ["How it works", "Moments"]
+    tonight: "Tonight"
+    seats: "{n} of 2 seats filled"
+    seat_saved: "Saved for Rohan"
+    seat_taken: "Rohan is here"
+    place: "Your little place"
+    click_to_join: "Click to join"
+    focus: "Click to look closer"
+    phone_link: "Phone version"
+    desktop_link: "Desktop version"
+    hints:
+      alone: "Rohan hasn't joined yet. Click Invite Rohan on Aanya's laptop."
+      sheet: "Pick a moment and something sweet, then click Send."
+      sent: "A notification just landed on Rohan's laptop. Click it."
+      chat: "Click the glowing sticker in Rohan's chat. It opens the moment Aanya picked."
+      chat_custom: "Click Aanya's sticker. One click and Rohan is on the couch."
+      custom: "Type a moment, add one photo of you two, click Make it, then Send."
+      landing: "Click the button on Rohan's screen."
+      together: "Both seats are full. Click the first moment on Rohan's laptop."
+      first: "They're doing it together, right now, on both laptops."
+      aanya_turn: "Now Aanya's turn. Click on her screen."
+      end: "Click the button to jump to the next day."
+      day2: "The next morning. Click the nudge on Rohan's laptop."
+      answer: "Rohan answers the letter. Click one."
+    sheet:
+      custom_note: "Type a moment and add one photo of the two of you. It becomes a moving sticker, face stickers and art for your wall, made right here in the browser."
+      privacy: "Photos stay on this laptop. Nothing is uploaded."
+    site:
+      moments_title: "Moments for two"
+      moments_note: "Pick one and Rohan gets it as an invite."
+      sent_title: "Your invite is on its way"
+      invite_note: "Send it in any app. One tap and he's on the couch."
+      sweet_note: "Add up to two. Open the library for more."
+      library_open: "Open the library"
+      result_title: "Made for Rohan"
+      live: "Live"
+      together_note: "You're both on the couch. Whatever you do here, you do together."
+      footer: "Soultied · a little place for two · prototype with a fictional couple"
+  share:
+    back_play: "Play"
+    back_watch: "Watch"
+    about: "About"
+    how: "How it works"
+    gets: "What you can send"
+    gets_note: "5 moving stickers, 5 sweet messages, 5 sweet cards"
+    share_invite: "Share an invite"
+    share_link: "Share a link"
+    copied: "Link copied. Paste it anywhere."
+    title: "Share {name}"
+    pick_msg: "Pick a sweet message"
+    stickers: "Add stickers"
+    stickers_note: "up to two, they move"
+    cards: "Or a sweet card"
+    cards_note: "tap to add"
+    hint_detail: "Read what it is, then tap Share an invite."
+    hint_share: "Pick a message, a sticker or a card, then send it."
+  sets:
+    feelings: [love, tease, win, sorry, miss]
+    tab: "{name}"
+    maker_title: "Make your own"
+    maker_placeholder: "Say it your way: checkmate, cutie"
+    maker_button: "Make it"
+    maker_note: "It becomes a {name} sticker, with your words."
+    feel_words:
+      love: [love, heart, kiss, cute, cutie, babe, jaan, yours, hug, closer]
+      miss: [miss, come back, alone, waiting, wait, empty, without]
+      sorry: [sorry, oops, my bad, lost, forgive, resign]
+      win: [win, won, mate, beat, champ, queen, six, best, first, out]
+    game:
+      fireflies: {stickers: ["Caught you", "My jar now", "Brightest one", "Let one go?", "Glowing for you"],
+        about: "Drop a firefly into a shared jar, one at a time. Line up three of yours and you win.",
+        how: ["Tap a spot in the jar", "Wait for their firefly", "Three in a row lights it up"],
+        messages: ["I dropped a firefly in the jar. Your move, whenever you're free.", "Caught a firefly for you. It's in our jar now.", "Our jar is glowing. Come add one?", "I saved the brightest spot for you.", "Your move. I'll be watching the jar."],
+        cards: [["You light up my jar.", "Your move, whenever you're here."], ["One firefly at a time.", "Saving the brightest for you."], ["Little lights, just for us.", "Add one whenever you're here."], ["Brighter with you in it.", "Your firefly's waiting."], ["A jar full of us.", "One more firefly?"]]}
+      boats: {stickers: ["Sail to me", "Watch me sail", "First to shore", "Leaky boat, sorry", "Come back to shore"],
+        about: "Fold paper boats and race them down the same river. Take turns, no rush.",
+        how: ["Fold your boat", "Send it down the river", "First to the shore wins"],
+        messages: ["I folded a paper boat. Race me down the river whenever you're free.", "My paper boat is waiting at the start line.", "Race me? Loser folds the next ten boats.", "Folded this one with your name on it.", "Same river, two boats. Come sail."],
+        cards: [["Every boat finds you.", "Float one back?"], ["Same river, both of us.", "Your turn to sail."], ["Every river leads to you.", "Send your boat."], ["Small boats, big feelings.", "Race you to shore?"], ["Floating along, together.", "Your turn to fold."]]}
+      noughts: {stickers: ["X marks you", "Block this", "Three in a row", "Let you win?", "One heart short"],
+        about: "Noughts and crosses, but with hearts. Three in a row wins.",
+        how: ["Place a heart", "Block their row", "Three in a row wins"],
+        messages: ["I put a heart in the corner. Your turn.", "Hearts and noughts, your turn to block me.", "I left you the middle square. You're welcome.", "Three in a row and you owe me a hug.", "Let's play. Loser sends a voice note."],
+        cards: [["Hugs and kisses, X and O.", "Your turn to draw."], ["You're my three in a row.", "Play me again?"], ["X, O, and a lot of love.", "Your square's waiting."], ["You win, I win, we win.", "One more board?"], ["Every row leads to you.", "Make your move."]]}
+      fence: {stickers: ["Fenced in with you", "Watch your gate", "Boxed you in", "Took your square", "Garden needs you"],
+        about: "Take turns adding fence pieces to a shared garden. Close a box to claim it.",
+        how: ["Add one fence piece", "Close a box to claim it", "Most boxes wins"],
+        messages: ["I put up the first fence in our garden. Your turn to box me in.", "Started our garden. Bring your hammer.", "I boxed in the roses. Your turn.", "Careful, I'm one fence away from winning.", "Build the next piece whenever you're free."],
+        cards: [["Our garden, one fence at a time.", "Build the next one?"], ["Box me in, I don't mind.", "Your turn in the garden."], ["A garden that grows with us.", "Add a fence?"], ["Every box, a little home.", "Claim one back."], ["Planting things with you.", "Your turn in the garden."]]}
+      lanterns: {stickers: ["Lit one for you", "Mine's brighter", "Whole sky lit", "Blew it out, sorry", "Light one back?"],
+        about: "Light lanterns together, one turn each, until the whole sky glows.",
+        how: ["Light a lantern", "Pass it to them", "Fill the sky together"],
+        messages: ["I lit a lantern for you. Light the next one whenever you're free.", "Lit a lantern and made a wish. It was about you.", "The sky's half lit. Bring the rest?", "One lantern for every night I missed you.", "Light the next one, whenever you're here."],
+        cards: [["A lantern for every night apart.", "Light the next one?"], ["Make a wish with me.", "Our sky, one light at a time."], ["Wishing on lanterns, wishing on you.", "Light the next one?"], ["Glowing a little brighter tonight.", "Your lantern's waiting."], ["Our own little sky.", "Fill it with me."]]}
+      ludo: {stickers: ["Roll to me", "Home before you", "Rolled a six", "Sent you home, oops", "Waiting on your roll"],
+        about: "Classic ludo for two. Roll, move, and race your pieces home.",
+        how: ["Roll the dice", "Move a piece", "Get all four home"],
+        messages: ["Ludo, one move at a time. I just rolled a six.", "Rolled a six, so obviously I'm winning.", "Your roll. Don't send me home, please.", "Ludo night, one move at a time.", "I'm saving a piece for you at the start."],
+        cards: [["You're my lucky six.", "Your roll, whenever you're free."], ["All my pieces, home to you.", "One more game?"], ["You're my lucky roll.", "Your turn to roll."], ["Racing home, to you.", "One more game?"], ["Six, six, and you.", "Roll whenever you're free."]]}
+      chess: {stickers: ["Check, cutie", "Thinking? Cute.", "Checkmate", "I resign, to you", "Missing my queen"],
+        about: "Chess for two, one move at a time. Take hours, take days, no clock.",
+        how: ["Make your move", "They reply whenever", "Checkmate wins"],
+        messages: ["I opened with my knight. Your move, take your time.", "Check. Just kidding, your move.", "Thinking about my next move. And you.", "No clock, no rush. Just us and the board.", "Bet you can't take my queen."],
+        cards: [["You're my favourite move.", "Your turn, take your time."], ["Queen of the board, and me.", "Rematch tonight?"], ["Every move brings me closer.", "Your move, cutie."], ["I'd trade my queen for you.", "Rematch tonight?"], ["Slow game, sweet game.", "Take your time."]]}
+      carrom: {stickers: ["Pocketed my heart", "Nice miss", "Got the queen", "Foul, sorry", "Strike back?"],
+        about: "Carrom for two. Flick the striker, pocket your coins, and fight for the queen.",
+        how: ["Flick the striker", "Pocket your coins", "Cover the queen"],
+        messages: ["Carrom, one strike each. I just pocketed the queen.", "Got the queen. Come get her back.", "One strike each, no cheating this time.", "The board's set. Your strike.", "Loser makes the chai, as always."],
+        cards: [["You pocketed my heart.", "Your strike, whenever you're free."], ["Queen and cover, just us.", "One more board?"], ["You're the queen of my board.", "Your strike."], ["Flicking hearts your way.", "One more board?"], ["Chai, carrom, and you.", "Strike whenever you're free."]]}
+      escape: {stickers: ["Locked in with you", "Found the clue first", "We're out", "Lost the key, sorry", "Need you to escape"],
+        about: "A puzzle room for two behind the dark door. Find the clues together and get out.",
+        how: ["Open the door", "Find the clues together", "Escape before time runs out"],
+        messages: ["Behind the dark door there's an escape room for two. Solve it with me?", "Found the dark door. I'm not going in alone.", "Locked in, with you. Not complaining.", "I found one clue. You find the next?", "Escape with me tonight?"],
+        cards: [["Stuck with you, happily.", "Solve the next room?"], ["Every door is better with you.", "Ready when you are."], ["Locked in with my favourite person.", "Find the key?"], ["Every puzzle's easier with you.", "Next room?"], ["Our little secret room.", "Ready when you are."]]}
+      tug: {stickers: ["Pulling you closer", "Pull harder", "Won the rope", "Let go, sorry", "Pull me back?"],
+        about: "Pull the rope at the same time. Whoever taps faster wins. Live, both of you here.",
+        how: ["Both join at once", "Tap fast to pull", "Pull them over the line"],
+        messages: ["Tug of war, right now? Loser makes the chai.", "Grab the rope. Loser makes the chai.", "I've been practising. Scared?", "Pulling you closer, one tap at a time.", "Ready? On three."],
+        cards: [["I'll always pull you closer.", "Grab the rope?"], ["Tied together, always.", "Rematch tonight?"], ["Always pulling you closer.", "Grab the rope?"], ["You win, you get a hug.", "Rematch?"], ["Tied up with you.", "Pull tonight?"]]}
+      quick: {stickers: ["Quick, love you", "Faster than you", "Fastest finger", "Too quick, sorry", "Quick, come back"],
+        about: "Wait for the signal, then tap first. Live, both of you here, fastest finger wins.",
+        how: ["Both join at once", "Wait for the signal", "Tap first to win"],
+        messages: ["Quick Draw: whoever taps first wins. Bet you're slower.", "Bet I'm faster than you.", "Quick round? Winner picks dinner.", "Fastest finger gets a kiss.", "Ready, steady, tap."],
+        cards: [["Fast at everything, slow for you.", "Quick round?"], ["I'd always tap first for you.", "Your turn, quick."], ["Quick to tap, slow to let go.", "Quick round?"], ["Faster when it's you.", "Your turn."], ["One tap, all heart.", "Play now?"]]}
+      rps: {stickers: ["Paper hugs stone", "Stone, obviously", "Scissors win", "Paper, sorry", "Best of three?"],
+        about: "Paper, scissors, stone, live. Throw at the same time, best of three.",
+        how: ["Both join at once", "Throw on three", "Best of three wins"],
+        messages: ["Paper, scissors, stone. Best of three, loser picks the movie.", "Best of three. Loser picks the movie.", "I'm going stone. Or am I?", "Throw on three. One, two...", "Winner gets the last bite."],
+        cards: [["Stone, paper, you.", "One more round?"], ["I'd lose every round to you.", "Throw on three."], ["Stone, paper, you.", "One more round?"], ["Scissors cut, paper hugs.", "Throw on three."], ["I'd lose on purpose for you.", "Play now?"]]}
+      doodle: {stickers: ["Drew you a heart", "Is that a cat?", "Guessed in one", "My drawing, sorry", "Draw me back?"],
+        about: "One draws, one guesses, live. Ten seconds on the clock.",
+        how: ["Draw something", "They guess in ten seconds", "Swap and go again"],
+        messages: ["I drew something for you. Guess it in ten seconds?", "Drew you something. Guess it?", "My art is terrible. Guess anyway?", "Ten seconds. Go.", "Draw me something back?"],
+        cards: [["You're my favourite doodle.", "Draw the next one?"], ["Every line, a little us.", "Your turn to guess."], ["Doodling you, again.", "Guess it?"], ["Masterpiece, sort of.", "Your turn to draw."], ["Little lines, big love.", "Draw with me."]]}
+      coasters: {stickers: ["Ride with me", "Scared? Cute.", "Top of the loop", "Dropped us, sorry", "Ride's empty"],
+        about: "Slide coasters across a table, live. Closest to the edge without falling off wins.",
+        how: ["Both join at once", "Slide your coaster", "Closest to the edge wins"],
+        messages: ["Slide coasters with me tonight? Closest to the edge wins.", "Coasters tonight? Closest to the edge wins.", "I'll go easy on you. Maybe.", "Slide one over to me.", "Loser buys dessert."],
+        cards: [["Ups and downs, all with you.", "One more ride?"], ["Hold on to me.", "Your turn to steer."], ["You're my favourite side of the table.", "Slide one over?"], ["Close to the edge, closer to you.", "Play tonight?"], ["Just us and a table.", "Your slide."]]}
+      kitchen: {stickers: ["Cooking for you", "Too slow, chef", "Chef's kiss", "Burnt it, sorry", "Kitchen misses you"],
+        about: "Cook orders together against the clock, live. Chop, stir, serve, as a team.",
+        how: ["Both join at once", "Split the jobs", "Serve before the clock"],
+        messages: ["Kitchen Rush tonight? We cook together against the clock.", "Kitchen Rush tonight? I'll chop, you stir.", "Our kitchen, our rules.", "Apron on. Come cook with me.", "Burnt the toast already. Help."],
+        cards: [["Best team in the kitchen.", "Next order's yours."], ["You're my secret ingredient.", "Cook with me tonight?"], ["Cooking up something with you.", "Kitchen tonight?"], ["Best sous chef ever.", "Next order's yours."], ["Spice of my life.", "Cook with me?"]]}
+    watch:
+      cosy: {stickers: ["Couch date", "Best seat's mine", "Perfect night", "Fell asleep, sorry", "Couch feels empty"],
+        about: "Pick something cosy and press play at the same moment, wherever you both are.",
+        how: ["Pick something", "Both press play", "Watch in sync"],
+        messages: ["Something cosy tonight? Bring the blanket, I've got the popcorn.", "Blanket, popcorn, you. Movie night?", "Picked something cosy for us.", "Couch is ready. Are you?", "Same film, same moment, tonight?"],
+        cards: [["Best seat in the house: next to you.", "Press play together?"], ["Same blanket, same film.", "Tonight?"], ["Cosy nights, with you.", "Press play?"], ["Popcorn for two.", "Tonight?"], ["My favourite seat is next to you.", "Movie night?"]]}
+      scary: {stickers: ["Hold me", "Not scared. You?", "Survived it", "Screamed, sorry", "Too scary alone"],
+        about: "Something scary, in sync. Press play together and hold hands through the jumps.",
+        how: ["Pick something scary", "Both press play", "Hold on tight"],
+        messages: ["Something scary tonight. You hold my hand, I'll pretend I'm fine.", "Something scary. You'll protect me, right?", "Lights off, sound up, you with me.", "I'm not scared. You're scared.", "Scary movie night?"],
+        cards: [["I'll hold your hand through the scary bits.", "Press play together?"], ["Scream with me.", "Lights off tonight?"], ["I'll hold your hand.", "Press play?"], ["Scared together is better.", "Tonight?"], ["You're my safe spot.", "Lights off?"]]}
+      cry: {stickers: ["Hug after this", "You're crying", "Didn't cry, much", "Used all the tissues", "Cry with me?"],
+        about: "A weepy one, watched together. Press play at once, tissues ready.",
+        how: ["Pick a weepy one", "Both press play", "Cry together"],
+        messages: ["Something to cry at tonight. I've got tissues for both of us.", "Got tissues for both of us.", "Let's cry at a film together.", "Happy tears only. Mostly.", "Weepy movie night?"],
+        cards: [["Happy tears, sad tears, all with you.", "Press play together?"], ["Tissues for two.", "Tonight?"], ["Every tear, shared.", "Press play?"], ["Hug after the ending.", "Tonight?"], ["Soft hearts, same film.", "Watch with me."]]}
+      series: {stickers: ["Just one more", "No skipping the intro", "Season done", "Watched ahead, sorry", "Waiting for you"],
+        about: "Your show, in sync. Nobody watches ahead, nobody spoils it.",
+        how: ["Pick the next episode", "Both press play", "No watching ahead"],
+        messages: ["I waited for you. Next episode together?", "Paused it right where we left off.", "Next episode? I didn't cheat.", "One more episode, then sleep. Maybe.", "Our show, tonight?"],
+        cards: [["My favourite episode is ours.", "Next one together?"], ["I paused it for you.", "Press play together?"], ["My favourite show is us.", "Next episode?"], ["No spoilers, just you.", "Press play?"], ["Episode by episode.", "Tonight?"]]}
+      match: {stickers: ["Cheering with you", "Our team's better", "We won", "Missed the six, sorry", "Match needs you"],
+        about: "Watch the match in sync, ball by ball, and cheer at the same moment.",
+        how: ["Pick the match", "Both press play", "Cheer together"],
+        messages: ["The match is on tonight. Watch it with me? Chai on me.", "Match tonight? Chai's on me.", "Our team, our couch.", "Every six, a hug.", "Watch it with me, ball by ball?"],
+        cards: [["My favourite team is us.", "Watch the next one?"], ["Ball by ball, side by side.", "Chai's on me."], ["My favourite team is us.", "Watch tonight?"], ["Cheering for you, always.", "Match on?"], ["Side by side, ball by ball.", "Chai's on me."]]}
+      link: {stickers: ["Watch this with me", "You'll laugh", "Best video ever", "Sent too many, sorry", "Saw this, missed you"],
+        about: "Paste any link and watch it together, in sync.",
+        how: ["Paste a link", "Both press play", "Laugh at the same moment"],
+        messages: ["Found something you'll love. Watch it with me?", "Found something you'll love.", "Watch this with me, right now?", "This made me think of you.", "Two minutes, you and me?"],
+        cards: [["Saw this and thought of you.", "Watch it with me?"], ["Our little corner of the internet.", "Press play together?"], ["Saw this, thought of you.", "Watch with me?"], ["Laughing is better together.", "Press play?"], ["Our little internet corner.", "Now?"]]}
+  watch:
+    eyebrow: "Watch"
+    title: "Watch together"
+    lead: "Press play at the same moment, wherever you are. Pick what, and Rohan gets it as an invite."
+    tonight: "Tonight"
+    tonight_note: "press play at the same moment"
+    hint: "Pick what to watch and Rohan gets it as an invite."
+    custom_tile: "Your own watch invite"
+    custom_label: "Your own watch night"
+    custom_title: "Make your own watch invite"
+    custom_note: "Say what you want to watch, add your photos, and it becomes a moving sticker."
+    custom_hint: "say it, we'll make it"
+    first_invite: "Aanya picked {show}. Press play together?"
+    services: ["YouTube", "Netflix", "Prime Video"]      # named in words only, no logos
+    service_sub: "{service} on both your TVs, in sync"
+    not_moved: "my person hasn't moved in yet"
+    invite_cta: "Bring Rohan in to watch with you"
+    invite_note: "He gets an invite. One tap and he's on the couch, same show, same second."
+    put_title: "Put something on"
+    paste_ph: "Paste a {service} link"
+    paste: "Paste"
+    put: "Put it on"
+    sample_link: "youtu.be/our-song-live"
+    picks_title: "Or pick a night"
+    room:
+      live: "Watching together · in sync"
+      say: "Say something…"
+      send: "Send"
+      lines_title: "Say it fast"
+      lines: ["Don't go in there", "Pause, snack run", "Hold my hand", "Who's the villain?", "I'm not crying, you are", "Rewind that", "This is so us", "One more episode?"]
+      stickers_title: "Stickers"
+      faces_title: "Your faces"
+      done: "End movie night"
+      hint_rohan: "Rohan can talk now. Tap a line or a sticker on his phone."
+      hint_aanya: "Aanya answers. Send her a sticker back."
+      hint_done: "That's the habit: watching, talking, teasing. Tap End movie night."
+    extras: "Add something cosy"
+    extras_note: "up to two, they move"
+    chips: ["a scary movie, I'll hold your hand", "next episode, no spoilers", "the match tonight, chai on me", "something cosy under one blanket"]
+    stickers:
+      - {key: popcorn, art: snack, caption: "Popcorn's ready", label: "Popcorn's ready"}
+      - {key: seat, art: couch, caption: "Saved your seat", label: "Saved your seat"}
+      - {key: holdhand, art: hug, caption: "Hold my hand", label: "Hold my hand"}
+      - {key: notcrying, art: sad, caption: "I'm not crying", label: "I'm not crying"}
+      - {key: oneep, art: sleepy, caption: "One more episode", label: "One more episode"}
+      - {key: nospoilers, art: shh, caption: "No spoilers", label: "No spoilers"}
+      - {key: yourpick, art: remote, caption: "Your pick tonight", label: "Your pick tonight"}
+      - {key: dontlook, art: ghost, caption: "Don't look", label: "Don't look"}
+      - {key: blanket, art: blush, caption: "Share the blanket?", label: "Share the blanket?"}
+      - {key: sleep, art: night, caption: "Watch till we sleep", label: "Watch till we sleep"}
+    list:
+      - {key: cosy, icon: tv, tint: "#2d5470", name: "Something cosy", mode: tonight, hook: "Movie night?", note: "Something cosy tonight? Bring the blanket, I've got the popcorn.",
+         heading: "{inviter} picked something cosy.", line: "Press play together, wherever you are.", button: "Press play together"}
+      - {key: scary, icon: tv, tint: "#211915", name: "Something scary", mode: tonight, hook: "Hold my hand?", note: "Something scary tonight. You hold my hand, I'll pretend I'm fine.",
+         heading: "{inviter} picked something scary.", line: "Press play together. Hands held.", button: "Press play together"}
+      - {key: cry, icon: tv, tint: "#7a3a2c", name: "Something to cry at", mode: tonight, hook: "Cry with me?", note: "Something to cry at tonight. I've got tissues for both of us.",
+         heading: "{inviter} picked something to cry at.", line: "Press play together. Tissues ready.", button: "Press play together"}
+      - {key: series, icon: play, tint: "#4d3f7a", name: "Next episode", mode: tonight, hook: "Next episode?", note: "I waited for you. Next episode together?",
+         heading: "{inviter} waited for you.", line: "The next episode, at the same moment.", button: "Press play together"}
+      - {key: match, icon: trophy, tint: "#4d6a3a", name: "The match", mode: tonight, hook: "Watch the match?", note: "The match is on tonight. Watch it with me? Chai on me.",
+         heading: "{inviter} saved you a seat for the match.", line: "Watch it together, ball by ball.", button: "Watch together"}
+      - {key: link, icon: film, tint: "#5a3560", name: "Paste a link", mode: tonight, hook: "Watch this?", note: "Found something you'll love. Watch it with me?",
+         heading: "{inviter} found something for you two.", line: "Paste a link, press play together.", button: "Press play together"}
+  games:
+    tab_moments: "Moments"
+    tab_games: "Games"
+    tab_watch: "Watch"
+    eyebrow: "Play"
+    title: "Play together"
+    lead: "Every game in Soultied. Pick one and Rohan gets it as an invite, with its own moving sticker and card."
+    live: "Live"
+    live_note: "when you're both here at once"
+    anytime: "Anytime"
+    anytime_note: "take turns whenever you're here"
+    plus: "Plus · paid plan"
+    invite: "Invite Rohan"
+    custom_tile: "Make your own"
+    custom_label: "Your own game"
+    custom_title: "Make your own game invite"
+    custom_note: "Type the game and what's at stake. You get a moving sticker, a card and a message, made right here in the browser."
+    custom_hint: "Any game, any bet. Loser makes chai?"
+    first_invite: "Aanya picked {game}. Make your move?"
+    hint: "Pick any game and Rohan gets it as an invite."
+    extras: "Add a little trash talk"
+    extras_note: "up to two, they move"
+    sticker_tab: "Game"
+    stickers:
+      - {key: gameon, art: game, caption: "Game on", label: "Game on"}
+      - {key: yourmove, art: die, caption: "Your move", label: "Your move"}
+      - {key: letyouwin, art: blush, caption: "I let you win", label: "I let you win"}
+      - {key: rematch, art: sad, caption: "Rematch?", label: "Rematch?"}
+      - {key: betyoulose, art: excited, caption: "Bet you lose", label: "Bet you lose"}
+      - {key: chai, art: coffee, caption: "Loser makes chai", label: "Loser makes chai"}
+      - {key: winner, art: cup, caption: "Winner", label: "Winner"}
+      - {key: crown, art: crown, caption: "Undefeated", label: "Undefeated"}
+      - {key: bestof, art: three, caption: "Best of three?", label: "Best of three?"}
+      - {key: tooslow, art: slow, caption: "Too slow", label: "Too slow"}
+      - {key: playwithme, art: hearteyes, caption: "Play with me?", label: "Play with me?"}
+      - {key: gg, art: hug, caption: "Good game", label: "Good game"}
+    chips:
+      - "tug of war tonight, loser makes chai"
+      - "noughts and hearts rematch, winner picks the movie"
+      - "paper boats race, bet you lose"
+      - "doodle guess, guess what I drew"
+    list:
+      - {key: fireflies, icon: firefly, tint: "#2b3a6b", name: "Fireflies", mode: anytime, hook: "Your move", note: "I dropped a firefly in the jar. Your move, whenever you're free.",
+         heading: "{inviter} made the first move.", line: "Your move, whenever you're free.", button: "Make my move"}
+      - {key: boats, icon: boat, tint: "#2d5470", name: "Paper Boats", mode: anytime, plus: true, hook: "Race my boat?", note: "I folded a paper boat. Race me down the river whenever you're free.",
+         heading: "{inviter}'s boat is in the water.", line: "Race whenever you're free.", button: "Fold my boat"}
+      - {key: noughts, icon: heart, tint: "#7a3a2c", name: "Noughts & Hearts", mode: anytime, plus: true, hook: "Your turn", note: "I put a heart in the corner. Your turn.",
+         heading: "{inviter} played the first heart.", line: "Your turn, whenever you like.", button: "Play my turn"}
+      - {key: fence, icon: flower, tint: "#4d6a3a", name: "Fence the Garden", mode: anytime, plus: true, hook: "Fence me in?", note: "I put up the first fence in our garden. Your turn to box me in.",
+         heading: "{inviter} started the garden.", line: "Take turns building the fence.", button: "Build a fence"}
+      - {key: lanterns, icon: lantern, tint: "#24524e", name: "Lanterns", mode: anytime, plus: true, hook: "Light one?", note: "I lit a lantern for you. Light the next one whenever you're free.",
+         heading: "{inviter} lit the first lantern.", line: "Light the next one, whenever you're free.", button: "Light a lantern"}
+      - {key: ludo, icon: dice, tint: "#5a3560", name: "Ludo", mode: anytime, plus: true, hook: "Ludo?", note: "Ludo, one move at a time. I just rolled a six.",
+         heading: "{inviter} rolled a six.", line: "Your roll, whenever you're free.", button: "Roll the dice"}
+      - {key: chess, icon: knight, tint: "#3a2c26", name: "Chess", mode: anytime, plus: true, hook: "Play chess?", note: "I opened with my knight. Your move, take your time.",
+         heading: "{inviter} opened with a knight.", line: "Your move, take your time.", button: "Make my move"}
+      - {key: carrom, icon: carrom, tint: "#8a4a2c", name: "Carrom", mode: anytime, plus: true, hook: "Carrom?", note: "Carrom, one strike each. I just pocketed the queen.",
+         heading: "{inviter} pocketed the queen.", line: "One strike each, whenever you're free.", button: "Take my strike"}
+      - {key: escape, icon: door, tint: "#211915", name: "Escape rooms", mode: anytime, hook: "Escape with me?", note: "Behind the dark door there's an escape room for two. Solve it with me?",
+         heading: "{inviter} found the dark door.", line: "Solve it together.", button: "Open the door"}
+      - {key: tug, icon: rope, tint: "#9c4d3e", name: "Tug of War", mode: live, hook: "Tug of war?", note: "Tug of war, right now? Loser makes the chai.",
+         heading: "{inviter} picked up the rope.", line: "Pull from your side.", button: "Grab the rope"}
+      - {key: quick, icon: flame, tint: "#4d3f7a", name: "Quick Draw", mode: live, hook: "Quick draw?", note: "Quick Draw: whoever taps first wins. Bet you're slower.",
+         heading: "{inviter} is ready to draw.", line: "Fastest tap wins.", button: "Play Quick Draw"}
+      - {key: rps, icon: star, tint: "#7a6a2c", name: "Paper, Scissors, Stone", mode: live, hook: "Best of three?", note: "Paper, scissors, stone. Best of three, loser picks the movie.",
+         heading: "{inviter} wants a best of three.", line: "Best of three, right now.", button: "Throw my hand"}
+      - {key: doodle, icon: pencil, tint: "#5a3f7a", name: "Doodle Guess", mode: live, hook: "Guess my doodle", note: "I drew something for you. Guess it in ten seconds?",
+         heading: "{inviter} drew something for you.", line: "Guess it before time runs out.", button: "Guess the doodle"}
+      - {key: coasters, icon: coin, tint: "#5b4636", name: "Coasters", mode: live, plus: true, hook: "Coasters?", note: "Slide coasters with me tonight? Closest to the edge wins.",
+         heading: "{inviter} set up the table.", line: "Closest to the edge wins.", button: "Slide a coaster"}
+      - {key: kitchen, icon: pan, tint: "#6b3f30", name: "Kitchen Rush", mode: live, plus: true, hook: "Cook with me?", note: "Kitchen Rush tonight? We cook together against the clock.",
+         heading: "{inviter} turned the stove on.", line: "Cook together against the clock.", button: "Grab an apron"}

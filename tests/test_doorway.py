@@ -52,11 +52,11 @@ def test_every_word_passes_the_brand_guard(variant: str) -> None:
 
 
 @pytest.mark.parametrize("variant", VARIANTS)
-def test_only_palette_colours_and_only_pixelify_sans(variant: str) -> None:
+def test_only_palette_colours_and_only_brand_fonts(variant: str) -> None:
     out = page(variant)
     allowed = {v.lower() for v in brand()["palette"].values()}
     assert {c.lower() for c in re.findall(r"#[0-9a-fA-F]{6}\b", out)} <= allowed
-    assert set(re.findall(r"font-family:\s*([^;}]+)", out)) == {"'Pixelify Sans'"}
+    assert {f.strip() for f in re.findall(r"font-family:\s*([^;}]+)", out)} <= {"'Pixelify Sans'", "inherit", brand()["body_font"]}
     assert "border-radius: 0" in out
 
 

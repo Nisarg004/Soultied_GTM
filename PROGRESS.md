@@ -161,3 +161,10 @@ the only real-world evidence points to small effects.
 - Claude, Gemini, Bluesky and real SMTP email haven't been tested live.
 - `soultied.app/consent/withdraw`, the invite links and the event fields are things Soultied would need to build. The demo's invite links are made up.
 - Tier B auto-sending is simulated but not built.
+
+## Ruling, 11 Dec 2026: share-app icons in the prototype
+Departs from CLAUDE.md hard rule 7 ("no service logos"), at the founder's request. The activation prototype
+(`prototype/activation.html`, `prototype/desktop.html`) draws the share apps' own icons (WhatsApp, Snapchat,
+Instagram, Messages) on the "Send it with" choices, notifications, the desktop dock and the chat screens, so the
+invite looks like what people tap every day. The icons are simple hand-drawn SVG look-alikes, not downloaded files.
+Streaming services are still named in words only (`config/brand.yaml`), and no other logos are allowed.

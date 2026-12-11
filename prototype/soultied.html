@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soultied · the app (prototype)</title>
+<link rel="stylesheet" href="style.css?v=51">
+<link rel="stylesheet" href="soultied.css?v=8">
+</head>
+<body class="appdemo">
+<header class="ad-top">
+  <a class="ad-brand" href="soultied.html">Soultied</a><span class="ad-crumb" id="ad-title"></span>
+  <span class="ad-tag">Prototype · fictional couple</span>
+  <nav class="ad-links"><a id="ad-walk" href="index.html#1"></a><a id="ad-invite" href="index.html#4"></a><a id="ad-studio" href="studio.html"></a><a href="activation.html">Activation demo</a></nav>
+</header>
+<main class="ad-main">
+  <div class="ad-phone" id="phone"></div>
+  <aside class="ad-side">
+    <p class="ad-lead" id="ad-lead"></p>
+    <p class="ad-label" id="ad-state-label"></p>
+    <div class="ad-switch" role="tablist">
+      <button type="button" data-state="alone" id="ad-alone"></button>
+      <button type="button" data-state="together" id="ad-together"></button>
+    </div>
+    <p class="ad-note" id="ad-note"></p>
+    <p class="ad-fict" id="ad-fict"></p>
+  </aside>
+</main>
+<p class="ad-toast" id="toast" role="status"></p>
+<script src="generated/data.js"></script>
+<script src="soultied.js?v=7"></script>
+</body>
+</html>

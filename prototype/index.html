@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soultied prototype · a guided walkthrough</title>
+<link rel="stylesheet" href="style.css?v=50">
+</head>
+<body>
+<header class="top">
+  <div class="brand">Soultied <span>· how our GTM machine works</span></div>
+  <nav id="stages" class="stages" aria-label="Parts of the journey"></nav>
+  <span class="note">Prototype · fictional couple</span>
+  <a class="applink" href="activation.html" title="Invite to first moment, on two phones">Activation demo</a>
+  <button id="toggle" class="toggle" type="button" aria-controls="guide" aria-expanded="true" aria-label="Hide notes" title="Hide notes (N)"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="3" width="16" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="12" y="3" width="6" height="14" fill="currentColor"/></svg></button>
+</header>
+
+<div class="split">
+  <section class="stage" aria-label="What the person sees">
+    <div id="scene" class="scene-bg"></div>
+    <div id="screen" class="screen"></div>
+  </section>
+  <aside id="guide" class="guide" aria-live="polite"></aside>
+</div>
+
+<script src="generated/data.js"></script>
+<script src="app.js?v=50"></script>
+</body>
+</html>

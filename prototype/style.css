@@ -1,0 +1,452 @@
+@font-face { font-family: 'Pixelify Sans'; src: url(generated/PixelifySans.ttf) format('truetype'); font-weight: 400 700; }
+:root {
+  --ink: #2B1E1C; --paper: #F4E8D0; --paper-light: #FFF8EA; --terracotta: #B8674F;
+  --sage: #8A9A72; --butter: #E2B359; --cocoa: #7A5A48; --starlight: #1B1F3A;
+  --body: 'Avenir Next', Avenir, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --pixel: 'Pixelify Sans', monospace;
+}
+* { box-sizing: border-box; font-family: inherit; }
+html, body { margin: 0; height: 100%; }
+body { display: flex; flex-direction: column; font-family: var(--body); color: var(--ink); background: var(--paper);
+  -webkit-font-smoothing: antialiased; }
+h1, h2, .eyebrow, .brand { font-family: var(--pixel); font-variant-ligatures: none; }
+button { cursor: pointer; }
+code { background: var(--paper); padding: 1px 5px; }
+
+/* ---------- Top bar: where you are in the journey ---------- */
+.top { flex: none; display: flex; align-items: center; gap: 20px; padding: 10px 18px; background: var(--ink); color: var(--paper); flex-wrap: wrap; }
+.brand { font-size: 20px; color: var(--paper-light); }
+.brand span { font-family: var(--body); font-size: 14px; color: #cdbfa6; }
+.stages { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; margin-left: auto; }
+.stages button { background: none; border: 0; color: #a8998a; font-size: 14px; padding: 5px 8px; }
+.stages button.done { color: var(--paper); }
+.stages button.on { color: var(--ink); background: var(--butter); font-weight: 600; }
+.stages .sep { color: #6d5c52; }
+.note { font-size: 12px; color: #cdbfa6; border: 1px solid #6d5c52; padding: 3px 8px; }
+
+/* ---------- Two halves: the screen and the guide ---------- */
+.split { flex: 1; min-height: 0; display: flex; }
+.stage { position: relative; flex: 1; min-width: 0; overflow: auto; background: var(--starlight); }
+body.plain .stage { background: #e9dcc2; }
+.scene-bg { position: absolute; inset: 0; background-size: auto 100%; background-repeat: no-repeat;
+  background-position: center bottom; image-rendering: pixelated; }
+.screen { position: relative; min-height: 100%; padding: 32px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; }
+body.plain .screen { align-items: center; }
+
+.guide { flex: none; width: 400px; overflow: auto; background: var(--paper-light); border-left: 4px solid var(--ink);
+  padding: 28px 28px 24px; display: flex; flex-direction: column; }
+.count { font-size: 13px; color: var(--cocoa); margin: 0 0 6px; font-weight: 600; letter-spacing: .5px; }
+.bar { height: 6px; background: var(--paper); margin: 0 0 22px; }
+.bar span { display: block; height: 100%; background: var(--terracotta); transition: width .25s; }
+.guide h2 { font-size: 26px; line-height: 1.15; margin: 0 0 14px; }
+.story { font-size: 17px; line-height: 1.6; margin: 0 0 20px; }
+.machine { background: #EDEAF2; border-left: 5px solid var(--starlight); padding: 14px 16px; margin: 0 0 16px; }
+.machine-label { font-size: 13px; font-weight: 700; color: var(--starlight); margin: 0 0 6px; text-transform: uppercase; letter-spacing: .6px; }
+.machine p { font-size: 15.5px; line-height: 1.55; margin: 0; }
+.machine .trigger { margin-top: 10px; font-size: 13px; color: #555a78; }
+.tip { font-size: 13px; color: var(--cocoa); margin: 0 0 12px; }
+.nav { margin-top: auto; padding-top: 18px; display: flex; gap: 10px; }
+.nav .btn { flex: 1; font-size: 17px; padding: 12px; }
+
+/* ---------- Building blocks on the left ---------- */
+.card { max-width: 440px; width: 100%; background: var(--paper-light); border: 4px solid var(--ink); box-shadow: 8px 8px 0 var(--cocoa); padding: 24px 22px; }
+.card.wide { max-width: 860px; }
+.eyebrow { color: var(--terracotta); font-size: 13px; letter-spacing: 2px; text-transform: uppercase; margin: 0 0 8px; }
+h1 { font-size: 34px; line-height: 1.1; margin: 0 0 12px; }
+p { font-size: 16px; line-height: 1.55; margin: 0 0 12px; }
+.label { font-size: 13px; color: var(--cocoa); font-weight: 600; margin: 0 0 6px; }
+.small { font-size: 13px; color: var(--cocoa); margin: 10px 0 0; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+.btn { display: inline-block; background: var(--terracotta); color: var(--paper-light); font-size: 16px; font-weight: 600;
+  padding: 10px 16px; border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); text-decoration: none; cursor: pointer; }
+.btn.ghost { background: var(--paper-light); color: var(--ink); }
+.btn.small { font-size: 14px; padding: 6px 12px; box-shadow: 3px 3px 0 var(--ink); }
+.btn:active { box-shadow: none; transform: translate(4px, 4px); }
+.btn[disabled] { opacity: .35; cursor: default; box-shadow: none; }
+.btn:focus-visible, .stages button:focus-visible { outline: 3px solid var(--starlight); outline-offset: 3px; }
+.input { font-size: 18px; padding: 9px 12px; border: 3px solid var(--ink); background: var(--paper); }
+.invite { background: var(--paper); border: 3px dashed var(--ink); padding: 10px 12px; font-size: 15px; }
+.bubble { background: #DCF2C8; border: 2px solid var(--ink); border-radius: 14px 14px 4px 14px; padding: 12px 14px; font-size: 15px; line-height: 1.5; margin-left: 30px; }
+
+/* An email arriving in Aanya's inbox */
+.inbox { width: 100%; max-width: 560px; background: white; border: 4px solid var(--ink); box-shadow: 8px 8px 0 var(--cocoa); }
+.inbox-bar { background: var(--ink); color: var(--paper); font-size: 14px; padding: 8px 14px; }
+.mail { padding: 20px 22px; }
+.mail .from { font-size: 14px; color: #555; margin: 0 0 4px; }
+.mail .subj { font-size: 20px; font-weight: 700; margin: 0 0 14px; }
+.mail .body { white-space: pre-wrap; font-size: 15.5px; line-height: 1.6; }
+.share { background: var(--paper); border-left: 4px solid var(--terracotta); padding: 10px 14px; margin: 6px 0 0; }
+.share p { margin: 0; font-size: 15px; }
+.share .share-label { font-size: 12px; font-weight: 700; color: var(--terracotta); text-transform: uppercase; letter-spacing: .5px; margin-bottom: 4px; }
+.mail img { display: block; width: 220px; image-rendering: pixelated; border: 3px solid var(--ink); margin-top: 14px; }
+
+/* An in-app tip at the bottom of the room */
+.toast { position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%); width: calc(100% - 48px); max-width: 560px;
+  background: var(--paper-light); border: 4px solid var(--ink); box-shadow: 6px 6px 0 var(--cocoa); padding: 14px 16px;
+  display: flex; gap: 14px; align-items: center; }
+.toast p { margin: 0; flex: 1; font-size: 16px; }
+
+/* Every device: a label saying whose screen it is, then the device */
+.device { margin: 0; width: 100%; display: flex; flex-direction: column; align-items: center; }
+.device-label { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 14px; padding: 6px 14px 6px 8px;
+  background: var(--paper-light); border: 2px solid var(--ink); font-size: 14px; color: var(--cocoa); }
+.device-label strong { color: var(--ink); }
+.device-icon { width: 26px; height: 26px; display: grid; place-items: center; background: var(--butter); border: 2px solid var(--ink); font-size: 14px; }
+.center { text-align: center; }
+
+/* A website in a clean browser window, in the same style as the cards */
+.browser { width: 100%; max-width: 1280px; height: calc(100vh - 150px); display: flex; flex-direction: column;
+  background: var(--paper); border: 4px solid var(--ink); box-shadow: 8px 8px 0 var(--cocoa); overflow: hidden; }
+.browser-bar { flex: none; display: flex; align-items: center; gap: 12px; background: var(--paper-light);
+  border-bottom: 3px solid var(--ink); padding: 9px 12px; }
+.dots, .dots-space { display: flex; gap: 7px; width: 54px; flex: none; }
+.dots i { width: 12px; height: 12px; border-radius: 50%; background: var(--terracotta); border: 2px solid var(--ink); }
+.dots i:nth-child(2) { background: var(--butter); }
+.dots i:nth-child(3) { background: var(--sage); }
+.address { flex: 1; max-width: 440px; margin: 0 auto; background: var(--paper); border: 2px solid var(--ink); padding: 4px 12px;
+  font-size: 13px; color: var(--ink); text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.browser iframe { flex: 1; width: 100%; border: 0; }
+
+
+/* The summary */
+.flow { display: flex; align-items: stretch; gap: 8px; flex-wrap: wrap; }
+.flow .box { flex: 1; min-width: 130px; background: var(--paper); border: 3px solid var(--ink); padding: 12px; display: flex; flex-direction: column; gap: 6px; }
+.flow .box strong { font-size: 15px; }
+.flow .box span { font-size: 13.5px; color: var(--cocoa); line-height: 1.4; }
+.flow .arrow { align-self: center; font-size: 22px; color: var(--terracotta); }
+.rules { margin: 0; padding-left: 20px; }
+.rules li { font-size: 15px; line-height: 1.7; }
+
+@media (max-width: 900px) {
+  .split { flex-direction: column; overflow: auto; }
+  .stage { min-height: 70vh; flex: none; }
+  .guide { width: 100%; border-left: 0; border-top: 4px solid var(--ink); }
+  .stages { margin-left: 0; }
+}
+
+/* Rohan's WhatsApp chat: a plain chat window, no WhatsApp logo */
+/* Rohan's iPhone: the dark rounded frame with the brown offset shadow, in the walkthrough's own style */
+.iphone { position: relative; width: 360px; max-width: 100%; aspect-ratio: 9 / 19.5; max-height: calc(100vh - 160px);
+  padding: 10px; background: #0a0a0a; border-radius: 58px;
+  box-shadow: 0 0 0 2px #3a3a3c, 0 0 0 3px #1c1c1e; }
+.iphone-screen { position: relative; height: 100%; border-radius: 48px; overflow: hidden; display: flex; flex-direction: column;
+  background: #EFE7DD; }
+.iphone > span { position: absolute; background: #2c2c2e; border-radius: 2px; box-shadow: inset 0 0 0 1px #3a3a3c; }
+.btn-action { left: -5px; top: 118px; width: 3px; height: 30px; }
+.btn-vol-up { left: -5px; top: 168px; width: 3px; height: 54px; }
+.btn-vol-down { left: -5px; top: 232px; width: 3px; height: 54px; }
+.btn-power { right: -5px; top: 190px; width: 3px; height: 84px; }
+.status { flex: none; position: relative; height: 50px; display: flex; justify-content: space-between; align-items: center;
+  padding: 6px 28px 0 34px; background: #1F5C4F; color: white; }
+.status .clock { font-size: 15px; font-weight: 600; letter-spacing: -.2px; }
+.status .icons { display: flex; gap: 5px; align-items: center; fill: currentColor; color: white; }
+.island { position: absolute; left: 50%; top: 11px; transform: translateX(-50%); width: 112px; height: 32px; background: #000; border-radius: 20px; }
+.island i { position: absolute; right: 12px; top: 10px; width: 12px; height: 12px; border-radius: 50%; background: #1a1d2e; box-shadow: inset 0 0 0 3px #0c0e18; }
+.home-bar { position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); width: 128px; height: 5px; border-radius: 3px; background: #1b1b1b; opacity: .8; }
+.chat { flex: 1; min-height: 0; display: flex; flex-direction: column; background: #EFE7DD; overflow: hidden; }
+.chat-bar { flex: none; display: flex; gap: 12px; align-items: center; background: #1F5C4F; color: white; padding: 6px 16px 10px; }
+.chat-bar strong { display: block; font-size: 16px; }
+.chat-bar span { font-size: 12px; opacity: .8; }
+.avatar { width: 38px; height: 38px; border-radius: 50%; background: var(--terracotta); display: grid; place-items: center; font-weight: 700; font-size: 16px !important; opacity: 1 !important; }
+.chat-body { flex: 1; overflow: auto; padding: 16px 14px 30px; display: flex; flex-direction: column; gap: 10px; }
+.msg { position: relative; max-width: 80%; background: white; border-radius: 10px; padding: 6px 8px 18px; box-shadow: 0 1px 1px rgba(0,0,0,.12); }
+.msg.in { align-self: flex-start; border-top-left-radius: 2px; }
+.msg.out { align-self: flex-end; background: #D9FDD3; border-top-right-radius: 2px; }
+.msg p { margin: 4px 2px 0; font-size: 14.5px; line-height: 1.45; }
+.msg u { color: #027EB5; text-decoration: none; word-break: break-all; }
+.msg .time { position: absolute; right: 8px; bottom: 3px; font-size: 11px; color: #667781; }
+.msg.media img { display: block; width: 260px; max-width: 100%; border-radius: 6px; image-rendering: pixelated; }
+.msg .play { position: absolute; left: 14px; bottom: 24px; background: rgba(0,0,0,.55); color: white; font-size: 12px; padding: 2px 7px; border-radius: 10px; }
+.msg.sticker { background: none; box-shadow: none; padding: 0 0 16px; }
+.msg.sticker img { width: 130px; display: block; }
+.preview { display: block; background: #F5F6F6; border-left: 4px solid #1F5C4F; border-radius: 6px; padding: 6px; color: inherit; }
+.preview img { display: block; width: 100%; border-radius: 4px; margin-bottom: 6px; image-rendering: pixelated; }
+.preview strong { display: block; font-size: 14px; }
+.preview span { display: block; font-size: 13px; color: #54656F; }
+.preview em { display: block; font-style: normal; font-size: 12px; color: #8696A0; margin-top: 2px; }
+.msg .card-img { display: block; width: 240px; max-width: 100%; border-radius: 6px; }
+.day { align-self: center; background: #E1F2FB; color: #54656F; font-size: 12px; padding: 4px 10px; border-radius: 8px; }
+
+/* The notes panel as a toggle sidebar */
+.toggle { display: grid; place-items: center; width: 36px; height: 32px; padding: 0; background: transparent; color: var(--paper-light); border: 2px solid transparent; cursor: pointer; }
+.toggle:hover { border-color: var(--paper-light); }
+.toggle:focus-visible { outline: 2px solid var(--butter); outline-offset: 2px; }
+body.notes-closed .toggle { color: var(--butter); }
+.guide { transition: margin-right .25s ease, opacity .2s ease; }
+body.notes-closed .guide { margin-right: -400px; opacity: 0; pointer-events: none; }
+.mini { position: absolute; z-index: 5; left: 50%; bottom: 18px; transform: translateX(-50%); display: flex; align-items: center; gap: 10px;
+  background: var(--paper-light); border: 3px solid var(--ink); box-shadow: 5px 5px 0 var(--cocoa); padding: 6px 8px; max-width: calc(100% - 32px); }
+.mini[hidden] { display: none; }
+.mini button { border: 2px solid var(--ink); background: var(--paper); font-size: 16px; font-weight: 700; min-width: 36px; padding: 4px 10px; }
+.mini button:disabled { opacity: .35; cursor: default; }
+.mini #mini-next { background: var(--terracotta); color: var(--paper-light); }
+.mini span { font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mini .mini-notes { background: var(--butter); font-size: 13px; }
+@media (max-width: 900px) { body.notes-closed .guide { display: none; } }
+body.notes-closed .browser { max-width: 1500px; }
+
+/* Premium type details */
+body { text-rendering: optimizeLegibility; font-feature-settings: 'kern', 'liga'; -webkit-font-smoothing: antialiased; }
+p, li { text-wrap: pretty; }
+h1, h2 { text-wrap: balance; letter-spacing: .3px; }
+strong, b { font-weight: 600; }
+.guide p { line-height: 1.65; }
+.eyebrow { letter-spacing: 3px; }
+
+/* ---------- Activation: two phones side by side ---------- */
+.duo { width: 100%; display: flex; justify-content: center; align-items: center; gap: 18px; }
+.duo .device { width: auto; }
+.iphone.small { width: 300px; max-height: calc(100vh - 200px); border-radius: 50px; padding: 9px; }
+.iphone.small .iphone-screen { border-radius: 41px; }
+.iphone-screen.dark { background: #111; }
+.status.clear { position: absolute; z-index: 3; left: 0; right: 0; background: transparent; }
+.duo-arrow { display: flex; flex-direction: column; align-items: center; font-family: var(--pixel); font-size: 34px; color: var(--terracotta); }
+.duo-arrow span { font-family: var(--body); font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--cocoa); }
+.duo-hint { margin: 16px auto 0; text-align: center; font-size: 14px; color: var(--cocoa); }
+
+/* Aanya's invite sheet */
+.sheet { flex: 1; overflow: auto; background: var(--paper); padding: 6px 16px 26px; }
+.iphone.small .status:not(.clear) { background: var(--paper); color: var(--ink); }
+.iphone.small .status:not(.clear) .icons { color: var(--ink); }
+.sheet-eyebrow { font-family: var(--pixel); color: var(--terracotta); font-size: 12px; letter-spacing: 2px; text-transform: uppercase; margin: 4px 0 2px; }
+.sheet h3 { font-family: var(--pixel); font-size: 17px; margin: 12px 0 8px; }
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.tile { display: flex; flex-direction: column; align-items: center; gap: 2px; background: var(--paper-light); border: 2px solid var(--ink); padding: 6px 4px; font-size: 12px; font-weight: 600; cursor: pointer; transition: transform .12s ease, box-shadow .12s ease; }
+.tile img { width: 76px; height: 76px; }
+.tile:hover { transform: translate(-2px, -2px); box-shadow: 3px 3px 0 var(--cocoa); }
+.tile.on { background: var(--butter); box-shadow: 3px 3px 0 var(--ink); }
+.tile:last-child:nth-child(odd) { grid-column: span 2; }
+.appchips { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.appchip { display: flex; align-items: center; gap: 8px; border: 2px solid var(--ink); background: var(--paper-light); font-size: 13px; font-weight: 600; padding: 8px 10px; cursor: pointer; }
+.appchip i { font-style: normal; width: 22px; height: 22px; display: grid; place-items: center; border: 2px solid var(--ink); background: var(--paper); font-size: 12px; }
+.appchip.on { background: var(--terracotta); color: var(--paper-light); box-shadow: 3px 3px 0 var(--ink); }
+.sheet-how { font-size: 12.5px; color: var(--cocoa); line-height: 1.5; margin: 10px 0 0; min-height: 56px; }
+
+/* Rohan's story view (Snapchat and Instagram look-alikes, no logos) */
+.story { position: relative; flex: 1; background-color: var(--paper); background-repeat: no-repeat; background-size: 100% auto; background-position: center 40px; display: flex; flex-direction: column; }
+.story::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgba(0,0,0,.45), transparent 18%, transparent 78%, rgba(0,0,0,.35)); pointer-events: none; }
+.bars { position: absolute; z-index: 2; top: 50px; left: 12px; right: 12px; display: flex; gap: 4px; }
+.bars i { flex: 1; height: 2px; background: rgba(255,255,255,.4); }
+.bars i.full { background: white; }
+.bars i.run { background: linear-gradient(90deg, white 55%, rgba(255,255,255,.4) 55%); }
+.story-top { position: absolute; z-index: 2; top: 60px; left: 14px; display: flex; align-items: center; gap: 8px; color: white; font-size: 13px; }
+.story-top span:last-child { opacity: .7; }
+.story .avatar, .story-top .avatar { width: 28px; height: 28px; font-size: 13px; }
+.story-hook { position: absolute; z-index: 2; left: 50%; bottom: 62px; transform: translateX(-50%) rotate(-4deg); display: flex; flex-direction: column; align-items: center; gap: 0; }
+.story-hook .linksticker { margin-top: -26px; position: relative; z-index: -1; }
+.snapchat .story-hook { bottom: 98px; }
+.hook { position: relative; border: 0; background: none; padding: 0; cursor: pointer; animation: hookbob 2.4s ease-in-out infinite; }
+.hook img { width: 140px; display: block; filter: drop-shadow(0 6px 12px rgba(0,0,0,.35)); }
+.msg .hook img { width: 120px; filter: none; }
+.ping { position: absolute; left: 50%; bottom: 22%; width: 36px; height: 36px; margin-left: 30px; border: 3px solid var(--butter); border-radius: 50%; animation: ping 1.6s ease-out infinite; pointer-events: none; }
+@keyframes ping { from { transform: scale(.4); opacity: 1; } to { transform: scale(2); opacity: 0; } }
+@keyframes hookbob { 50% { transform: translateY(-5px); } }
+.linksticker { border: 0; background: white; color: #2D6CDF; font-weight: 700; font-size: 13px; letter-spacing: .5px; padding: 8px 14px; border-radius: 10px; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,.25); }
+.attach { position: absolute; z-index: 2; bottom: 66px; left: 50%; transform: translateX(-50%); border: 0; border-radius: 999px; background: rgba(255,255,255,.92); color: #111; font-size: 12.5px; font-weight: 600; padding: 8px 14px; cursor: pointer; white-space: nowrap; display: flex; gap: 6px; align-items: center; }
+.attach span { font-weight: 800; }
+.story-reply { position: absolute; z-index: 2; left: 12px; right: 12px; bottom: 20px; display: flex; align-items: center; gap: 10px; color: white; font-size: 13px; }
+.story-reply span { flex: 1; border: 1.5px solid rgba(255,255,255,.7); border-radius: 999px; padding: 8px 14px; }
+.story-reply b { font-size: 20px; }
+.hooklink { color: #1F7A6B; text-decoration: underline; cursor: pointer; word-break: break-all; }
+
+/* Landing page: tabs to switch the moment */
+.mtabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0 auto 12px; }
+.mtab { border: 2px solid var(--ink); background: var(--paper-light); font-size: 13px; font-weight: 600; padding: 6px 12px; cursor: pointer; }
+.mtab.on { background: var(--butter); box-shadow: 3px 3px 0 var(--ink); }
+.flash { position: fixed; z-index: 20; left: 50%; top: 70px; transform: translateX(-50%); margin: 0; background: var(--ink); color: var(--paper-light); border: 3px solid var(--butter); padding: 10px 16px; font-size: 14px; font-weight: 600; }
+@media (max-width: 1100px) { .duo-arrow { display: none; } .iphone.small { width: 260px; } }
+.iphone.small .status { padding: 6px 22px 0 28px; }
+.iphone.small .island { width: 92px; height: 28px; }
+@media (max-width: 1100px) { .iphone.small .status .clock { font-size: 13px; } .iphone.small .island { width: 80px; } }
+
+/* Bigger, wider phones: a slimmer bezel and more screen */
+.iphone { width: 420px; aspect-ratio: 9 / 18.6; max-height: calc(100vh - 120px); padding: 8px; border-radius: 60px; }
+.iphone-screen { border-radius: 52px; }
+.iphone.small { width: 390px; max-height: calc(100vh - 150px); padding: 8px; border-radius: 58px; }
+.iphone.small .iphone-screen { border-radius: 50px; }
+.duo { gap: 28px; }
+.device-label { margin-bottom: 10px; }
+.duo-hint { margin-top: 10px; }
+.tile img { width: 92px; height: 92px; }
+.tile { font-size: 13px; }
+.sheet { padding: 6px 18px 26px; }
+.sheet h3 { font-size: 18px; }
+.appchip { font-size: 14px; padding: 10px 12px; }
+.hook img { width: 170px; }
+.msg .hook img { width: 140px; }
+@media (max-width: 1300px) { .iphone.small { width: 330px; } }
+@media (max-width: 1100px) { .iphone.small { width: 290px; } }
+.iphone:not(.small) { max-height: calc(100vh - 175px); }
+.iphone:not(.small) { max-height: calc(100vh - 225px); }
+.iphone.small { max-height: calc(100vh - 250px); }
+.screen { padding-top: 20px; padding-bottom: 20px; }
+.story-hook { width: 44%; }
+.story-hook .hook, .story-hook .hook img { width: 100%; }
+.story-hook .linksticker { font-size: 11px; padding: 6px 10px; margin-top: -18px; }
+.story-hook { width: 38%; bottom: 54px; } .snapchat .story-hook { bottom: 92px; }
+
+/* Final phone sizing: always a true iPhone shape, a touch wider than 9:19.5, sized from the screen height */
+.iphone, .iphone.small, .iphone:not(.small) { width: auto; max-height: none; aspect-ratio: 9 / 19; max-width: 100%;
+  border-radius: 56px; padding: 10px; }
+.iphone:not(.small) { height: min(880px, calc(100vh - 215px)); }
+.iphone.small { height: min(860px, calc(100vh - 240px)); }
+.iphone-screen, .iphone.small .iphone-screen { border-radius: 46px; }
+@media (max-width: 1300px), (max-width: 1100px) { .iphone.small { width: auto; } }
+.iphone:not(.small) { --h: min(880px, calc(100vh - 190px)); }
+.iphone.small { --h: min(860px, calc(100vh - 220px)); }
+.iphone, .iphone.small, .iphone:not(.small) { height: var(--h); width: calc(var(--h) * 9 / 19); min-width: 0; aspect-ratio: auto; }
+.iphone-screen > * { min-width: 0; }
+.island, .iphone.small .island { width: 32%; height: 28px; }
+.status, .iphone.small .status { padding: 6px 7% 0 9%; }
+.status .clock, .iphone.small .status .clock { font-size: 14px; }
+
+/* iPhone 17 Pro: flat aluminium band (Silver), very thin black bezel, 17 Pro proportions */
+.iphone:not(.small) { --h: min(880px, calc(100vh - 190px)); }
+.iphone.small { --h: min(860px, calc(100vh - 220px)); }
+.iphone, .iphone.small, .iphone:not(.small) {
+  height: var(--h); width: calc(var(--h) * 9 / 18.8);
+  padding: 5px; border: 3px solid transparent; border-radius: 58px;
+  background: linear-gradient(#000, #000) padding-box,
+              linear-gradient(180deg, #E9E9EC 0%, #C4C4C9 45%, #A9A9AF 100%) border-box;
+  box-shadow: 0 24px 50px -28px rgba(43,30,28,.45); }
+.iphone-screen, .iphone.small .iphone-screen { border-radius: 51px; box-shadow: none; }
+.iphone > span { background: #B8B8BE; border-radius: 2px; width: 3px; box-shadow: none; }
+.btn-action, .btn-vol-up, .btn-vol-down { left: -6px; }
+.btn-power { right: -6px; }
+.iphone::after { content: ''; position: absolute; right: -6px; top: 58%; width: 3px; height: 40px; border-radius: 2px; background: #A9A9AF; }
+.island, .iphone.small .island { width: 30%; height: 27px; top: 10px; }
+.island i { background: radial-gradient(circle at 35% 35%, #2a3355, #0b0d18 60%); box-shadow: none; }
+/* Thinner bezels */
+.iphone, .iphone.small, .iphone:not(.small) { padding: 2px; border-width: 2px; border-radius: 56px; }
+.iphone-screen, .iphone.small .iphone-screen { border-radius: 53px; }
+/* Black frame */
+.iphone, .iphone.small, .iphone:not(.small) {
+  background: linear-gradient(#000, #000) padding-box, linear-gradient(180deg, #3a3a3c 0%, #1c1c1e 50%, #2c2c2e 100%) border-box; }
+.iphone > span { background: #2c2c2e; }
+.iphone::after { background: #1c1c1e; }
+/* Smooth corners: one solid black frame, screen curve = frame curve minus the bezel */
+.iphone, .iphone.small, .iphone:not(.small) {
+  --r: 56px; --bezel: 4px;
+  border: 0; padding: var(--bezel); border-radius: var(--r); background: #111113;
+  box-shadow: inset 0 0 0 1px #3a3a3c, 0 24px 50px -28px rgba(43,30,28,.45); }
+.iphone-screen, .iphone.small .iphone-screen { border-radius: calc(var(--r) - var(--bezel)); -webkit-mask-image: -webkit-radial-gradient(white, black); }
+/* No side buttons; a more real edge: faint metal highlight and a soft natural shadow */
+.iphone > span, .iphone::after { display: none; }
+.iphone, .iphone.small, .iphone:not(.small) {
+  background: linear-gradient(160deg, #2a2a2d 0%, #0d0d0f 40%, #0d0d0f 70%, #232326 100%);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.14), inset 0 1px 1px rgba(255,255,255,.18),
+              0 1px 2px rgba(0,0,0,.25), 0 30px 60px -30px rgba(43,30,28,.5), 0 12px 24px -16px rgba(43,30,28,.3); }
+/* Real-looking status bar: everything sized from the screen width, as on an iPhone */
+.iphone-screen { container-type: inline-size; }
+.status, .iphone.small .status { height: 13cqw; padding: 0 7.5cqw 0 10.5cqw; align-items: center; }
+.status .clock, .iphone.small .status .clock { font-size: 4.1cqw; font-weight: 600; letter-spacing: -.01em; padding-top: 1.2cqw; }
+.island, .iphone.small .island { width: 29cqw; height: 8.4cqw; top: 2.6cqw; border-radius: 99px; }
+.island i { width: 2.8cqw; height: 2.8cqw; top: 2.8cqw; right: 3cqw; }
+.status .icons { gap: 1.3cqw; padding-top: 1.2cqw; }
+.status .icons svg { height: 2.9cqw; width: auto; }
+
+/* ---------- Realistic frame: metal band, black glass bezel, antenna lines, glass sheen ---------- */
+.iphone, .iphone.small, .iphone:not(.small) {
+  --r: 54px; --band: 2.5px; --glass: 3px; --w: calc(var(--h) * 9 / 18.8);
+  padding: calc(var(--band) + var(--glass)); border-radius: var(--r);
+  /* the band: lighter where its rounded sides catch the light, darker across the flat middle */
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.28) 0, rgba(255,255,255,0) 1.2%, rgba(255,255,255,0) 98.8%, rgba(255,255,255,.18) 100%),
+    linear-gradient(90deg, #6b6b70 0, #2a2a2d 1.1%, #141416 3%, #0f0f11 50%, #141416 97%, #2a2a2d 98.9%, #6b6b70 100%);
+  box-shadow: 0 0 0 .5px rgba(0,0,0,.55),
+              0 2px 3px rgba(0,0,0,.22),
+              0 34px 60px -34px rgba(43,30,28,.55),
+              0 14px 26px -18px rgba(43,30,28,.35); }
+/* black glass between the band and the pixels */
+.iphone-screen, .iphone.small .iphone-screen {
+  border-radius: calc(var(--r) - var(--band) - var(--glass));
+  box-shadow: 0 0 0 var(--glass) #030304; }
+/* antenna lines cut into the band, two near the top and two near the bottom */
+.iphone::before { content: ''; position: absolute; z-index: 1; left: 0; top: 11%; width: var(--band); height: 5px; background: #4a4a4f;
+  box-shadow: calc(var(--w) - var(--band)) 0 0 #4a4a4f, 0 calc(var(--h) * .76) 0 #4a4a4f, calc(var(--w) - var(--band)) calc(var(--h) * .76) 0 #4a4a4f; }
+/* a faint reflection across the glass */
+.iphone-screen::after { content: ''; position: absolute; inset: 0; z-index: 6; pointer-events: none; border-radius: inherit;
+  background: linear-gradient(118deg, rgba(255,255,255,.09) 0%, rgba(255,255,255,.03) 22%, rgba(255,255,255,0) 40%); }
+/* No scroll bars inside the phone: it still scrolls, like a real iPhone */
+.iphone-screen *, .iphone-screen { scrollbar-width: none; -ms-overflow-style: none; }
+.iphone-screen *::-webkit-scrollbar, .iphone-screen::-webkit-scrollbar { display: none; width: 0; height: 0; }
+
+/* Sticker, GIF and card picker on Aanya's invite sheet */
+.ptabs { display: flex; gap: 6px; margin: 0 0 8px; }
+.ptab { flex: 1; border: 2px solid var(--ink); background: var(--paper-light); font-size: 12.5px; font-weight: 600; padding: 6px 4px; cursor: pointer; }
+.ptab b { font-weight: 600; color: var(--cocoa); }
+.ptab.on { background: var(--ink); color: var(--paper-light); }
+.ptab.on b { color: var(--butter); }
+.pgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; max-height: 170px; overflow: auto; padding: 2px; }
+.pgrid.cards { grid-template-columns: repeat(3, 1fr); }
+.pitem { position: relative; border: 2px solid transparent; background: var(--paper-light); padding: 3px; cursor: pointer; transition: transform .12s ease; }
+.pitem img { width: 100%; display: block; aspect-ratio: 1; object-fit: contain; }
+.pitem:hover { transform: scale(1.05); }
+.pitem.on { border-color: var(--terracotta); background: var(--butter); }
+.tick { position: absolute; top: -6px; right: -6px; width: 18px; height: 18px; display: grid; place-items: center; background: var(--terracotta); color: var(--paper-light); font-size: 11px; font-weight: 700; border: 2px solid var(--paper-light); border-radius: 50%; }
+/* Picks stuck onto Rohan's story */
+.story-extra { position: absolute; z-index: 2; width: 26%; filter: drop-shadow(0 4px 8px rgba(0,0,0,.35)); pointer-events: none; }
+.story-extra.n0 { top: 15%; right: 6%; transform: rotate(8deg); }
+.story-extra.n1 { top: 15%; left: 6%; transform: rotate(-9deg); }
+.story-extra.n2 { top: 47%; right: 4%; transform: rotate(5deg); width: 22%; }
+.story-extra.card { border: 3px solid white; width: 24%; }
+.ptabs { flex-wrap: nowrap; } .ptab { font-size: 11.5px; padding: 6px 2px; }
+
+/* ---------- WhatsApp, current iOS look ---------- */
+.iphone-screen:has(.chat.wa) .status { position: absolute; z-index: 5; left: 0; right: 0; background: transparent; color: #111; }
+.iphone-screen:has(.chat.wa) .status .icons { color: #111; }
+.chat.wa { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; font-family: -apple-system, 'SF Pro Text', var(--body);
+  background: radial-gradient(120% 60% at 80% 10%, #dfeceb 0%, transparent 60%), radial-gradient(90% 50% at 10% 70%, #e9eded 0%, transparent 70%), #eef1f1; }
+.wa-top { position: absolute; z-index: 4; top: 0; left: 0; right: 0; display: flex; align-items: center; gap: 2.4cqw;
+  padding: 14cqw 3.5cqw 3cqw; background: linear-gradient(rgba(238,241,241,.96) 70%, rgba(238,241,241,0)); }
+.glass { display: inline-flex; align-items: center; justify-content: center; color: #111; background: rgba(255,255,255,.78);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4);
+  box-shadow: 0 1px 2px rgba(0,0,0,.06), inset 0 0 0 .5px rgba(255,255,255,.9), 0 0 0 .5px rgba(0,0,0,.05); }
+.glass svg { width: 5.2cqw; height: 5.2cqw; fill: currentColor; }
+.glass.round { width: 10.5cqw; height: 10.5cqw; border-radius: 50%; flex: none; }
+.glass.pill { margin-left: auto; height: 10.5cqw; padding: 0 4cqw; gap: 5cqw; border-radius: 99px; }
+.wa-avatar { width: 9.5cqw; height: 9.5cqw; border-radius: 50%; display: grid; place-items: center; flex: none;
+  background: #f6d9d9; color: #c0392b; font-weight: 700; font-size: 4.2cqw; }
+.wa-name { font-size: 4.3cqw; font-weight: 600; color: #111; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.chat.wa .chat-body { flex: 1; overflow: auto; padding: 32cqw 3.5cqw 22cqw; background: none; display: flex; flex-direction: column; gap: 1.6cqw; }
+.chat.wa .msg { position: relative; max-width: 78%; padding: 2cqw 3cqw 1.6cqw; border-radius: 4.6cqw; font-size: 3.9cqw; line-height: 1.35;
+  background: #fff; color: #111; box-shadow: 0 .5px .5px rgba(0,0,0,.08); align-self: flex-start; margin: 0; }
+.chat.wa .msg p { margin: 0 0 .6cqw; }
+.chat.wa .msg.out { align-self: flex-end; background: #13856F; color: #fff; }
+.chat.wa .msg.in:not(.sticker):not(.media)::before { content: ''; position: absolute; left: -1.4cqw; bottom: 0; width: 4cqw; height: 4cqw;
+  background: #fff; border-bottom-right-radius: 4cqw 3cqw; clip-path: polygon(100% 0, 100% 100%, 0 100%); }
+.chat.wa .msg.out:not(.sticker)::after { content: ''; position: absolute; right: -1.4cqw; bottom: 0; width: 4cqw; height: 4cqw;
+  background: #13856F; clip-path: polygon(0 0, 100% 100%, 0 100%); }
+.chat.wa .msg .time { display: block; text-align: right; font-size: 2.7cqw; color: rgba(0,0,0,.45); margin-top: .4cqw; }
+.chat.wa .msg.out .time { color: rgba(255,255,255,.8); }
+.chat.wa .ticks { font-style: normal; letter-spacing: -.25em; margin-left: .6cqw; color: #9fe3ff; }
+.chat.wa .msg.sticker { background: none; box-shadow: none; padding: 0; }
+.chat.wa .msg.sticker .time { color: rgba(0,0,0,.5); }
+.chat.wa .msg.media { padding: 1cqw; border-radius: 4.6cqw; }
+.chat.wa .msg.media img, .chat.wa .card-img { border-radius: 3.6cqw; display: block; width: 100%; }
+.chat.wa .msg .preview { border-radius: 3cqw; overflow: hidden; background: #f2f4f4; }
+.chat.wa .msg a, .chat.wa .msg u, .chat.wa .hooklink { color: #0B7BD3; text-decoration: none; }
+.chat.wa .day { align-self: center; background: rgba(255,255,255,.85); color: #555; font-size: 2.8cqw; padding: 1cqw 3cqw; border-radius: 99px; margin: 1.5cqw 0; }
+.wa-bottom { position: absolute; z-index: 4; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: 2cqw;
+  padding: 3cqw 3.5cqw 7cqw; background: linear-gradient(rgba(238,241,241,0), rgba(238,241,241,.95) 35%); }
+.glass.field { flex: 1; height: 10.5cqw; border-radius: 99px; justify-content: flex-end; padding-right: 3cqw; }
+.wa-mic { width: 10.5cqw; height: 10.5cqw; border-radius: 50%; display: grid; place-items: center; background: #13856F; color: white; flex: none; }
+.wa-mic svg { width: 5cqw; height: 5cqw; }
+.iphone-screen:has(.chat.wa) .home-bar { z-index: 6; background: #111; }
+.pgrid.notes { grid-template-columns: 1fr 1fr; }
+.pgrid.notes .pitem img { aspect-ratio: 2 / 1; }
+.ptab { font-size: 10.5px; }
+.pgrid.yours .pitem.make { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; text-decoration: none;
+  color: var(--terracotta); font: 600 10px/1.15 var(--body); text-align: center; border: 1.5px dashed rgba(184,103,79,.6); background: #fff; aspect-ratio: 1; border-radius: 10px; padding: 4px; }
+.pgrid.yours .pitem.make span { font-size: 20px; line-height: 1; }
+.pgrid.yours .pitem img[src^="data:image/jpeg"] { object-fit: cover; }
+/* WhatsApp header: its own frosted mint band, set apart from the chat */
+.wa-top { background: linear-gradient(180deg, rgba(196,232,226,.97) 0%, rgba(214,238,233,.94) 100%);
+  -webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5);
+  border-bottom: .5px solid rgba(0,0,0,.12); box-shadow: 0 1px 6px rgba(0,0,0,.06); padding-bottom: 2.6cqw; }
+.wa-top .glass { background: rgba(255,255,255,.62); }
+.wa-top .glass.pill { background: rgba(225,248,244,.9); }
+.chat.wa { background: radial-gradient(110% 50% at 85% 30%, #e6eaea 0%, transparent 60%), radial-gradient(90% 45% at 10% 75%, #eceeee 0%, transparent 70%), #f2f3f3; }
+.chat.wa .chat-body { padding-top: 30cqw; }
+.applink { color: var(--paper-light); text-decoration: none; font-size: 13.5px; border: 1px solid rgba(255,248,234,.35); border-radius: 6px; padding: 4px 10px; margin-right: 8px; white-space: nowrap; }
+.applink:hover { border-color: var(--butter); color: var(--butter); }

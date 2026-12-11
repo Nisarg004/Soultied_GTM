@@ -165,6 +165,42 @@ doorway:                  # the partner's invite page (see doorway/)
     draws: 20000          # random draws behind each probability
     credible: 0.90        # the range shown for the lift
 
+invite_kit:               # the WhatsApp invite kit the inviter sends themselves (see invite_kit/)
+  share_base: https://wa.me/   # WhatsApp's own share link: opens WhatsApp with the text filled in
+  link_src: wa_kit        # the `src` tag on the invite link, so the founder can count kit invites
+  sticker_px: 512         # WhatsApp stickers are 512 x 512
+  sticker_max_kb: 100     # WhatsApp's limit for a still sticker
+  sticker_outline: 10     # the white sticker edge, in pixels
+  card_px: 1080
+  note_px: [1080, 540]    # sweet note cards: wide, like a note on the fridge
+  clip_frames: 16         # one loop of the room clip
+  clip_frame_ms: 150
+  clip_loops: 4           # the MP4 repeats the loop this many times (WhatsApp plays MP4s, not GIFs)
+  clip_scale: 4           # art pixels to screen pixels in the clip
+  clip_height: 118        # art pixels, the same room as the doorway page
+  moving_frames: 8        # frames in one loop of an animated sticker
+  moving_frame_ms: 140
+  moving_max_kb: 500      # WhatsApp's limit for an animated sticker
+
+activation:               # after "Invite": one moment, shared to the app the inviter picks (see invite_kit/activation.py)
+  link_param: act         # the moment rides on the invite link as ?act=<key>, so it opens that moment's page
+  channels:               # app -> the `src` tag on its links, so the founder can see which app brings partners in
+    whatsapp: wa_kit
+    snapchat: sc_kit
+    instagram: ig_kit
+  hook_px: 512            # hook stickers are the same size as a WhatsApp sticker
+  hook_frames: 8          # one loop of the moving hook sticker
+  hook_frame_ms: 120
+  hook_bounce: 3          # art pixels the "tap" tag bobs up and down
+  sticker_grid: 170       # premium stickers: art pixels across the 512 sticker (3 screen pixels each)
+  sticker_shadow_blur: 9  # the soft shadow under a die-cut sticker, in screen pixels
+  sticker_shadow_drop: 7  # how far below the sticker the shadow falls
+  sticker_shadow_alpha: 0.32
+  sticker_art_px: 112     # the game's picture on the plate, in art pixels
+  sticker_plates: [cocoa, sage, terracotta, starlight]   # plate colours for the general game and watch stickers
+  sticker_edge: 13        # the white die-cut border, in screen pixels
+  scene_height: 118       # art pixels, the same room as the doorway page
+
 find:
   retention_days: 30
   min_fit: 6

@@ -1,0 +1,344 @@
+# Every word in the WhatsApp invite kit. The inviter sends it from their own WhatsApp: Soultied never
+# messages the partner. {inviter} is the inviter's cleaned first name.
+page:
+  eyebrow: "Your invite kit"
+  heading: "Don't just send a link. Send the room."
+  lead: "A little clip of your room, a note that sounds like you, and stickers to keep the chat going. Two taps and it's in their WhatsApp."
+  steps:
+    clip: "1 · Show them the room"
+    clip_note: "It plays right in the chat: the fireplace crackling, the lights on, and the seat you saved, glowing."
+    message: "2 · Say it your way"
+    message_note: "Pick a vibe, then make it yours. Your link goes at the end."
+    stickers: "3 · Stickers to start the chat"
+    stickers_note: "Tap one to save it. Send a sticker before the link, so they're already smiling when it lands."
+    feelings: "3b · Say how you feel"
+    feelings_note: "Kiss you, miss you, love you, and the rest. Still or moving, tap one to save it."
+    notes: "3c · Sweet notes"
+    notes_note: "A picture and a line that sounds like you. Tap one to send it with your link."
+    moving: "4 · Stickers that move"
+    moving_note: "Good mornings, good nights and little hugs, on a loop."
+    cards: "5 · Cards that bring them in"
+    cards_note: "Every card carries your link. Send one in the chat, or post the tall one to your Status."
+  send: "Send on WhatsApp"
+  send_card: "Send this card"
+  square: "Square"
+  story: "Status"
+  share_files: "Share the clip and cards"
+  share_hint: "On a phone, this opens WhatsApp's share sheet with the picture attached. On a laptop, save the files and drop them into the chat."
+  save: "Save"
+  trust: "You send this yourself, from your own WhatsApp. Soultied never messages your person."
+
+# Written in the inviter's voice, one per vibe. Each one must pass the brand guard.
+messages:
+  - label: "Sweet"
+    text: "I made us a tiny pixel room, with a couch for two and a seat saved just for you. Come sit with me?"
+  - label: "Flirty"
+    text: "I saved you the good side of the couch. It's a little pixel room, just for us. Come sit close?"
+  - label: "Playful"
+    text: "Okay, don't laugh. I built us a little pixel living room. There's a fireplace, a record player and a very comfy couch. Your seat is waiting."
+  - label: "Movie night"
+    text: "Movie night, but on the same couch, even from miles apart. Two seats, and one of them is yours. This Friday?"
+  - label: "Short"
+    text: "Built us a little room. Your seat's here:"
+
+stickers:              # still stickers, 512 x 512, drawn from the room's own characters
+  wave: "Saved you a seat!"
+  couch: "Come sit"
+  together: "Our couch"
+  hug: "Sending a hug"
+  heart: "Missing you"
+  morning: "Good morning!"
+  night: "Good night"
+  coffee: "Coffee date?"
+  popcorn: "Movie night?"
+  game: "Game on!"
+  song: "Our song"
+  letter: "Your turn!"
+  proud: "Proud of you"
+  days: "Counting the days"
+
+moving:                # animated stickers: an animated WebP for WhatsApp and a GIF
+  wave: "Hi you!"
+  heart: "Thinking of you"
+  hug: "Hug incoming"
+  popcorn: "Popcorn's ready"
+  letter: "New letter!"
+  night: "Sleep well"
+  song: "Play it again"
+  warm: "Keep it cosy"
+  proud: "You did it!"
+
+feelings:               # feelings stickers, still: say it without typing it
+  kiss: "Kiss you"
+  smooch: "Mwah!"
+  miss: "Miss you"
+  love: "Love you"
+  hug: "Hug you"
+  blush: "You make me blush"
+  hearteyes: "Look at you!"
+  sorry: "I'm sorry"
+  thanks: "Thank you"
+  sad: "Need a hug"
+  excited: "Can't wait!"
+  sleepy: "Sleepy. Night!"
+
+feelings_moving:        # feelings stickers that move
+  love: "Love you"
+  smooch: "Mwah!"
+  miss: "Miss you"
+  blush: "Stop it, you"
+  hearteyes: "Look at you!"
+  sad: "Need a hug"
+  excited: "So excited!"
+  sleepy: "Night night"
+  thanks: "Thank you"
+
+# Cards carry the invite link, so these are what bring a partner in. Each has its own message,
+# and its own tag on the link, so the team can see which card works best.
+cards:
+  - key: room
+    label: "Room card"
+    share_text: "I saved you a seat on our couch. Come sit with me?"
+  - key: movie
+    label: "Movie night"
+    headline: "Movie night with {inviter}?"
+    line: "Same show, same moment, miles apart."
+    site: "soultied.app"
+    share_text: "Movie night this week? We press play at the same moment, wherever we are. I'll bring the popcorn (sort of)."
+  - key: night
+    label: "Good night"
+    headline: "Good night from {inviter}"
+    line: "The lights are low. Your seat is warm."
+    site: "soultied.app"
+    share_text: "Good night from our little room. I left the lights on and your seat by the window."
+  - key: game
+    label: "Game night"
+    headline: "{inviter} made a move"
+    line: "Your turn, whenever you wake up."
+    site: "soultied.app"
+    share_text: "I made my move. Your turn whenever you wake up. Play live or leave one for me."
+  - key: letter
+    label: "Daily letter"
+    headline: "{inviter} wrote you a letter"
+    line: "Answer yours, then see each other's."
+    site: "soultied.app"
+    share_text: "There's a short letter waiting for us. We each answer a few cards, then see what the other said."
+
+movie_card:            # kept for older callers
+  headline: "Movie night with {inviter}?"
+  line: "Same show, same moment, miles apart."
+  site: "soultied.app"
+
+clip_alt: "A looping pixel clip of a cosy room: a fire flickers, lights twinkle and a glowing seat waits on the couch."
+
+# ---------- Activation: after "Invite", share one moment to the app you pick ----------
+activation:
+  section: "6 · Share a moment on Snapchat or Instagram"
+  section_note: "Pick a moment. Each one has a hook sticker made to sit on your link, so one tap takes them straight to it."
+  copied: "Link copied. Paste it into the link sticker."
+  more: "More to do together"
+  free: "Free, and nothing to install. Your messages stay between the two of you."
+  channels:
+    whatsapp:
+      label: "WhatsApp"
+      how: "Opens WhatsApp with your note and link filled in. You pick the chat."
+    snapchat:
+      label: "Snapchat"
+      how: "Shares the tall card and copies your link. In Snapchat, tap the paperclip and paste it."
+    instagram:
+      label: "Instagram"
+      how: "Shares the tall card to your Story and copies your link. Add a Link sticker, paste it, then put the hook sticker on top."
+    copy:
+      label: "Copy link"
+      how: "Paste it anywhere you talk."
+
+# One moment per activity. `art` is a sticker drawing from render.py, `scene` the card picture,
+# `card` the card file stem. {inviter} is filled in locally, never sent anywhere.
+activities:
+  - key: seat
+    label: "A seat on the couch"
+    art: couch
+    scene: room
+    card: card-room
+    hook: "Sit with me?"
+    note: "I saved you a seat on our couch. Come sit with me?"
+    page:
+      eyebrow: "{inviter} saved you a seat"
+      heading: "Your half of the couch is waiting."
+      lead: "Soultied is a little pixel room for two people who live apart. {inviter} built it and kept the other half of the couch for you."
+      steps:
+        - "Take your seat. Sign in with Google."
+        - "Pick how your character looks. It takes a minute."
+        - "Say hi. {inviter} sees you sit down."
+      button: "Take my seat"
+  - key: movie
+    label: "Movie night"
+    art: popcorn
+    scene: movie
+    card: card-movie
+    hook: "Movie night?"
+    note: "Movie night this week? We press play at the same moment, wherever we are."
+    page:
+      eyebrow: "{inviter} wants a movie night"
+      heading: "{inviter} saved you the popcorn seat."
+      lead: "Press play at the same moment and watch together, each from your own screen, wherever you both are."
+      steps:
+        - "Take your seat on the couch."
+        - "Pick something to watch together."
+        - "Press play. It starts for both of you at once."
+      tip: "Movie nights need a laptop or desktop with Chrome, Edge or Brave."
+      button: "Join movie night"
+  - key: game
+    label: "Game night"
+    art: game
+    scene: game
+    card: card-game
+    hook: "Your move!"
+    note: "I made my move. Your turn whenever you wake up."
+    page:
+      eyebrow: "{inviter} started a game"
+      heading: "{inviter} made the first move."
+      lead: "A quick game for two. Play live when you're both around, or take your turn whenever you're free."
+      steps:
+        - "Take your seat on the couch."
+        - "See {inviter}'s move on the board."
+        - "Make yours. {inviter} gets the next turn."
+      button: "Make my move"
+  - key: letter
+    label: "Daily letter"
+    art: letter
+    scene: letter
+    card: card-letter
+    hook: "Open my letter"
+    note: "There's a short letter waiting for us. Answer yours and we'll see each other's."
+    page:
+      eyebrow: "{inviter} answered today's letter"
+      heading: "There's a letter waiting for you."
+      lead: "Each day brings a short letter: a few quick cards about your day. When you've both answered, you see each other's."
+      steps:
+        - "Take your seat on the couch."
+        - "Answer a few quick cards. No right answers."
+        - "Open {inviter}'s answers."
+      button: "Answer the letter"
+  - key: night
+    label: "Good night"
+    art: night
+    scene: night
+    card: card-night
+    hook: "Good night, you"
+    note: "Good night from our little room. I left the lights on and your seat by the window."
+    page:
+      eyebrow: "A good night from {inviter}"
+      heading: "{inviter} left the lights on for you."
+      lead: "Stop by before bed and sit together for a minute, even from miles apart."
+      steps:
+        - "Take your seat on the couch."
+        - "Sit with {inviter} for a minute."
+        - "Come back tomorrow for the day's letter."
+      button: "Say good night"
+
+# Sweet notes: a picture, a short label and a line in the inviter's voice. One card each, 1080 x 540.
+notes:
+  - {key: seat, art: couch, label: "Saved you a seat", line: "I saved you a seat. It's warmer with you in it."}
+  - {key: movie, art: popcorn, label: "Movie night?", line: "Movie night, just us? I'll bring the couch."}
+  - {key: cosy, art: warm, label: "Come sit", line: "Come sit by the fireplace. I kept the cosy spot for you."}
+  - {key: moon, art: night, label: "Good night", line: "Same moon, different time zones. Good night, love."}
+  - {key: miss, art: heart, label: "Miss you", line: "Miss you today. Come sit with me for a bit."}
+  - {key: thinking, art: proud, label: "Thinking of you", line: "Thinking of you, even from far away."}
+  - {key: coffee, art: coffee, label: "Coffee date", line: "Coffee at the same time tomorrow? Yours is on me."}
+  - {key: letter, art: letter, label: "Your turn", line: "I answered today's letter. Your turn, then we swap."}
+  - {key: song, art: song, label: "Our song", line: "This one made me think of you. Play it on the couch?"}
+  - {key: days, art: days, label: "Counting the days", line: "Every day closer is a good day. Counting with you."}
+  - {key: hug, art: hug, label: "Hug incoming", line: "Sending the longest hug the internet can carry."}
+  - {key: morning, art: morning, label: "Good morning", line: "Good morning. Your seat's warm and the coffee's on."}
+  - {key: game, art: game, label: "Your move", line: "Your move. Take your time, I'll keep the board warm."}
+  - {key: love, art: love, label: "Love you", line: "No reason. Just love you."}
+
+# The Studio: type a moment or add a trip photo, get a sticker, a moving sticker, a card and messages.
+# It runs in the browser. Photos and prompts never leave the phone, and no model sees them.
+studio:
+  title: "Make your own"
+  lead: "Type a moment, or add a photo from a trip. You get a sticker, a moving sticker, a card and a message, all in the room's pixel style."
+  privacy: "Made on your phone. Your photo and words never leave it."
+  tab_prompt: "Type a moment"
+  tab_photo: "Use a photo"
+  prompt_label: "What's the moment?"
+  prompt_hint: "beach sunset in Goa, miss you"
+  caption_label: "Words on it (optional)"
+  photo_label: "Add a photo"
+  photo_note: "A trip, a date, a silly selfie. It becomes pixel art on your phone."
+  sample_photos: "Or try a sample photo (made up for the demo)"
+  photo_button: "Choose a photo"
+  say_label: "What's in it?"
+  say_hint: "Goa trip, miss you"
+  soft_label: "Soft shading"
+  back: "Back to the invite"
+  yours_tab: "Yours"
+  yours_make: "Make your own"
+  detail_label: "Pixel size"
+  make: "Make it"
+  shuffle: "Try another look"
+  out_sticker: "Sticker"
+  out_gif: "Moving sticker"
+  out_card: "Card"
+  out_messages: "Messages"
+  save: "Save"
+  copy: "Copy"
+  add: "Add to my invite"
+  added: "Added. It's in the Yours tab on your invite."
+  copied: "Copied. Paste it anywhere."
+  chips:
+    - "beach sunset in Goa, miss you"
+    - "mountain trek, proud of you"
+    - "rainy night on the couch, hug you"
+    - "first coffee date, happy anniversary"
+    - "airport goodbye, counting the days"
+    - "city lights at night, love you"
+    - "snowy morning, good morning"
+    - "movie night, can't wait"
+  moods:
+    love: {words: [love, adore, heart], caption: "Love you", label: "Love you",
+           sweet: "Thinking about {place} and smiling. Love you.", flirty: "Still not over {place}. Or you.", short: "Love you. That's it."}
+    miss: {words: [miss, missing, far, away, apart], caption: "Miss you", label: "Miss you",
+           sweet: "Miss you. Still thinking about {place}.", flirty: "Come back. {place} wasn't the same without you.", short: "Miss you."}
+    hug: {words: [hug, cuddle, hold, couch], caption: "Hug you", label: "Hug incoming",
+          sweet: "Sending a hug from {place}. The long kind.", flirty: "Save me the left side of the couch.", short: "Hug. Now."}
+    kiss: {words: [kiss, mwah, smooch], caption: "Mwah!", label: "Kiss you",
+           sweet: "One for you, from {place}. Mwah.", flirty: "I owe you one. Collecting soon.", short: "Mwah."}
+    sorry: {words: [sorry, apologise, apologize, oops], caption: "I'm sorry", label: "I'm sorry",
+            sweet: "I'm sorry. Can we sit on the couch and talk?", flirty: "I'm sorry. Flowers are on their way.", short: "Sorry. Talk later?"}
+    thanks: {words: [thank, thanks, grateful], caption: "Thank you", label: "Thank you",
+             sweet: "Thank you for {place}. I keep replaying it.", flirty: "Thank you. Best plus-one ever.", short: "Thank you."}
+    proud: {words: [proud, did it, win, congrats, congratulations, exam, job], caption: "Proud of you", label: "Proud of you",
+            sweet: "You did it. So proud of you.", flirty: "Look at you go. I'm a fan.", short: "So proud."}
+    excited: {words: [excited, wait, soon, can't wait, yay], caption: "Can't wait!", label: "Can't wait",
+              sweet: "Can't wait for {place}. Counting down with you.", flirty: "Can't wait. Pack something nice.", short: "Soon!"}
+    days: {words: [days, countdown, counting, until, goodbye, airport], caption: "Counting the days", label: "Counting the days",
+           sweet: "Every day closer is a good day. See you soon.", flirty: "Countdown's on. Don't be late.", short: "Soon. Promise."}
+    anniversary: {words: [anniversary, years, months, first date, date], caption: "Happy us", label: "Happy anniversary",
+                  sweet: "Still my favourite person, since {place}.", flirty: "Same date, same person, more crush.", short: "Happy us."}
+    morning: {words: [morning, sunrise, wake], caption: "Good morning!", label: "Good morning",
+              sweet: "Good morning. Your seat's warm and the coffee's on.", flirty: "Morning. Thought of you first.", short: "Morning, you."}
+    night: {words: [good night, sleep, bed, goodnight], caption: "Good night", label: "Good night",
+            sweet: "Same moon, different time zones. Good night.", flirty: "Night. Dream about {place}.", short: "Night night."}
+    dare: {words: [loser, bet, winner, rematch, dare, challenge, your move, your turn, guess], caption: "Your move", label: "Your move",
+           sweet: "Game on. Loser makes the chai.", flirty: "Winner picks the movie. I already know what I'm picking.", short: "Your move."}
+  default_mood: love
+  places:
+    beach: {words: [beach, sea, ocean, goa, bali, coast, island, waves], phrase: "that beach day", label: "Beach day"}
+    mountain: {words: [mountain, trek, hike, hills, manali, himalaya, alps, camping], phrase: "that trek", label: "Up the mountain"}
+    city: {words: [city, paris, london, mumbai, lights, street, tokyo, new york], phrase: "that night in the city", label: "City lights"}
+    snow: {words: [snow, snowy, winter, ski, cold], phrase: "the snow", label: "Snow day"}
+    rain: {words: [rain, rainy, monsoon, storm], phrase: "the rain that night", label: "Rainy day"}
+    cafe: {words: [coffee, cafe, café, chai, tea, brunch, breakfast], phrase: "our coffee date", label: "Coffee date"}
+    movie: {words: [movie, film, cinema, netflix, show], phrase: "movie night", label: "Movie night"}
+    plane: {words: [airport, flight, plane, fly, travel, trip, vacation, holiday], phrase: "that trip", label: "Our trip"}
+    park: {words: [park, picnic, garden, walk], phrase: "our picnic", label: "Picnic day"}
+    cake: {words: [birthday, cake, party, bday], phrase: "your birthday", label: "Birthday"}
+    home: {words: [home, couch, sofa, room], phrase: "our couch", label: "Our couch"}
+    game: {words: [game, play, tug of war, noughts, doodle, paper boats, fireflies, quick draw, coasters, kitchen rush, board, ludo, chess, race], phrase: "game night", label: "Game night"}
+  default_place: home
+  times:
+    sunset: [sunset, evening, dusk, golden]
+    night: [night, moon, stars, late]
+    morning: [morning, sunrise, dawn]

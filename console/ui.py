@@ -27,7 +27,9 @@ CSS = """
 @font-face {{ font-family: 'Pixelify Sans'; src: url(data:font/ttf;base64,{font}) format('truetype');
   font-weight: 400 700; }}
 html, body, .stApp, .stApp *:not([data-testid="stIconMaterial"]):not([class*="material-symbols"]) {{
-  font-family: 'Pixelify Sans' !important; font-variant-ligatures: none !important; }}
+  font-family: {body_font} !important; -webkit-font-smoothing: antialiased; }}
+#root .stApp h1, #root .stApp h2, #root .stApp h3, #root .stApp h1 *, #root .stApp h2 *, #root .stApp h3 *,
+#root [data-testid="stMetricValue"], #root [data-testid="stMetricValue"] * {{ font-family: 'Pixelify Sans' !important; font-variant-ligatures: none !important; }}
 .stApp *, [data-baseweb] {{ border-radius: 0 !important; }}
 [data-testid="stSidebar"] {{ border-right: 3px solid {ink}; }}
 [data-testid="stHeader"] {{ background: transparent; }}
@@ -59,7 +61,7 @@ def database() -> sqlite3.Connection:
 @st.cache_resource
 def _css() -> str:
     font = base64.b64encode((ROOT / brand()["font"]).read_bytes()).decode()
-    return CSS.format(font=font, **brand()["palette"])
+    return CSS.format(font=font, body_font=brand()["body_font"], **brand()["palette"])
 
 
 def setup(title: str) -> sqlite3.Connection:
