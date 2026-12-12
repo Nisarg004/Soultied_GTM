@@ -10,7 +10,7 @@
 |---|---|
 | Deck (10 slides) | [docs/deck.pdf](docs/deck.pdf) |
 | One-page run sheet (what runs when, what a person approves, hours, cost, what breaks at 10x) | [docs/run_sheet.pdf](docs/run_sheet.pdf), source [RUN_SHEET.md](RUN_SHEET.md) |
-| Demo video (screen-recorded, under 5 minutes) | linked in the Unstop submission; script in [docs/VIDEO_SCRIPT.md](docs/VIDEO_SCRIPT.md) |
+| Demo video (screen-recorded, under 5 minutes) | linked in the Unstop submission; script in [docs/VIDEO_SCRIPT.md](https://drive.google.com/drive/folders/1Nnym4m3uU5jwJbeaWYF9EabsAFTGO32L) |
 | The automation (this repo) | run it in 3 commands below; `make demo` or `python -m scripts.demo` |
 
 **The problem we chose.** In the case's data, 57% of rooms never get their second person (840 of 1,464). Most of those invites were sent; the partner just never came in. So we went deepest on **Seat**, on *both* sides of the invite: we help the person who sent it, and we redesign the page their person lands on.
